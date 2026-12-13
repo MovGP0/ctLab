@@ -2,7 +2,7 @@
 
 Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group shows the two ends of a cable or a mating pair. The connector symbols are excluded from the overview BOM and board. External power for EDL, ACV and FPGA is outside this example. The example uses one PM8 on ADA-IO and one TRMSC on DIV.
 
-Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The 23 board projects include three alternative assemblies and the optional DCG correction board. PCB files with footprints are unrouted placement drafts. Empty boards still need placement. Check the project notes and mechanical drawings before routing or ordering parts.
+Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. All 23 board projects have **unrouted placement drafts**. The connector overview has no physical board. Check the project notes and mechanical drawings before routing or ordering parts.
 
 | Function | Projects |
 | --- | --- |
@@ -13,6 +13,24 @@ Open the project inside the corresponding board directory for its schematic, BOM
 | Supply and load | [DCG](DCG/DCG.kicad_pro), [DCG-12](DCG-12/DCG-12.kicad_pro), [DCG-FIX](DCG-FIX/DCG-FIX.kicad_pro), [DCP](DCP/DCP.kicad_pro), [EDL](EDL/EDL.kicad_pro) |
 | Audio | [ACV](ACV/ACV.kicad_pro), [ACV-MANUAL](ACV-MANUAL/ACV-MANUAL.kicad_pro), [ADC192](ADC192/ADC192.kicad_pro) |
 | Programmable logic | [FPGA](FPGA/FPGA.kicad_pro), [JTAG](JTAG/JTAG.kicad_pro) |
+
+## Placement and assembly
+
+The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. The layouts use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,698 board footprints. The additional ACV-MANUAL selector is wired off-board.
+
+| Outline in mm | Boards |
+| --- | --- |
+| 160 × 100 | ACV, ACV-MANUAL, ADA-IO, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, PS3-2 |
+| 100 × 64.9 | AD16-8, DA12-8, IO8-32 |
+| 100 × 79.7 | OUT8, SSR8 |
+| 73 × 100 | ADC192, TRMSC |
+| 43.18 × 100 | PM8 |
+| 30.48 × 33.02 | DCG-FIX |
+| 58.3 × 64 | JTAG |
+
+The 3D viewer can leave a footprint empty when the selected assembly marks it DNP. Examples include the [optional DIV.R13 offset adjustment](DIV/README.md) and [DCG.Q12 when using DCP](DCG/README.md). [DCG-FIX](DCG-FIX/README.md) has two underside headers and needs a wire to host U6 pin 2. See [PM8](PM8/README.md) for the separate Enter button position and [ADA-IO](ADA-IO/README.md) for the DIN connector profiles.
+
+Keep the local rules with [DDS](DDS/README.md) and [PS3-2](PS3-2/README.md). They cover the pad spacing within DDS.U7 and three mutually exclusive transformer pairs, respectively. Placement checks do not establish panel or heatsink fit, electrical isolation, thermal performance or suitability for fabrication. IFP, PS3-2, SSR8 and DCP need separate mains and protection review.
 
 ## Shared modules
 
@@ -86,4 +104,4 @@ Further assembly notes cover [DIV](DIV/README.md), [DDS](DDS/README.md), [TRMSC]
 
 Run `py KiCad/check_projects.py --strict` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, checks ERC, class fields, cable pairs, selected circuits and variant BOMs, and compares common nets in the DIV, ACV and DCG pairs. It verifies URL presence, not the remote server. It compares pins with custom footprint pads and checks stock footprints when the standard library is installed beside KiCad or located by `KICAD10_FOOTPRINT_DIR`. The only allowed extra pads are the two unused DIV shunt sense contacts, the IFP DE9 shell and the PM8 encoder mounts.
 
-Add `--layouts` to resolve 3D paths on every board project. The checker compares model lists and runs placement DRC with schematic parity on populated boards. It reports unrouted connections separately. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.
+Add `--layouts` to resolve 3D paths on every board project. The checker compares placed references and model lists, verifies the IO8 rows, PL6 orientation and all 14 DCG shield contacts, and runs placement DRC with schematic parity. It reports unrouted connections separately. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.

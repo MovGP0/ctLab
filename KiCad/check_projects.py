@@ -463,8 +463,15 @@ def check_layouts(cli, work):
                 population.extend(paths)
 
         source = board.read_text(encoding="utf-8")
-        if "(footprint " not in source:
-            continue
+        blocks = source.split("\n\t(footprint ")[1:]
+        expected = {c.get("ref") for c in parts if c.find("property[@name='exclude_from_board']") is None}
+        placed = {re.search(r'\(property "Reference" "([^"]+)"', b)[1]: b for b in blocks}
+        assert placed and len(placed) == len(blocks) and placed.keys() == expected, board
+        if project.stem in ("DCG", "DCG-12", "DCP"):
+            ref = project.stem.split("-")[0] + ".PL6"
+            header = placed[ref]
+            assert header.startswith('"ctLab:Molex_Mini-Fit_Jr_5566-08A_')
+            assert re.search(r'\(at [\d.]+ [\d.]+ -90\)', header.split('(property')[0]), ref
         if project.stem == "IO8-32":
             positions = {}
             for block in source.split("\n\t(footprint ")[1:]:
