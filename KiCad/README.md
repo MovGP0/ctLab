@@ -21,6 +21,16 @@ Both projects use the same `DIV.` designators and connectors. Edit [range select
 
 The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before layout.
 
+## IFP and PS3-2
+
+[IFP](IFP/IFP.kicad_pro) shows USB, RS-232 and XPort together, with JP1–JP3 controlling which transmitters can drive the bus. R1 is reserved for testing. The XPort shield follows the article's connection to the interface return. Review the chassis grounding and thermal recommendations in the [Lantronix guide, p. 12](https://cdn.lantronix.com/wp-content/uploads/pdf/900-310M_XPort_IG_10042022.pdf#page=12) before layout. The DE9 mechanical mounting pads are unconnected.
+
+[PS3-2](PS3-2/PS3-2.kicad_pro) uses the BLOCK FL 6 transformers by default. The `EI38` variant selects the HAHN BV EI 382 alternatives. Each primary and secondary winding pair uses the manufacturer's pad numbers, which differ from the article's generic symbols. Never populate both alternatives in the same position. JP1 and JP2 are for testing only.
+
+The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nominal) supplement the 100 nF outputs in the drawing. Verify at least 22 µF effective capacitance and the permitted ESR under load and across temperature against the [LM2940 data sheet, pp. 15–16](https://www.ti.com/lit/ds/symlink/lm2940c.pdf#page=15). Verify regulator headroom under ripple and at low line.
+
+These are schematic captures only. Mains protection, insulation, clearances, transformer polarity, panel fit and heat dissipation require independent review before construction. The IFP drawing assumes upstream protection.
+
 ## DDS and TRMSC
 
 [DDS](DDS/DDS.kicad_pro) defaults to the low impedance output. Choose the `50R` KiCad variant for the six alternate output resistors. R10 and U13 are omitted per the parts list in c’t 15/2007, p. 192. R36 and R58 use the RXEF010 option. The test points on both boards assume Keystone 5000 terminals.

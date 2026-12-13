@@ -650,8 +650,13 @@
         "uuid": "ccdb84ee-e54b-568f-a479-81f79d460cba"
       }
     ],
-    "used_designators": "PS3.PL1,PS3.PL2",
-    "variants": []
+    "used_designators": "#FLG13580,#FLG18871,#FLG19384,#FLG26381,#FLG38575,#FLG42784,#FLG43517,#FLG47155,#FLG56860,#FLG76540,PS3.C1,PS3.C10,PS3.C11,PS3.C12,PS3.C13,PS3.C14,PS3.C15,PS3.C16,PS3.C17,PS3.C18,PS3.C19,PS3.C2,PS3.C20,PS3.C3,PS3.C4,PS3.C5,PS3.C6,PS3.C7,PS3.C8,PS3.C9,PS3.FS1,PS3.JP1,PS3.JP2,PS3.PL1,PS3.PL2,PS3.PL3,PS3.RB1,PS3.RB2,PS3.RB3,PS3.RB4,PS3.TR1,PS3.TR2,PS3.TR3,PS3.TR4,PS3.TR5,PS3.TR6,PS3.U1,PS3.U2,PS3.U3,PS3.U4,PS3.U5,PS3.U6",
+    "variants": [
+      {
+        "name": "EI38",
+        "description": "4.5 VA transformers instead of BLOCK FL 6"
+      }
+    ]
   },
   "sheets": [
     [

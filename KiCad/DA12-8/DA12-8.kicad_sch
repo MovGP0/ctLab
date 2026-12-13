@@ -12030,7 +12030,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.fastrongroup.com/uploads/datasheets/Series/Complete-DataSheet/SMCC.pdf"
+		(property "Datasheet" "https://www.triopak.fi/files/product/Fastron/SMCC.pdf"
 			(at 119.38 66.04 0)
 			(hide yes)
 			(show_name no)

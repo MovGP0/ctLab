@@ -24,11 +24,15 @@ def check_population(cli, schematic, tmp, variant, overrides):
             return {row["Refs"]: (row["Value"], row["DNP"]) for row in csv.DictReader(stream)}
 
     expected = bom("")
+    prefix = "PS3" if schematic.stem == "PS3-2" else schematic.stem
     for ref, value in overrides.items():
-        key = f"{schematic.stem}.{ref}"
+        key = f"{prefix}.{ref}"
         old, dnp = expected[key]
-        assert not dnp and old != value, key
-        expected[key] = (old, "DNP") if value is None else (value, "")
+        if value is None:
+            expected[key] = (old, "DNP" if not dnp else "")
+        else:
+            assert not dnp and old != value, key
+            expected[key] = (value, "")
     assert bom(variant) == expected, variant
 
 
@@ -74,6 +78,32 @@ def check(project, cli, tmp):
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
+    if name in ("IFP", "PS3-2"):
+        prefix = name.split("-")[0]
+        signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+
+        def rail(ref, pin):
+            return signals[(prefix + "." + ref, str(pin))]
+
+        outputs = [("PL1", "U1", "U2", "U3")]
+        if name == "PS3-2":
+            outputs = [("PL1", "U6", "U5", "U4"), ("PL2", "U2", "U1", "U3")]
+            omitted = {p.get("ref") for p in parts if p.find("property[@name='dnp']") is not None}
+            assert omitted == {"PS3.TR2", "PS3.TR3", "PS3.TR6"}, omitted
+            check_population(cli, schematic, tmp, "EI38", dict.fromkeys(f"TR{i}" for i in range(1, 7)))
+        else:
+            assert rail("PL2", 3) == rail("PL2", 4) == rail("U4", 3) == rail("U6", 8)
+            assert rail("U6", 6) == rail("U5", 5) == rail("U9", 10) == rail("U10", 5)
+            assert rail("U6", 5) not in {rail("PL1", 3), rail("PL1", 7)}
+        seen = set()
+        for header, pos, neg, digital in outputs:
+            rails = [rail(digital, 1), rail(digital, 2), rail(pos, 3), rail(pos, 2),
+                     rail(neg, 3), rail(digital, 2), rail(digital, 3)]
+            assert len(set(rails)) == 6 and seen.isdisjoint(rails), header
+            seen.update(rails)
+            assert rail(neg, 1) == rail(pos, 2)
+            for pin in range(1, 15):
+                assert rail(header, pin) == rails[(pin - 1) // 2], (header, pin)
     if name == "DDS":
         check_population(cli, schematic, tmp, "50R", dict(
             R45="100R", R47="100R", R49="1k8", R50="150R", R51="100R", R52="100R"))
