@@ -20,3 +20,9 @@ The article circuit has been retained. **The following margins are unresolved.**
 2. VccAux requires 2.375–2.625 V. At exactly 3.3 V the required D1 drop is 0.675–0.925 V. The diode drop varies with load and temperature. Verify the rail during startup, programming and operation, or specify an accurate 2.5 V regulator.
 3. At nominal VccAux the recommended upper input limit for dedicated pins is 2.8 V. A series resistor alone does not define a safe logic high. For example, 5 V through 220 Ω into a hypothetical 2.8 V clamp gives 10 mA. With a 5 V source and 200 Ω total on a JTAG line the same estimate is 11 mA. These are screening calculations, not allowable injection currents. Verify level translation in both directions before connecting the programmer.
 4. For SD inputs the ideal unloaded divider gives 5 × 1000 / (470 + 1000) ≈ 3.40 V. Check this at supply and component tolerances and verify edges at the selected SPI clock.
+
+## Unrouted PCB
+
+The [layout](FPGA.kicad_pcb) follows the [article image](../../Attachements/loetfreies-basteln-291660-06.jpeg), the [assembled board](../../Attachements/loetfreies-basteln-291660-01.jpg) and the FPGA 1.3 silk plot. The separate JTAG adapter is outside the 160 × 100 mm outline. Placement uses a 5 mil grid. The three DIN sockets retain their 900 mil spacing but move 20 mil (0.508 mm) toward the controller to clear the SD socket legend. See the [NFF drawing and mating check](../ADA-IO/README.md).
+
+Confirm the board-to-panel fit of the SD and VGA openings. The VGA footprint uses its own mounting pattern and is shifted about 70 mil toward the SD socket for corner clearance. The unassigned prototyping holes and final signal legends remain open. Check the power end and row assignment of CONN3 electrically before installing a card.
