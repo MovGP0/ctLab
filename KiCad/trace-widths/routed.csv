@@ -1,4 +1,49 @@
 board,net,fixture,from_pin,to_pin,screen_mm,path_mm,min_mm,peak_mV,loss_mW,result
+AD16-8,/AGnd,Rcard,PL1.2,CONN1.a2,0.2,,,,,"review zone, via or arc"
+AD16-8,/DVcc,Rcard,R2.1,CONN1.a23,0.2,39.8721,0.375,2.6899,0.134495,within screen
+AD16-8,/V+,Rcard,R18.2,C1.1,0.2,113.558,0.625,5.0024,0.25012,within screen
+AD16-8,/V++,Rcard,R18.1,CONN1.a1,0.2,13.3163,0.375,0.847136,0.0423568,within screen
+AD16-8,/V-,Rcard,U1.4,R17.2,0.2,,,,,"review zone, via or arc"
+AD16-8,/V--,Rcard,R17.1,CONN1.a4,0.2,33.1103,0.375,2.43094,0.121547,within screen
+AD16-8,/AD16.CONN1:Pina12,probe100mA,JP2.1,CONN1.a12,0.2,7.4021,0.375,1.08692,0.108692,within screen
+AD16-8,/AD16.CONN1:Pina25,probe100mA,R15.2,CONN1.a25,0.2,16.1687,0.375,2.37419,0.237419,within screen
+AD16-8,/AD16.CONN1:Pina27,probe100mA,R16.1,CONN1.a27,0.2,9.89681,0.375,1.45324,0.145324,within screen
+AD16-8,/AD16.CONN1:Pina28,probe100mA,R4.1,CONN1.a28,0.2,13.5214,0.375,1.98546,0.198546,within screen
+AD16-8,/AD16.CONN1:Pina30,probe100mA,R3.2,CONN1.a30,0.2,6.6401,0.375,0.975025,0.0975025,within screen
+AD16-8,/AD16.CONN1:Pina32,probe100mA,R1.1,CONN1.a32,0.2,8.87553,0.375,1.30327,0.130327,within screen
+AD16-8,/AD16.PL1:Pin1,probe100mA,R3.1,PL1.1,0.2,53.7415,0.375,7.89134,0.789134,within screen
+AD16-8,/AD16.R12:Pin1,probe100mA,R13.3,R12.1,0.2,8.71723,0.375,1.28003,0.128003,within screen
+AD16-8,/AD16.R13:Pin1,probe100mA,R14.2,R13.1,0.2,11.7382,0.375,1.72362,0.172362,within screen
+AD16-8,/AD16.R7:Pin2,probe100mA,R9.1,R7.2,0.2,4.699,0.375,0.689996,0.0689996,within screen
+AD16-8,/AD16.U1:1OUT,probe100mA,R10.1,JP1.1,0.2,14.5667,0.375,2.13896,0.213896,within screen
+AD16-8,/AD16.U1:2OUT,probe100mA,U1.6,R8.1,0.2,12.2642,0.375,1.80086,0.180086,within screen
+AD16-8,/AD16.U1:Pin2,probe100mA,U1.2,R5.1,0.2,35.6555,0.375,5.23562,0.523562,within screen
+AD16-8,/AD16.U1:Pin5,probe100mA,R11.2,C4.1,0.2,62.6916,0.375,9.20556,0.920556,within screen
+AD16-8,/AD16.U2:OUT,probe100mA,U4.1,JP2.2,0.2,42.1744,0.375,6.19284,0.619284,within screen
+AD16-8,/AD16.U2:TRIM,probe100mA,U2.5,R13.2,0.2,25.1724,0.375,3.69629,0.369629,within screen
+AD16-8,/AD16.U3:A,probe100mA,U3.1,CONN1.a7,0.2,72.7013,0.375,10.6754,1.06754,within screen
+AD16-8,/AD16.U3:B,probe100mA,U3.16,CONN1.a8,0.2,88.65,0.375,13.0173,1.30173,within screen
+AD16-8,/AD16.U3:C,probe100mA,U3.15,CONN1.a9,0.2,84.8251,0.375,12.4556,1.24556,within screen
+AD16-8,/AD16.U3:D,probe100mA,U3.8,U1.3,0.2,,,,,"review zone, via or arc"
+AD16-8,/AD16.U3:S1,probe100mA,U3.4,PL2.1,0.2,,,,,"review zone, via or arc"
+AD16-8,/AD16.U3:S2,probe100mA,U3.5,PL2.2,0.2,29.6084,0.375,4.34766,0.434766,within screen
+AD16-8,/AD16.U3:S3,probe100mA,U3.6,PL2.3,0.2,29.2259,0.375,4.29149,0.429149,within screen
+AD16-8,/AD16.U3:S4,probe100mA,U3.7,PL2.4,0.2,35.1911,0.375,5.16742,0.516742,within screen
+AD16-8,/AD16.U3:S5,probe100mA,U3.12,PL2.5,0.2,49.0304,0.375,7.19956,0.719956,within screen
+AD16-8,/AD16.U3:S6,probe100mA,U3.11,PL2.6,0.2,32.3588,0.375,4.75153,0.475153,within screen
+AD16-8,/AD16.U3:S7,probe100mA,U3.10,PL2.7,0.2,34.1368,0.375,5.01261,0.501261,within screen
+AD16-8,/AD16.U3:S8,probe100mA,U3.9,PL2.8,0.2,29.3799,0.375,4.31412,0.431412,within screen
+AD16-8,/AD16.U4:CONV,probe100mA,U4.5,R4.2,0.2,3.00968,0.3,0.552422,0.0552422,within screen
+AD16-8,/AD16.U4:Pin2,probe100mA,U4.2,R8.2,0.2,9.29198,0.3,1.70553,0.170553,within screen
+AD16-8,/AD16.U4:SCK,probe100mA,U4.7,R1.2,0.2,6.83357,0.3,1.25429,0.125429,within screen
+AD16-8,/AD16.U4:SDO,probe100mA,U4.6,R16.2,0.2,8.36195,0.3,1.53482,0.153482,within screen
+AD16-8,/AD16.U4:VCC,probe100mA,R15.1,L1.2,0.2,27.6177,0.375,3.67003,0.367003,within screen
+AD16-8,/AGnd,probe100mA,PL1.2,CONN1.a2,0.2,,,,,"review zone, via or arc"
+AD16-8,/DVcc,probe100mA,R2.1,CONN1.a23,0.2,39.8721,0.375,5.3798,0.53798,within screen
+AD16-8,/V+,probe100mA,R18.2,C1.1,0.2,113.558,0.625,10.0048,1.00048,within screen
+AD16-8,/V++,probe100mA,R18.1,CONN1.a1,0.2,13.3163,0.375,1.69427,0.169427,within screen
+AD16-8,/V-,probe100mA,U1.4,R17.2,0.2,,,,,"review zone, via or arc"
+AD16-8,/V--,probe100mA,R17.1,CONN1.a4,0.2,33.1103,0.375,4.86187,0.486187,within screen
 ADA-IO,/AGnd,Rslot,U1.31,PL1.7,1.05,,,,,"review zone, via or arc"
 ADA-IO,/AVcc,Rslot,U1.30,C4.1,0.25,39.4039,0.625,17.3581,8.67904,within screen
 ADA-IO,/DGnd,Rslot,U2.5,PL1.3,1.45,,,,,"review zone, via or arc"
@@ -53,6 +98,73 @@ ADA-IO,Net-(ADAIO.JP2-A),probe100mA,PL3.9,PL2.10,0.2,33.9445,0.375,4.98436,0.498
 ADA-IO,Net-(ADAIO.PL3-Pin_1),probe100mA,R2.1,PL3.1,0.2,7.97921,0.375,1.17166,0.117166,within screen
 ADA-IO,Net-(ADAIO.PL3-Pin_3),probe100mA,U2.2,PL3.3,0.25,158.632,0.375,23.2934,2.32934,within screen
 ADA-IO,Net-(ADAIO.U2-C),probe100mA,U2.3,R2.2,0.2,145.414,0.375,21.3524,2.13524,within screen
+DA12-8,/DA12.U1:1OUT,R11,U1.1,R11.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:D,R11,R11.2,U3.8,0.2,5.08,0.375,0.38178,0.000390868,within screen
+DA12-8,/DA12.U3:S1,R11,U3.4,C9.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S2,R11,U3.5,C15.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S3,R11,U3.6,C14.1,0.2,49.3205,0.375,3.70661,0.00379485,within screen
+DA12-8,/DA12.U3:S4,R11,U3.7,C8.1,0.2,18.391,0.375,1.38215,0.00141505,within screen
+DA12-8,/DA12.U3:S5,R11,U3.12,C7.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S6,R11,U3.11,C13.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S7,R11,U3.10,C12.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S8,R11,U3.9,C6.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/AGnd,Rcard,CONN1.a2,C2.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DVcc,Rcard,L1.1,CONN1.a23,0.2,14.962,0.375,1.0985,0.0549251,within screen
+DA12-8,/V+,Rcard,U1.8,R21.2,0.2,,,,,"review zone, via or arc"
+DA12-8,/V++,Rcard,R21.1,CONN1.a1,0.2,23.6942,0.375,1.73961,0.0869807,within screen
+DA12-8,/V-,Rcard,R20.2,C2.2,0.2,,,,,"review zone, via or arc"
+DA12-8,/V--,Rcard,R20.1,CONN1.a4,0.2,17.78,0.375,1.3054,0.0652699,within screen
+DA12-8,/AGnd,probe100mA,CONN1.a2,C2.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.CONN1:Pina12,probe100mA,JP1.1,CONN1.a12,0.2,19.4378,0.375,2.85423,0.285423,within screen
+DA12-8,/DA12.CONN1:Pina25,probe100mA,D1.2,CONN1.a25,0.2,17.4457,0.375,2.5617,0.25617,within screen
+DA12-8,/DA12.PL1:Pin1,probe100mA,R15.2,PL1.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.PL1:Pin2,probe100mA,R14.2,PL1.2,0.2,43.274,0.375,6.3543,0.63543,within screen
+DA12-8,/DA12.PL1:Pin3,probe100mA,R19.2,PL1.3,0.2,28.6615,0.375,4.20862,0.420862,within screen
+DA12-8,/DA12.PL1:Pin4,probe100mA,R18.2,PL1.4,0.2,26.9707,0.375,3.96034,0.396034,within screen
+DA12-8,/DA12.PL1:Pin5,probe100mA,R17.2,PL1.5,0.2,19.8842,0.375,2.91977,0.291977,within screen
+DA12-8,/DA12.PL1:Pin6,probe100mA,R16.2,PL1.6,0.2,14.699,0.375,2.15838,0.215838,within screen
+DA12-8,/DA12.PL1:Pin7,probe100mA,R13.2,PL1.7,0.2,22.3731,0.375,3.28525,0.328525,within screen
+DA12-8,/DA12.PL1:Pin8,probe100mA,R12.2,PL1.8,0.2,24.6591,0.375,3.62092,0.362092,within screen
+DA12-8,/DA12.R3:Pin2,probe100mA,R5.1,R3.2,0.2,13.5958,0.375,1.9964,0.19964,within screen
+DA12-8,/DA12.R4:Pin1,probe100mA,R6.2,R4.1,0.2,4.98008,0.375,0.731269,0.0731269,within screen
+DA12-8,/DA12.R5:Pin3,probe100mA,R9.1,R5.3,0.2,13.4455,0.375,1.97432,0.197432,within screen
+DA12-8,/DA12.U1:1OUT,probe100mA,R1.1,R11.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U1:2OUT,probe100mA,U1.6,R6.1,0.2,6.5131,0.375,0.956376,0.0956376,within screen
+DA12-8,/DA12.U1:Pin2,probe100mA,U1.2,R2.2,0.2,32.1335,0.375,4.71844,0.471844,within screen
+DA12-8,/DA12.U1:Pin3,probe100mA,U1.3,C1.1,0.2,22.8955,0.375,3.36194,0.336194,within screen
+DA12-8,/DA12.U1:Pin5,probe100mA,U1.5,R7.2,0.2,11.1467,0.375,1.63677,0.163677,within screen
+DA12-8,/DA12.U2:CLK,probe100mA,U2.1,CONN1.a32,0.2,21.0415,0.375,3.08971,0.308971,within screen
+DA12-8,/DA12.U2:DIN,probe100mA,U2.2,CONN1.a31,0.2,18.7247,0.375,2.74951,0.274951,within screen
+DA12-8,/DA12.U2:LOAD,probe100mA,U2.3,CONN1.a29,0.2,16.0051,0.375,2.35017,0.235017,within screen
+DA12-8,/DA12.U2:REF,probe100mA,R2.1,JP1.2,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U2:VCC,probe100mA,U2.8,L1.2,0.2,29.6846,0.625,2.61531,0.261531,within screen
+DA12-8,/DA12.U2:VOUT,probe100mA,U2.7,R7.1,0.2,8.60673,0.375,1.2638,0.12638,within screen
+DA12-8,/DA12.U3:A,probe100mA,U3.1,CONN1.a7,0.2,64.9325,0.375,9.53461,0.953461,within screen
+DA12-8,/DA12.U3:B,probe100mA,U3.16,CONN1.a8,0.2,61.321,0.375,9.00431,0.900431,within screen
+DA12-8,/DA12.U3:C,probe100mA,U3.15,CONN1.a9,0.2,49.6626,0.375,7.29239,0.729239,within screen
+DA12-8,/DA12.U3:D,probe100mA,U3.8,R11.2,0.2,5.08,0.375,0.745941,0.0745941,within screen
+DA12-8,/DA12.U3:EN,probe100mA,U3.2,CONN1.a10,0.2,49.3768,0.375,7.25044,0.725044,within screen
+DA12-8,/DA12.U3:S1,probe100mA,U3.4,C9.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S2,probe100mA,U3.5,C15.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S3,probe100mA,U5.10,U3.6,0.2,57.6244,0.375,8.46149,0.846149,within screen
+DA12-8,/DA12.U3:S4,probe100mA,U5.12,U3.7,0.2,26.6949,0.375,3.91985,0.391985,within screen
+DA12-8,/DA12.U3:S5,probe100mA,U4.3,U3.12,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S6,probe100mA,U4.5,U3.11,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S7,probe100mA,U3.10,C12.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U3:S8,probe100mA,U3.9,C6.1,0.2,,,,,"review zone, via or arc"
+DA12-8,/DA12.U4:1OUT,probe100mA,U4.1,R17.1,0.2,21.9778,0.375,3.2272,0.32272,within screen
+DA12-8,/DA12.U4:2OUT,probe100mA,U4.6,R16.1,0.2,5.334,0.375,0.783238,0.0783238,within screen
+DA12-8,/DA12.U4:3OUT,probe100mA,U4.8,R13.1,0.2,6.07047,0.375,0.891381,0.0891381,within screen
+DA12-8,/DA12.U4:4OUT,probe100mA,U4.14,R12.1,0.2,19.8173,0.375,2.90995,0.290995,within screen
+DA12-8,/DA12.U5:1OUT,probe100mA,U5.1,R15.1,0.2,21.6171,0.375,3.17423,0.317423,within screen
+DA12-8,/DA12.U5:2OUT,probe100mA,U5.6,R14.1,0.2,5.334,0.375,0.783238,0.0783238,within screen
+DA12-8,/DA12.U5:3OUT,probe100mA,U5.9,R19.1,0.2,6.5131,0.375,0.956376,0.0956376,within screen
+DA12-8,/DA12.U5:4OUT,probe100mA,U5.14,R18.1,0.2,25.9382,0.375,3.80873,0.380873,within screen
+DA12-8,/DVcc,probe100mA,L1.1,CONN1.a23,0.2,14.962,0.375,2.19701,0.219701,within screen
+DA12-8,/V+,probe100mA,U1.8,R21.2,0.2,,,,,"review zone, via or arc"
+DA12-8,/V++,probe100mA,R21.1,CONN1.a1,0.2,23.6942,0.375,3.47923,0.347923,within screen
+DA12-8,/V-,probe100mA,R20.2,C2.2,0.2,,,,,"review zone, via or arc"
+DA12-8,/V--,probe100mA,R20.1,CONN1.a4,0.2,17.78,0.375,2.61079,0.261079,within screen
 DCG-FIX,/AGnd,Rcard,Q1.3,PL13.4,0.2,15.2851,0.375,1.12223,0.0561113,within screen
 DCG-FIX,/V+,Rcard,U10.7,PL10.7,0.2,16.4462,0.375,1.20747,0.0603734,within screen
 DCG-FIX,/V-,Rcard,U10.4,PL10.4,0.2,13.7521,0.375,1.00967,0.0504836,within screen
