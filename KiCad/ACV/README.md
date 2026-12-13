@@ -46,3 +46,6 @@ A2 selects feedback gain 1 or 10 through the [DG419](https://www.vishay.com/docs
 - The upper right-channel RMS circuit U3 drives PC3 (labelled AC_L in the article), and U4 on the left channel drives PC2 (AC_R). This preserves the drawing. Confirm firmware channel order with a single-channel signal.
 - PL7 pin 1 appears open on p. 210. It connects to PB3/MOSI for in-system programming. C6 follows the 100 nF AREF bypass in the drawing. The digital parts list omits C6 and lists L2 even though the converter is absent. L2 is fitted only in Manual.
 - PL11 and PL12 are alternatives to the two onboard potentiometers. Fit one control per channel. PL9 pin 1 is right, pins 2 and 3 are analogue return and pin 4 is left.
+## Panel placement
+
+Both unrouted boards share the RCA jack and control axes. The local PC-16 and RCJ-01X silkscreens stop at the board-mounted portion of each part. Their fabrication outlines and STEP models retain the projections through the panel. Check panel thickness, shaft reach and the RCA plug clearance against the enclosure.
