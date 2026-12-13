@@ -1,5 +1,7 @@
 # FPGA module
 
+**Hold expansion card installation.** The current footprint nets on all three FPGA sockets assign V++ to a1/b1 and V− to a4/b4. ADA-IO, AD16-8 and DA12-8 assign these rails to a32/b32 and a29/b29. For example, DA12-8 uses a1 for clock and a4 for load. A straight same-number connection would apply supply voltages to signals. Verify end numbering, row assignment, ground and continuity against the physical connector and original artwork before routing or applying power. Mechanical keying alone cannot establish electrical compatibility.
+
 Open [FPGA.kicad_pro](FPGA.kicad_pro). Select the **DualClock** assembly to populate both U2 (64 MHz) and U3 (50 MHz) in the BOM and 3D view. The default assembly leaves U2 empty. Both oscillators reference the same DIP-14 model. The root follows c’t 16/2008 p. 188. [Spartan](Spartan.kicad_sch) follows p. 190. The board uses [the common supply input](../shared/PowerInput.kicad_sch) and [a separate Opto-Bus sheet](OptoBus0805.kicad_sch) because the parts list specifies 0805 for R5, R6 and R8.
 
 ## Connector and assembly decisions
