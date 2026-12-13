@@ -24,7 +24,8 @@ def check_population(cli, schematic, tmp, variant, overrides):
             return {row["Refs"]: (row["Value"], row["DNP"]) for row in csv.DictReader(stream)}
 
     expected = bom("")
-    prefix = "PS3" if schematic.stem == "PS3-2" else schematic.stem
+    prefix = {"PS3-2": "PS3", "DCG-12": "DCG", "DCG-FIX": "DCGFIX"}.get(
+        schematic.stem, schematic.stem)
     for ref, value in overrides.items():
         key = f"{prefix}.{ref}"
         old, dnp = expected[key]
@@ -73,6 +74,12 @@ def check(project, cli, tmp):
     parts = netlist.findall("./components/comp")
     missing = [c.get("ref") for c in parts if not c.findtext("datasheet", "").startswith("http")
                or not c.findtext("footprint")]
+    for component in parts:
+        if name != "ctLab":
+            for code in ("DIN 40719-2", "EN IEC 81346-2:2019"):
+                assert component.findtext(f"fields/field[@name='{code}']"), (project, component.get("ref"), code)
+        if component.find("libsource").get("part") == "LF411":
+            assert component.findtext("footprint") == "Package_DIP:DIP-8_W7.62mm"
     nets = {n.get("name"): {(p.get("ref"), p.get("pin")) for p in n}
             for n in netlist.findall("./nets/net")}
     if name == "ctLab":
@@ -140,6 +147,22 @@ def check(project, cli, tmp):
             for i, bit in enumerate(bits):
                 assert net(f"D{14-i}", 1) == bit
                 assert net(f"D{14-i}", 2) == net("U2", 14 + i)
+    if name == "DCG-FIX":
+        check_population(cli, schematic, tmp, "Feb2008", dict(R1="4k7", R5="1k"))
+        signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+
+        def contact(ref, pin):
+            return signals[("DCGFIX." + ref, str(pin))]
+
+        assert len(parts) == 14
+        for i in (1, 4, 5, 7):
+            assert contact("PL10", i) == contact("U10", i)
+        assert contact("PL10", 2) == contact("U10", 3)
+        assert contact("PL10", 3) == contact("R1", 1)
+        assert contact("R1", 2) == contact("U10", 2) == contact("D2", 2)
+        assert contact("U10", 6) == contact("D1", 2) == contact("Q2", 3)
+        assert contact("Q1", 1) == contact("PL13", 5)
+        assert contact("Q1", 3) == contact("PL13", 4)
     if name in ("JTAG", "DCP", "FPGA"):
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
 
@@ -242,6 +265,11 @@ def check(project, cli, tmp):
         for pin in (7, 8, 9, 10):
             assert net(out_port, pin) == net(in_port, pin)
         if prefix == "DCG":
+            retrofit = dict(C12="150p", R25="2k2", R41="4k7",
+                            U10=None, U13=None, C24=None, R40=None, D4=None, C32=None)
+            check_population(cli, schematic, tmp, "Retrofit", retrofit)
+            check_population(cli, schematic, tmp, "Feb2008", dict(
+                retrofit, C12="2n2", C27="150p", R32="470R", R27="12k", R30="0R"))
             assert net("U2", 9) != net("U1", 5)
             assert net("U2", 26) == net("R29", 1) == net("R31", 1)
             assert net("R29", 2) == net("PL6", 4) == net("PL1", 7)

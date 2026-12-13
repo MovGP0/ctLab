@@ -6498,12 +6498,26 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/baa4ef3d-ff8c-5dd4-aa26-8e26fe7acc83"
 					(reference "DCG.C27")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "150p")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/f0fedaaa-067c-5de7-9bf1-9a82d72392a9"
 					(reference "DCG.C27")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "150p")
+						)
+					)
 				)
 			)
 		)
@@ -8433,12 +8447,26 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/baa4ef3d-ff8c-5dd4-aa26-8e26fe7acc83"
 					(reference "DCG.R30")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "0R")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/f0fedaaa-067c-5de7-9bf1-9a82d72392a9"
 					(reference "DCG.R30")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "0R")
+						)
+					)
 				)
 			)
 		)
@@ -9418,12 +9446,26 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/baa4ef3d-ff8c-5dd4-aa26-8e26fe7acc83"
 					(reference "DCG.R27")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "12k")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/f0fedaaa-067c-5de7-9bf1-9a82d72392a9"
 					(reference "DCG.R27")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "12k")
+						)
+					)
 				)
 			)
 		)
@@ -9527,12 +9569,28 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/baa4ef3d-ff8c-5dd4-aa26-8e26fe7acc83"
 					(reference "DCG.C32")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/f0fedaaa-067c-5de7-9bf1-9a82d72392a9"
 					(reference "DCG.C32")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 		)
@@ -9857,12 +9915,26 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/baa4ef3d-ff8c-5dd4-aa26-8e26fe7acc83"
 					(reference "DCG.R32")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "470R")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/f0fedaaa-067c-5de7-9bf1-9a82d72392a9"
 					(reference "DCG.R32")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "470R")
+						)
+					)
 				)
 			)
 		)

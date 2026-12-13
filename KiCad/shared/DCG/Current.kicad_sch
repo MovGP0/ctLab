@@ -2808,7 +2808,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_DIP:DIP-8_W10.16mm"
+			(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
 				(at 20.574 -20.066 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5853,12 +5853,40 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/30f3a03a-83e9-5045-a159-93c9e77c6758"
 					(reference "DCG.R41")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "4k7")
+						)
+					)
+					(variant
+						(name "Retrofit")
+						(field
+							(name "Value")
+							(value "4k7")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/189e6b0c-4352-5b10-843c-36834e53a1f8"
 					(reference "DCG.R41")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "4k7")
+						)
+					)
+					(variant
+						(name "Retrofit")
+						(field
+							(name "Value")
+							(value "4k7")
+						)
+					)
 				)
 			)
 		)
@@ -5894,7 +5922,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W10.16mm"
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
 			(at 242.57 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -5978,12 +6006,28 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/30f3a03a-83e9-5045-a159-93c9e77c6758"
 					(reference "DCG.U10")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/189e6b0c-4352-5b10-843c-36834e53a1f8"
 					(reference "DCG.U10")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 		)
@@ -7499,12 +7543,28 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/30f3a03a-83e9-5045-a159-93c9e77c6758"
 					(reference "DCG.R40")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/189e6b0c-4352-5b10-843c-36834e53a1f8"
 					(reference "DCG.R40")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 		)
@@ -7973,12 +8033,28 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/30f3a03a-83e9-5045-a159-93c9e77c6758"
 					(reference "DCG.D4")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/189e6b0c-4352-5b10-843c-36834e53a1f8"
 					(reference "DCG.D4")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 		)
@@ -8303,12 +8379,28 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/30f3a03a-83e9-5045-a159-93c9e77c6758"
 					(reference "DCG.C24")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/189e6b0c-4352-5b10-843c-36834e53a1f8"
 					(reference "DCG.C24")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 		)
@@ -8422,12 +8514,28 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/30f3a03a-83e9-5045-a159-93c9e77c6758"
 					(reference "DCG.U13")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/189e6b0c-4352-5b10-843c-36834e53a1f8"
 					(reference "DCG.U13")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(dnp yes)
+					)
+					(variant
+						(name "Retrofit")
+						(dnp yes)
+					)
 				)
 			)
 		)

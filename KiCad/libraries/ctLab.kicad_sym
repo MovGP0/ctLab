@@ -13657,7 +13657,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W10.16mm"
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
 			(at 20.574 -20.066 0)
 			(show_name no)
 			(do_not_autoplace no)

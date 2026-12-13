@@ -26,7 +26,7 @@ The 16-bit divider uses 30 kΩ below the tap with Q1 off and 30 kΩ ∥ 7.5 kΩ 
 
 ## Compensation and source differences
 
-The follow-up in c’t 20/2007 p. 200 reports voltage spikes on leaving current regulation. The schematic adopts the main [SEGOR DCG kit list](https://www.segor.de/INFO/ct-lab/baugruppe-dcg.shtml) corrections. It does not include the separate retrofit circuit listed further down that page.
+The follow-up in c’t 20/2007 p. 200 reports voltage spikes on leaving current regulation. The default assembly adopts the main [SEGOR DCG kit list](https://www.segor.de/INFO/ct-lab/baugruppe-dcg.shtml) corrections. For the optional [DCG-FIX daughterboard](../DCG-FIX/README.md), select the matching `Retrofit` or `Feb2008` host BOM. Both DCG projects offer these choices. The U10 and U13 positions take the daughterboard in place of the two original ICs.
 
 | Location | Printed | Captured |
 |---|---:|---:|

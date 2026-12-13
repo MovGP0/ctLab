@@ -1245,7 +1245,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_DIP:DIP-8_W10.16mm"
+			(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
 				(at 20.574 -20.066 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3425,7 +3425,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W10.16mm"
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
 			(at 250.19 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -3618,12 +3618,40 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/d231aca3-b664-5553-a678-8608d7555714"
 					(reference "DCG.C12")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "2n2")
+						)
+					)
+					(variant
+						(name "Retrofit")
+						(field
+							(name "Value")
+							(value "150p")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/9748aa6d-3458-501c-b68f-31a6c33638a6"
 					(reference "DCG.C12")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "2n2")
+						)
+					)
+					(variant
+						(name "Retrofit")
+						(field
+							(name "Value")
+							(value "150p")
+						)
+					)
 				)
 			)
 		)
@@ -5383,12 +5411,40 @@
 				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/d231aca3-b664-5553-a678-8608d7555714"
 					(reference "DCG.R25")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "2k2")
+						)
+					)
+					(variant
+						(name "Retrofit")
+						(field
+							(name "Value")
+							(value "2k2")
+						)
+					)
 				)
 			)
 			(project "DCG-12"
 				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/9748aa6d-3458-501c-b68f-31a6c33638a6"
 					(reference "DCG.R25")
 					(unit 1)
+					(variant
+						(name "Feb2008")
+						(field
+							(name "Value")
+							(value "2k2")
+						)
+					)
+					(variant
+						(name "Retrofit")
+						(field
+							(name "Value")
+							(value "2k2")
+						)
+					)
 				)
 			)
 		)
