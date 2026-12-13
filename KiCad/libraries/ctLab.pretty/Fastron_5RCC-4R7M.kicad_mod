@@ -1,0 +1,114 @@
+(footprint "Fastron_5RCC-4R7M"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Fastron 5RCC-4R7M-00, ferrite rod, 14.5 by 6 mm lead spacing")
+	(property "Reference" "REF**"
+		(at 7.25 -2.8 0)
+		(layer "F.SilkS")
+		(uuid "e975e7dd-9042-4cf9-99b3-803c501aab0d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fastron_5RCC-4R7M"
+		(at 7.25 8.8 0)
+		(layer "F.Fab")
+		(uuid "9907dea6-eb7f-45cc-a14d-8efaf058c016")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7f73f25d-2b2d-4be9-aa00-7ef0ba32c323")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8af4bee4-98cd-41bc-8aab-9ca923fda308")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -5.55 -1.5)
+		(end 20.05 7.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "7f74b560-7ebf-45a7-aa47-6db83d60852d")
+	)
+	(fp_circle
+		(center 0 -1.52)
+		(end 0.2 -1.52)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "9b5ad1eb-88b4-48a8-9c95-181b0931ec33")
+	)
+	(fp_rect
+		(start -5.85 -1.8)
+		(end 20.35 7.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2389b2e7-e37c-457e-bf3f-d4679861f0cb")
+	)
+	(fp_rect
+		(start -5.25 -0.6)
+		(end 19.75 6.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a4868448-1e5b-417a-8dd7-9438d6df7458")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 1.25)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bad5be8c-8bc6-456d-a09d-c3aa15bcc7c7")
+	)
+	(pad "2" thru_hole circle
+		(at 14.5 6)
+		(size 2.4 2.4)
+		(drill 1.25)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6a52722e-9b25-429d-becb-2759b93eeadf")
+	)
+	(embedded_fonts no)
+)

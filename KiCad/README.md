@@ -31,6 +31,10 @@ The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nomin
 
 These are schematic captures only. Mains protection, insulation, clearances, transformer polarity, panel fit and heat dissipation require independent review before construction. The IFP drawing assumes upstream protection.
 
+## EDL
+
+[EDL](EDL/EDL.kicad_pro) uses the common supply and Opto-Bus sheets. Select the `SO8` variant for the surface-mount DAC. See the [R69 simulation and assembly checks](EDL/README.md).
+
 ## ACV and ADC192
 
 [ACV](ACV/ACV.kicad_pro) defaults to digital control. PL6 and PL9 mate with ADC192 PL1 and PL2. The `Manual` variant selects the panel switch and standalone converter. Review the [power calculations, switch wiring and RMS channel assignments](ACV/README.md) before assembly.

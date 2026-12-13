@@ -2930,7 +2930,7 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin passive line
 					(at -5.08 -5.08 0)
 					(length 5.08)
 					(name "D"
@@ -2948,7 +2948,7 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin passive line
 					(at 20.32 -2.54 180)
 					(length 5.08)
 					(name "S1"
@@ -3056,7 +3056,7 @@
 						)
 					)
 				)
-				(pin bidirectional line
+				(pin passive line
 					(at 20.32 -7.62 180)
 					(length 5.08)
 					(name "S2"

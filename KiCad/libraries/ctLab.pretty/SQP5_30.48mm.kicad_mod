@@ -1,0 +1,114 @@
+(footprint "SQP5_30.48mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "5 W axial cement resistor, 22 x 10 mm body, formed leads")
+	(property "Reference" "REF**"
+		(at 15.24 -6.6 0)
+		(layer "F.SilkS")
+		(uuid "1dd040db-65c0-444d-9cc5-97df11fc0e34")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SQP5_30.48mm"
+		(at 15.24 6.6 0)
+		(layer "F.Fab")
+		(uuid "46ad2223-bd1d-4251-87e0-eb9ec7bae016")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b2b8a0f-de1a-40b5-b8fa-85955ad1670c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c0526c96-7b69-4833-be71-01252b26b5b7")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.5 -5.3)
+		(end 31.98 5.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "41a6479f-5cbb-400f-9610-033b3606f5a9")
+	)
+	(fp_circle
+		(center 0 -5.32)
+		(end 0.2 -5.32)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "43e33bb6-ddaf-44ae-ac6e-ede8fcea2e4f")
+	)
+	(fp_rect
+		(start -1.8 -5.6)
+		(end 32.3 5.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "2d2095bd-7750-49e6-90ef-042c8583c033")
+	)
+	(fp_rect
+		(start 3.74 -5)
+		(end 26.74 5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ce217dff-2a91-4a21-a062-1904c58449dd")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.4 2.4)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1ae5313c-73e8-49d8-a3c3-54cb18313740")
+	)
+	(pad "2" thru_hole circle
+		(at 30.48 0)
+		(size 2.4 2.4)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "608cf17e-5fd6-43e1-980b-613fff262f5e")
+	)
+	(embedded_fonts no)
+)

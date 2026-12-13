@@ -2143,6 +2143,12 @@
 					(unit 1)
 				)
 			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.JP1")
+					(unit 1)
+				)
+			)
 			(project "DIV-LM399"
 				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/17cf6c56-2041-5051-a1d4-3df857b877a4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.JP1")
@@ -2265,6 +2271,12 @@
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.R24")
+					(unit 1)
+				)
+			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.R7")
 					(unit 1)
 				)
 			)
@@ -2394,6 +2406,12 @@
 					(unit 1)
 				)
 			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.JP2")
+					(unit 1)
+				)
+			)
 			(project "DIV-LM399"
 				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/17cf6c56-2041-5051-a1d4-3df857b877a4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.JP2")
@@ -2516,6 +2534,12 @@
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.R2")
+					(unit 1)
+				)
+			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.R2")
 					(unit 1)
 				)
 			)
@@ -2659,6 +2683,12 @@
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.U2")
+					(unit 1)
+				)
+			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.U1")
 					(unit 1)
 				)
 			)
@@ -2833,6 +2863,12 @@
 					(unit 1)
 				)
 			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.PL2")
+					(unit 1)
+				)
+			)
 			(project "DIV-LM399"
 				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/17cf6c56-2041-5051-a1d4-3df857b877a4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.PL2")
@@ -3004,6 +3040,12 @@
 					(unit 1)
 				)
 			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.PL3")
+					(unit 1)
+				)
+			)
 			(project "DIV-LM399"
 				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/17cf6c56-2041-5051-a1d4-3df857b877a4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.PL3")
@@ -3126,6 +3168,12 @@
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.R3")
+					(unit 1)
+				)
+			)
+			(project "EDL"
+				(path "/76090258-7e52-4f36-8f7d-2b728e5deb41/4085ecdf-ccda-5f89-abfa-3a70ab0d7337"
+					(reference "EDL.R3")
 					(unit 1)
 				)
 			)

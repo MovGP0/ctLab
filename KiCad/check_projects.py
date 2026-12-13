@@ -120,7 +120,7 @@ def check(project, cli, tmp):
         assert omitted == {"ACV." + ref for ref in manual}, omitted
         check_population(cli, schematic, tmp, "Manual", {
             **dict.fromkeys(manual + digital), "C19": "100µ 25V", "C21": "100µ 25V"})
-    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV"):
+    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV", "EDL"):
         prefix = name.split("-LM")[0].replace("-", "")
         assert all(c.get("ref").startswith(prefix + ".") for c in parts)
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
@@ -133,6 +133,7 @@ def check(project, cli, tmp):
             "DIV": ("U1", 15, 14, "U2", "R2", "R3", "R24", "JP1", "JP2"),
             "DDS": ("U2", 10, 9, "U1", "R3", "R1", "R5", "JP4", "JP5"),
             "ACV": ("U2", 3, 2, "U1", "R1", "R2", "R4", "JP1", "JP2"),
+            "EDL": ("U2", 15, 14, "U1", "R2", "R3", "R7", "JP1", "JP2"),
         }[prefix]
         out_port, in_port = ("PL3", "PL4") if name == "ACV" else ("PL2", "PL3")
         assert net(mcu, txpin) == net(tx, 2)
@@ -148,6 +149,18 @@ def check(project, cli, tmp):
             assert net("PL1", pin) == net("PL1", pin + 1)
         for pin in (7, 8, 9, 10):
             assert net(out_port, pin) == net(in_port, pin)
+        if name == "EDL":
+            check_population(cli, schematic, tmp, "SO8", dict(U4=None, U5=None))
+            assert all(net("U4", pin) == net("U5", pin) for pin in range(1, 9))
+            assert net("U14", 1) == net("PL8", 4) == net("U2", 23)
+            assert net("U14", 2) == net("PL8", 5) == net("U2", 22)
+            assert net("U14", 7) == net("U14", 8) != net("U14", 4)
+            assert net("U7", 8) == net("R28", 2)
+            assert net("U7", 9) == net("R46", 1)
+            for i, (gate, shunt) in enumerate([(54, 66), (61, 68), (65, 64), (62, 63)]):
+                assert net("U7", 4 + i) == net(f"R{gate}", 1) == net("R27", 2 + i)
+                assert net("U7", 13 - i) == net(f"R{shunt}", 1) == net(f"Q{i+4}", 3)
+                assert net(f"R{shunt}", 2) == net("PL11", 4) != net("PL11", 3)
         if name == "ACV":
             bits = [net("U5", 1), net("U5", 16), net("U7", 6), net("R19", 1)]
             assert net("U9", 6) == bits[2]
