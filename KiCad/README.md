@@ -4,7 +4,7 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-The routing drafts follow the article images and corresponding copper plots. KiCad checks all connections on AD16-8, ADA-IO, DA12-8, DCG-FIX, DIV, FPGA, IO8-32 and JTAG. DIV and DIV-LM399 are two assemblies of the same layout. The remaining 14 layouts are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
+The routing drafts follow the article images and corresponding copper plots. KiCad checks all connections on AD16-8, ADA-IO, ADC192, DA12-8, DCG-FIX, DIV, FPGA, IO8-32, JTAG, OUT8, PM8, SSR8 and TRMSC. DIV and DIV-LM399 are two assemblies of the same layout. The remaining 9 layouts are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |

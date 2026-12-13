@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
-ROUTED = {"AD16-8", "ADA-IO", "DA12-8", "DCG-FIX", "DIV", "DIV-LM399", "FPGA", "IO8-32",
-          "JTAG"}
+ROUTED = {"AD16-8", "ADA-IO", "ADC192", "DA12-8", "DCG-FIX", "DIV", "DIV-LM399", "FPGA",
+          "IO8-32", "JTAG", "OUT8", "PM8", "SSR8", "TRMSC"}
 
 
 @lru_cache(maxsize=None)
