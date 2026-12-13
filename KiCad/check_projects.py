@@ -111,15 +111,35 @@ def check(project, cli, tmp):
         check_population(cli, schematic, tmp, "DIV", dict(
             R3="27k", R7="10k", R8="82k", R10="8k2", R11="1k", R20="27k",
             JP2="Full gain - fit shunt", PL3=None, PL4=None, PL5=None))
-    if name == "ACV":
-        manual = "S1 PL8 UA1 L2 R13 R18 C7 C13 C18".split() + [f"D{i}" for i in range(1, 11)]
-        digital = ("PL1 PL3 PL4 PL5 PL6 PL7 U1 U2 U3 U4 JP1 JP2 JP3 JP4 JP5 LED1 L1 XTAL1 "
-                   "R1 R2 R3 R4 R5 R6 R7 R8 R9 R11 R12 D11 D12 D13 D14 "
-                   "C1 C2 C3 C4 C5 C6 C8 C9 C10 C11 C12 C15 C16").split()
-        omitted = {p.get("ref") for p in parts if p.find("property[@name='dnp']") is not None}
-        assert omitted == {"ACV." + ref for ref in manual}, omitted
-        check_population(cli, schematic, tmp, "Manual", {
-            **dict.fromkeys(manual + digital), "C19": "100µ 25V", "C21": "100µ 25V"})
+    if name in ("ACV", "ACV-MANUAL"):
+        manual = name == "ACV-MANUAL"
+        refs = {c.get("ref"): c.findtext("value") for c in parts}
+        assert all(r.startswith("ACV.") for r in refs)
+        assert not any(c.find("property[@name='dnp']") is not None for c in parts)
+        for ref in ("C19", "C21"):
+            assert refs["ACV." + ref] == ("100µ 25V" if manual else "1000µ 25V")
+        signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+
+        def net(ref, pin):
+            return signals[("ACV." + ref, str(pin))]
+
+        bits = [net("U5", 1), net("U5", 16), net("U7", 6), net("R19", 1)]
+        assert net("U9", 6) == bits[2]
+        if manual:
+            assert net("S1", 13) == net("PL8", 1) == net("PL2", 2)
+            for pos, code in enumerate([8, 9, 0, 1, 4, 5, 6, 7], 1):
+                contact = net("S1", pos)
+                active = {contact}
+                for d in range(1, 11):
+                    if net(f"D{d}", 2) == contact:
+                        active.add(net(f"D{d}", 1))
+                assert sum(1 << i for i, bit in enumerate(bits) if bit in active) == code, pos
+        else:
+            assert net("U3", 2) == net("C17", 2)
+            assert net("U4", 2) == net("C14", 2)
+            for i, bit in enumerate(bits):
+                assert net(f"D{14-i}", 1) == bit
+                assert net(f"D{14-i}", 2) == net("U2", 14 + i)
     if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV", "EDL"):
         prefix = name.split("-LM")[0].replace("-", "")
         assert all(c.get("ref").startswith(prefix + ".") for c in parts)
@@ -161,20 +181,6 @@ def check(project, cli, tmp):
                 assert net("U7", 4 + i) == net(f"R{gate}", 1) == net("R27", 2 + i)
                 assert net("U7", 13 - i) == net(f"R{shunt}", 1) == net(f"Q{i+4}", 3)
                 assert net(f"R{shunt}", 2) == net("PL11", 4) != net("PL11", 3)
-        if name == "ACV":
-            bits = [net("U5", 1), net("U5", 16), net("U7", 6), net("R19", 1)]
-            assert net("U9", 6) == bits[2]
-            assert net("S1", 13) == net("PL8", 1) == net("U2", 7)
-            for i, bit in enumerate(bits):
-                assert net(f"D{14-i}", 1) == bit
-                assert net(f"D{14-i}", 2) == net("U2", 14 + i)
-            for pos, code in enumerate([8, 9, 0, 1, 4, 5, 6, 7], 1):
-                contact = net("S1", pos)
-                active = {contact}
-                for d in range(1, 11):
-                    if net(f"D{d}", 2) == contact:
-                        active.add(net(f"D{d}", 1))
-                assert sum(1 << i for i, bit in enumerate(bits) if bit in active) == code, pos
     if name in ("DIV", "DIV-LM399"):
         assert nets["/Controller/DIV.U1:XTAL2"] == {
             ("DIV.U1", "12"), ("DIV.XTAL1", "2"), ("DIV.C2", "1")
@@ -205,6 +211,19 @@ def compare_references(tmp):
                           if p.get("ref") in common) for net in nets} - {frozenset()}
 
     assert connections(fixed) == connections(adjustable)
+
+    digital, controlled = read("ACV")
+    manual, standalone = read("ACV-MANUAL")
+    common = digital.keys() & manual.keys()
+    assert len(common) == 90
+    assert {r for r in common if digital[r] != manual[r]} == {"ACV.C19", "ACV.C21"}
+    assert connections(controlled) == connections(standalone)
+    manual_only = "S1 PL8 UA1 L2 R13 R18 C7 C13 C18".split() + [f"D{i}" for i in range(1, 11)]
+    assert manual.keys() - common == {"ACV." + ref for ref in manual_only}
+    controller_only = ("PL1 PL3 PL4 PL5 PL6 PL7 U1 U2 U3 U4 JP1 JP2 JP3 JP4 JP5 LED1 L1 XTAL1 "
+                       "R1 R2 R3 R4 R5 R6 R7 R8 R9 R11 R12 D11 D12 D13 D14 "
+                       "C1 C2 C3 C4 C5 C6 C8 C9 C10 C11 C12 C15 C16").split()
+    assert digital.keys() - common == {"ACV." + ref for ref in controller_only}
 
 
 def main():

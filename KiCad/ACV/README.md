@@ -1,10 +1,12 @@
 # ACV stereo preamplifier
 
-See c’t 26/2007, p. 210 for the circuit and pp. 214–215 for the two parts lists. Use the default assembly for the controller, RMS converters and ADC192 interface. Select **Manual** in KiCad for standalone use. Export the BOM with the DNP column visible.
+See c’t 26/2007, p. 210 for the circuit and pp. 214–215 for the two parts lists. Open [ACV](ACV.kicad_pro) for the controller, RMS converters and ADC192 interface. Open [ACV-MANUAL](../ACV-MANUAL/ACV-MANUAL.kicad_pro) for the panel switch and DC/DC converter. Each project exports its own BOM.
+
+The [Range sheet](../shared/ACV/Range.kicad_sch) contains the relay driver, control pull-downs, PL2 and common rail filtering. The [Stereo sheet](../shared/ACV/Stereo.kicad_sch) contains both signal paths and the two RMS taps. The manual parts list retains C17 and C14. Their output pins are intentionally open at the manual sheet boundary. Edit shared circuitry through either project and check both exports afterwards.
 
 ## Supply choices
 
-**Use one supply only.** With PL1 connected, omit UA1, R13, R18 and the converter filter. PL2 shares the 5 V rail. The default assembly retains the two 1,000 µF reservoirs. Select Manual for PL2 power with PL1, the bus, controller, extension and RMS circuitry omitted. R10 links AGnd to DGnd, so the finished board has a common return.
+**Use one supply only.** The controller board takes power from PL1 and retains the two 1,000 µF reservoirs. PL2 shares the 5 V rail. The manual board takes power from PL2 and generates the analogue rails locally. R10 links AGnd to DGnd, so the finished board has a common return.
 
 The article specifies a generic 2 W converter. The selected [TRACO TBA 2-0522, pp. 1–3](https://www.tracopower.com/sites/default/files/products/datasheets/tba2_datasheet.pdf) uses pins 1, 2, 4, 5 and 6 for +5 V, return, −12 V, common and +12 V. Match these physical pins if substituting another part. Its limit is **220 µF per output**. Count all downstream capacitors conservatively, even behind the 10 Ω resistors.
 

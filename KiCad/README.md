@@ -37,7 +37,7 @@ These are schematic captures only. Mains protection, insulation, clearances, tra
 
 ## ACV and ADC192
 
-[ACV](ACV/ACV.kicad_pro) defaults to digital control. PL6 and PL9 mate with ADC192 PL1 and PL2. The `Manual` variant selects the panel switch and standalone converter. Review the [power calculations, switch wiring and RMS channel assignments](ACV/README.md) before assembly.
+[ACV](ACV/ACV.kicad_pro) has digital control. PL6 and PL9 mate with ADC192 PL1 and PL2. [ACV-MANUAL](ACV-MANUAL/ACV-MANUAL.kicad_pro) has the rotary switch and standalone converter. Both projects use [Range](shared/ACV/Range.kicad_sch) and [Stereo](shared/ACV/Stereo.kicad_sch) and retain the `ACV.` references. See the [power calculations, switch wiring and RMS channel assignments](ACV/README.md).
 
 ## DDS and TRMSC
 

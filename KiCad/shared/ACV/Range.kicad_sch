@@ -1,0 +1,3321 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "5ac644af-7861-58d1-8b7f-624c4e8c3baf")
+	(paper "A3")
+	(title_block
+		(title "ACV   /   Gain selection and rail bypass")
+		(comment 1 "ct.07.26.208-215")
+	)
+	(lib_symbols
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Diode:1N4148"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1N4148"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "100V 0.15A standard switching diode, DO-35"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?35*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "1N4148_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1N4148_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_BJT:BC547"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BC547"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BC550-D.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "0.1A Ic, 45V Vce, Small Signal NPN Transistor, TO-92"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "NPN"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=C 2=B 3=E"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "NPN Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO?92*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BC547_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BC547_1_1"
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 19.05 146.05)
+		(end 173.99 186.69)
+		(stroke
+			(width 0.22)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "55fba2eb-f875-5084-8e8a-d56438bfac13")
+	)
+	(rectangle
+		(start 19.05 48.26)
+		(end 204.47 97.79)
+		(stroke
+			(width 0.22)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d2c8ea2a-5af5-5091-a32c-e519121ecfec")
+	)
+	(rectangle
+		(start 213.36 48.26)
+		(end 398.78 105.41)
+		(stroke
+			(width 0.22)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d4f76823-6bf4-5daa-891c-e566b281d81c")
+	)
+	(text "5 V header, rail bypass and ground link"
+		(exclude_from_sim no)
+		(at 217.17 52.451 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "3a81202e-3a7a-51f3-b6ee-f7859a44ac52")
+	)
+	(text "A0   U5 pin 1      •      A1   U5 pin 16      •      A2   U7 and U9 pin 6      •      A3   R19 pin 1      •      Coil return   D15 pin 2"
+		(exclude_from_sim no)
+		(at 19.05 31.75 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "887eb391-d8a4-58cc-bf82-8a19032b040d")
+	)
+	(text "ACV   /   Gain selection and rail bypass"
+		(exclude_from_sim no)
+		(at 19.05 20.32 0)
+		(effects
+			(font
+				(size 2.4 2.4)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "8f66653b-2f94-5834-8fda-a4f6e0a156af")
+	)
+	(text "Control pull-downs and relay driver"
+		(exclude_from_sim no)
+		(at 22.86 52.451 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "ca1856f2-8fa5-5f8c-8281-8026a55434d3")
+	)
+	(text "Sheet connections"
+		(exclude_from_sim no)
+		(at 22.86 150.241 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d825a41c-7bab-5bd6-af68-e6cfa85a3e8d")
+	)
+	(wire
+		(pts
+			(xy 237.49 88.9) (xy 237.49 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00e60e3d-64d5-5a58-990f-e4dfc3c0ecf1")
+	)
+	(wire
+		(pts
+			(xy 111.76 165.1) (xy 120.65 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02853320-a02f-5e46-b226-2342a8a6c1f5")
+	)
+	(wire
+		(pts
+			(xy 50.8 165.1) (xy 59.69 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07fecf6d-a5f0-5a96-b6f8-e9c67f39de88")
+	)
+	(wire
+		(pts
+			(xy 111.76 175.26) (xy 120.65 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d647f8c-6bb8-5af5-809e-118882ce88d8")
+	)
+	(wire
+		(pts
+			(xy 288.29 62.23) (xy 288.29 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10a04e4d-00bb-5b94-8111-980feeec0968")
+	)
+	(wire
+		(pts
+			(xy 50.8 170.18) (xy 59.69 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "120f4ca1-c4b8-502e-a120-f2e5fdb11b6d")
+	)
+	(wire
+		(pts
+			(xy 334.01 81.28) (xy 334.01 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14d63975-90c2-5b2d-98ba-fa5ab1eacc69")
+	)
+	(wire
+		(pts
+			(xy 45.72 80.01) (xy 45.72 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1db52020-706f-5e52-88dd-7d4fde7da2d2")
+	)
+	(wire
+		(pts
+			(xy 50.8 180.34) (xy 59.69 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "208504e9-83fb-544d-9023-aa25122e0f11")
+	)
+	(wire
+		(pts
+			(xy 180.34 62.23) (xy 180.34 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26ae555e-dd16-5da8-861c-7afdcaec9703")
+	)
+	(wire
+		(pts
+			(xy 88.9 69.85) (xy 88.9 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28c598b1-1d4a-53f8-b6af-3cca9976121d")
+	)
+	(wire
+		(pts
+			(xy 134.62 81.28) (xy 134.62 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "291df452-11b3-5d8a-91e0-d3a03f697903")
+	)
+	(wire
+		(pts
+			(xy 288.29 69.85) (xy 288.29 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b1040e1-67d8-500c-bf1d-f6952e981d36")
+	)
+	(wire
+		(pts
+			(xy 134.62 88.9) (xy 134.62 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "455fce54-e156-5dfc-95b9-a3f7aabcb24c")
+	)
+	(wire
+		(pts
+			(xy 234.95 73.66) (xy 231.14 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46fe8649-fe93-56ea-b6d0-ba47b63b49bd")
+	)
+	(wire
+		(pts
+			(xy 334.01 62.23) (xy 334.01 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47e0f5ac-12d5-5d99-afb2-31251c3e09ac")
+	)
+	(wire
+		(pts
+			(xy 92.71 85.09) (xy 96.52 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f841411-d953-57f9-b34d-5f1ddd56220c")
+	)
+	(wire
+		(pts
+			(xy 234.95 71.12) (xy 231.14 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "510c3cb6-bc53-55c3-a80c-4bb2a22f4a90")
+	)
+	(wire
+		(pts
+			(xy 111.76 160.02) (xy 120.65 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "527179ac-bd18-590d-9eea-f92fe12dc760")
+	)
+	(wire
+		(pts
+			(xy 38.1 85.09) (xy 34.29 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "747cb21d-fa1b-58af-b3d9-920f31a659b4")
+	)
+	(wire
+		(pts
+			(xy 180.34 69.85) (xy 180.34 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a818726-db98-5ab0-bc12-46ae52509ac1")
+	)
+	(wire
+		(pts
+			(xy 45.72 90.17) (xy 45.72 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bc45fd4-d92a-55d2-aad2-074a8da0732c")
+	)
+	(wire
+		(pts
+			(xy 334.01 88.9) (xy 334.01 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "820dfbdc-62c8-55b4-a1aa-99b0e6282d3a")
+	)
+	(wire
+		(pts
+			(xy 111.76 170.18) (xy 120.65 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7fffd7a-5ebe-57ed-942e-03076040f1fb")
+	)
+	(wire
+		(pts
+			(xy 111.76 180.34) (xy 120.65 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab86c747-9187-5d3d-a8a1-e28423f05917")
+	)
+	(wire
+		(pts
+			(xy 85.09 85.09) (xy 81.28 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1f32b94-3992-50eb-b3f0-71af873a3a78")
+	)
+	(wire
+		(pts
+			(xy 50.8 175.26) (xy 59.69 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6116fcb-5497-5615-9113-bf4b6ad4a7c9")
+	)
+	(wire
+		(pts
+			(xy 50.8 160.02) (xy 59.69 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "befe02bb-e29d-5a4b-a351-b636d7118cfd")
+	)
+	(wire
+		(pts
+			(xy 288.29 88.9) (xy 288.29 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c02c000f-f82e-5ec2-85f0-d6863a338646")
+	)
+	(wire
+		(pts
+			(xy 288.29 81.28) (xy 288.29 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf48efe1-8311-5049-a874-9e536d58c04c")
+	)
+	(wire
+		(pts
+			(xy 134.62 69.85) (xy 134.62 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4e1ad57-4b53-57be-a8c3-1f5fa9439f18")
+	)
+	(wire
+		(pts
+			(xy 237.49 96.52) (xy 237.49 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d67696fa-2e1d-5496-bd5b-923638c50e41")
+	)
+	(wire
+		(pts
+			(xy 88.9 62.23) (xy 88.9 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8840ff2-16e6-528d-a729-678c0abbda84")
+	)
+	(wire
+		(pts
+			(xy 43.18 62.23) (xy 43.18 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee539bf1-7e39-515c-bedc-e56d01244969")
+	)
+	(wire
+		(pts
+			(xy 43.18 69.85) (xy 43.18 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f01813ee-5dce-5149-9a2f-75eb0fc3f490")
+	)
+	(wire
+		(pts
+			(xy 134.62 62.23) (xy 134.62 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f411fc8f-8e73-56f3-8234-f78ed0c192d2")
+	)
+	(wire
+		(pts
+			(xy 334.01 69.85) (xy 334.01 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdc6c449-58d1-5c08-8f5c-98d97064fbeb")
+	)
+	(label "DVcc"
+		(at 59.69 160.02 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "003ed058-eca1-572c-babc-294ed5a7bb56")
+	)
+	(label "ACV.R19:Pin1"
+		(at 134.62 77.47 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e2eae75-8a01-58bf-94b8-c0eaab9faded")
+	)
+	(label "DGnd"
+		(at 45.72 93.98 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "151f78d7-3206-5adf-8fbb-c59cffd774b9")
+	)
+	(label "V--"
+		(at 334.01 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "20726591-d348-5fc7-a963-78f83333ae33")
+	)
+	(label "DVcc"
+		(at 81.28 85.09 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "298a6ecd-3dc2-57cc-8729-7643dac3e452")
+	)
+	(label "AGnd"
+		(at 288.29 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f8e1748-d811-5717-b6be-59cd35993003")
+	)
+	(label "ACV.D15:Pin2"
+		(at 120.65 180.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "2fa655e7-484d-59fa-b946-7d7d49efe3dc")
+	)
+	(label "ACV.Q1:Pin2"
+		(at 134.62 92.71 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "2fc6b198-ff69-516b-8380-b8762a21c762")
+	)
+	(label "ACV.U5:A0"
+		(at 120.65 160.02 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "37702397-97f7-5cba-80e3-271380d8bccb")
+	)
+	(label "ACV.R19:Pin1"
+		(at 120.65 175.26 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "37bfd642-e7dc-5dce-9474-8b8379ec1511")
+	)
+	(label "ACV.U5:A1"
+		(at 88.9 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "490f30f5-d5d1-51f2-af02-424490c0c572")
+	)
+	(label "DGnd"
+		(at 288.29 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "4950b67d-1a2b-590c-8f5b-be2ec5ea723b")
+	)
+	(label "DGnd"
+		(at 180.34 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "565db112-38e6-5634-b654-1af08d276941")
+	)
+	(label "ACV.U7:IN"
+		(at 120.65 170.18 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "56acc864-4ff8-5963-a5bb-96ba08192269")
+	)
+	(label "AGnd"
+		(at 237.49 100.33 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "570e2781-e6a5-5168-9fae-7f7e99ef742f")
+	)
+	(label "DGnd"
+		(at 88.9 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "65274ba0-7ecf-522f-832c-f58486039d34")
+	)
+	(label "ACV.D15:Pin2"
+		(at 45.72 76.2 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e382fd7-0e91-5113-9001-2e651145818a")
+	)
+	(label "DGnd"
+		(at 43.18 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7474f04a-3233-57e5-9c2c-c8255177f19b")
+	)
+	(label "ACV.U5:A0"
+		(at 43.18 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "76fe7148-6fb8-5f2d-abab-0f0e08043af9")
+	)
+	(label "ACV.D15:Pin2"
+		(at 96.52 85.09 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "78a33f2f-84a9-512f-b78e-fe31b63ad8f4")
+	)
+	(label "V--"
+		(at 59.69 180.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "79fb6056-4e2f-5e0a-9c2c-bce5114265e8")
+	)
+	(label "ACV.U5:A1"
+		(at 120.65 165.1 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c67a67f-ae58-5a7c-9aa9-026a0ca25630")
+	)
+	(label "V++"
+		(at 59.69 175.26 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7e402c49-959c-5dc2-bf5f-d2caa93362f9")
+	)
+	(label "ACV.U7:IN"
+		(at 134.62 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "8123a500-b47e-57bb-b139-a5e7b21db763")
+	)
+	(label "DVcc"
+		(at 231.14 73.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "84c88c16-2706-502e-885e-33ded39b0b2b")
+	)
+	(label "AGnd"
+		(at 288.29 92.71 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c2114bc-db06-548f-9e01-2a8f2016d227")
+	)
+	(label "ACV.R19:Pin1"
+		(at 180.34 58.42 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6fdc002-8423-5e19-b879-0a88a2efcaa3")
+	)
+	(label "AGnd"
+		(at 334.01 92.71 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c7002d85-d0fa-5fab-92e1-0c40bd5ecfdf")
+	)
+	(label "DGnd"
+		(at 59.69 165.1 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9dec67b-1756-59a0-a700-deda437f4e0e")
+	)
+	(label "DGnd"
+		(at 231.14 71.12 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "cad5a982-7362-5a6b-a7a0-8c7b0d7ddf43")
+	)
+	(label "AGnd"
+		(at 334.01 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "d9429235-8ccc-5405-8cee-897f252be46d")
+	)
+	(label "AGnd"
+		(at 59.69 170.18 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd7c687a-5440-5554-8545-520f640168e1")
+	)
+	(label "V++"
+		(at 334.01 77.47 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "de21fab9-a80c-5d38-b4d3-0533ed4330e3")
+	)
+	(label "V++"
+		(at 288.29 77.47 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e29575eb-6e71-5cf7-9b9c-38d8aa63227e")
+	)
+	(label "ACV.Q1:Pin2"
+		(at 34.29 85.09 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "e87ff72a-a75a-5cb2-98ff-26eb7e26dbc4")
+	)
+	(label "V--"
+		(at 237.49 85.09 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd2cb1e8-c49b-5e2f-8d1c-33653cfbf199")
+	)
+	(label "DGnd"
+		(at 134.62 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "fdc8d9d4-d530-585f-b5f0-d5c57fd22975")
+	)
+	(hierarchical_label "AGnd"
+		(shape passive)
+		(at 50.8 170.18 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "01042fb6-3cd7-5aeb-80ad-d272d346b485")
+	)
+	(hierarchical_label "ACV.U5:A0"
+		(shape passive)
+		(at 111.76 160.02 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "04e1f484-0a46-5ac1-b233-b28370e5ea13")
+	)
+	(hierarchical_label "ACV.R19:Pin1"
+		(shape passive)
+		(at 111.76 175.26 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "0b953603-9c68-5f21-8957-a81fb1dffcfd")
+	)
+	(hierarchical_label "V++"
+		(shape passive)
+		(at 50.8 175.26 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "22e3c4c1-1f44-5819-aa66-c5d8a8d3bd13")
+	)
+	(hierarchical_label "V--"
+		(shape passive)
+		(at 50.8 180.34 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "4e797b95-58f7-5412-b3b6-4b8095818308")
+	)
+	(hierarchical_label "DGnd"
+		(shape passive)
+		(at 50.8 165.1 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "5839a660-7981-5b39-a4eb-a43636a02624")
+	)
+	(hierarchical_label "ACV.U7:IN"
+		(shape passive)
+		(at 111.76 170.18 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "7f969102-e247-5ac9-8d80-17b0aacc9e8a")
+	)
+	(hierarchical_label "ACV.D15:Pin2"
+		(shape passive)
+		(at 111.76 180.34 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "948843af-76d8-582e-a81b-fea892d62146")
+	)
+	(hierarchical_label "DVcc"
+		(shape passive)
+		(at 50.8 160.02 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "d9883668-ea68-57e9-a1e5-1597673886b3")
+	)
+	(hierarchical_label "ACV.U5:A1"
+		(shape passive)
+		(at 111.76 165.1 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "e60b6ea6-ecdf-50a1-aa55-9565f8228d8d")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 288.29 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0705f5f5-8b58-58ff-ae12-3dd7346e4292")
+		(property "Reference" "ACV.R10"
+			(at 281.94 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0R"
+			(at 281.94 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 288.29 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+			(at 288.29 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 288.29 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "R"
+			(at 288.29 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 288.29 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "827e6a36-9b31-512d-b80c-d078fcd0249f")
+		)
+		(pin "2"
+			(uuid "db894336-07e5-597f-b592-23f36c41aa32")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.R10")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 334.01 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ff1c092-11d4-5bd5-9e66-546363420214")
+		(property "Reference" "ACV.C36"
+			(at 327.66 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n"
+			(at 327.66 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 334.01 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/45171/kseries.pdf"
+			(at 334.01 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 334.01 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "C"
+			(at 334.01 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "C"
+			(at 334.01 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7483f5cd-6641-52e1-93ba-9c39d4cca9ff")
+		)
+		(pin "2"
+			(uuid "114519c1-0a9d-5232-883b-3051e1563548")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.C36")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.C36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 134.62 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "23c04de8-a35f-5023-bafa-4accfb11428d")
+		(property "Reference" "ACV.R19"
+			(at 128.27 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2k7"
+			(at 128.27 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 134.62 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+			(at 134.62 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 134.62 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "R"
+			(at 134.62 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 134.62 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "833a24db-6b34-5c4f-b485-2a1578363970")
+		)
+		(pin "2"
+			(uuid "9aa09e07-6932-5bb0-9f6b-568771e3dcf0")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.R19")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 334.01 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4e724fc2-cdaf-50d9-a83d-9cd2991ef630")
+		(property "Reference" "ACV.C27"
+			(at 327.66 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n"
+			(at 327.66 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 334.01 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/45171/kseries.pdf"
+			(at 334.01 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 334.01 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "C"
+			(at 334.01 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "C"
+			(at 334.01 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f9958ac1-fd0e-5f63-b8f0-cdfdf53a3a16")
+		)
+		(pin "2"
+			(uuid "e1b08f87-f079-5a02-b274-663d1e720d08")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.C27")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.C27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 237.49 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a881c545-54a2-5d53-b888-a00220bdbdd3")
+		(property "Reference" "ACV.C35"
+			(at 231.14 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n"
+			(at 231.14 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 237.49 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/45171/kseries.pdf"
+			(at 237.49 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 237.49 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "C"
+			(at 237.49 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "C"
+			(at 237.49 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "99a9a0e9-901d-58b1-a9de-0e830eaa74ab")
+		)
+		(pin "2"
+			(uuid "802017b1-5000-545e-b548-02ab5ee9381e")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.C35")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.C35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:BC547")
+		(at 43.18 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ab015fcd-3e1e-554d-867d-ef123b38257a")
+		(property "Reference" "ACV.Q1"
+			(at 36.83 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "BC547B"
+			(at 36.83 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+			(at 43.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf"
+			(at 43.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "0.1A Ic, 45V Vce, Small Signal NPN Transistor, TO-92"
+			(at 43.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "V"
+			(at 43.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "K"
+			(at 43.18 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "de6c82b0-d2ba-5339-bd76-a3a039ec8006")
+		)
+		(pin "2"
+			(uuid "eaf0b2df-2259-5301-8138-9e9c74f7a827")
+		)
+		(pin "3"
+			(uuid "9a024494-7ce2-550a-a4b2-9b76f9e3478f")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.Q1")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N4148")
+		(at 88.9 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac8fe657-49eb-5dc9-92ee-7e0c975a487a")
+		(property "Reference" "ACV.D15"
+			(at 88.9 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+			)
+		)
+		(property "Value" "1N4148"
+			(at 88.9 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 88.9 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/81857/1n4148.pdf"
+			(at 88.9 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "100V 0.15A standard switching diode, DO-35"
+			(at 88.9 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "V"
+			(at 88.9 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 88.9 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "403fb818-4d28-5530-a4b9-dc880501da02")
+		)
+		(pin "2"
+			(uuid "89cf8353-6781-5f7a-80d4-036d8689649c")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.D15")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.D15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 240.03 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b95b92cf-7651-5712-92e5-f5ac9c597fc3")
+		(property "Reference" "ACV.PL2"
+			(at 240.03 58.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+			)
+		)
+		(property "Value" "External 5 V"
+			(at 240.03 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300211121.pdf"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "X"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "X"
+			(at 240.03 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "46d065e1-2332-5431-9b9d-2fdf596bf2e1")
+		)
+		(pin "2"
+			(uuid "cf749a30-c886-5686-9c63-dbfdf32e7a33")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.PL2")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.PL2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 288.29 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c746434e-8aab-54a5-a914-a86dc918a0c3")
+		(property "Reference" "ACV.C28"
+			(at 281.94 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n"
+			(at 281.94 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 288.29 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/45171/kseries.pdf"
+			(at 288.29 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 288.29 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "C"
+			(at 288.29 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "C"
+			(at 288.29 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "263240d8-ad4b-5e9f-a6f6-ecd277025aca")
+		)
+		(pin "2"
+			(uuid "424b3fb2-05de-5490-842b-4e80e83ec619")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.C28")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.C28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 88.9 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ca3ff081-2fa2-544f-a717-979c15126f1c")
+		(property "Reference" "ACV.R16"
+			(at 82.55 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 82.55 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 88.9 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+			(at 88.9 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 88.9 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "R"
+			(at 88.9 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 88.9 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "056d9442-0696-5a2a-80cd-e052e294a621")
+		)
+		(pin "2"
+			(uuid "3810c92b-3f08-56fe-8a9a-a3385e7e31a2")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.R16")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 134.62 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d52e5a68-2886-5ef3-a806-863a12de5c3b")
+		(property "Reference" "ACV.R15"
+			(at 128.27 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 128.27 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "R"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 134.62 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4dff6d79-8bbf-5d5b-8d91-75f48ca04c45")
+		)
+		(pin "2"
+			(uuid "6e83ef33-7c9b-5b62-a8aa-71638d90858c")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.R15")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 180.34 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d58f8988-fa6d-5910-93b7-d5504b2d1c44")
+		(property "Reference" "ACV.R14"
+			(at 173.99 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 173.99 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 180.34 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+			(at 180.34 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 180.34 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "R"
+			(at 180.34 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 180.34 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "18622527-5216-52d5-beea-d5dbef452685")
+		)
+		(pin "2"
+			(uuid "46f570b3-6f50-5687-8682-738912cb4e52")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.R14")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 43.18 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e64fc77f-ee09-5ba2-b3fd-a8e89f035bfe")
+		(property "Reference" "ACV.R17"
+			(at 36.83 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.07 1.07)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 36.83 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 43.18 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+			(at 43.18 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 43.18 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "DIN 40719-2" "R"
+			(at 43.18 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "R"
+			(at 43.18 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "649556e2-6a2c-5093-a042-8a9dd52490f1")
+		)
+		(pin "2"
+			(uuid "1ae4dab8-dd43-5790-a8bc-75ec8468fce4")
+		)
+		(instances
+			(project "ACV-MANUAL"
+				(path "/dd490189-98fd-59e5-ba3e-40521dbeefdd/004b06fc-f20a-590f-b6da-502a03425eda"
+					(reference "ACV.R17")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/5ac644af-7861-58d1-8b7f-624c4e8c3baf"
+					(reference "ACV.R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(group "Control pull-downs and relay driver"
+		(uuid "996a5bb1-aa83-5aba-b3fe-dd368b4296ed")
+		(members "0e2eae75-8a01-58bf-94b8-c0eaab9faded" "151f78d7-3206-5adf-8fbb-c59cffd774b9"
+			"1db52020-706f-5e52-88dd-7d4fde7da2d2" "23c04de8-a35f-5023-bafa-4accfb11428d"
+			"26ae555e-dd16-5da8-861c-7afdcaec9703" "28c598b1-1d4a-53f8-b6af-3cca9976121d"
+			"291df452-11b3-5d8a-91e0-d3a03f697903" "298a6ecd-3dc2-57cc-8729-7643dac3e452"
+			"2fc6b198-ff69-516b-8380-b8762a21c762" "455fce54-e156-5dfc-95b9-a3f7aabcb24c"
+			"490f30f5-d5d1-51f2-af02-424490c0c572" "4f841411-d953-57f9-b34d-5f1ddd56220c"
+			"565db112-38e6-5634-b654-1af08d276941" "65274ba0-7ecf-522f-832c-f58486039d34"
+			"6e382fd7-0e91-5113-9001-2e651145818a" "7474f04a-3233-57e5-9c2c-c8255177f19b"
+			"747cb21d-fa1b-58af-b3d9-920f31a659b4" "76fe7148-6fb8-5f2d-abab-0f0e08043af9"
+			"78a33f2f-84a9-512f-b78e-fe31b63ad8f4" "7a818726-db98-5ab0-bc12-46ae52509ac1"
+			"7bc45fd4-d92a-55d2-aad2-074a8da0732c" "8123a500-b47e-57bb-b139-a5e7b21db763"
+			"a6fdc002-8423-5e19-b879-0a88a2efcaa3" "ab015fcd-3e1e-554d-867d-ef123b38257a"
+			"ac8fe657-49eb-5dc9-92ee-7e0c975a487a" "b1f32b94-3992-50eb-b3f0-71af873a3a78"
+			"ca1856f2-8fa5-5f8c-8281-8026a55434d3" "ca3ff081-2fa2-544f-a717-979c15126f1c"
+			"d2c8ea2a-5af5-5091-a32c-e519121ecfec" "d4e1ad57-4b53-57be-a8c3-1f5fa9439f18"
+			"d52e5a68-2886-5ef3-a806-863a12de5c3b" "d58f8988-fa6d-5910-93b7-d5504b2d1c44"
+			"d8840ff2-16e6-528d-a729-678c0abbda84" "e64fc77f-ee09-5ba2-b3fd-a8e89f035bfe"
+			"e87ff72a-a75a-5cb2-98ff-26eb7e26dbc4" "ee539bf1-7e39-515c-bedc-e56d01244969"
+			"f01813ee-5dce-5149-9a2f-75eb0fc3f490" "f411fc8f-8e73-56f3-8234-f78ed0c192d2"
+			"fdc8d9d4-d530-585f-b5f0-d5c57fd22975"
+		)
+	)
+	(group "Sheet connections"
+		(uuid "bc36edcf-2ba2-5bc8-a9fe-ffcdb2f76beb")
+		(members "003ed058-eca1-572c-babc-294ed5a7bb56" "01042fb6-3cd7-5aeb-80ad-d272d346b485"
+			"02853320-a02f-5e46-b226-2342a8a6c1f5" "04e1f484-0a46-5ac1-b233-b28370e5ea13"
+			"07fecf6d-a5f0-5a96-b6f8-e9c67f39de88" "0b953603-9c68-5f21-8957-a81fb1dffcfd"
+			"0d647f8c-6bb8-5af5-809e-118882ce88d8" "120f4ca1-c4b8-502e-a120-f2e5fdb11b6d"
+			"208504e9-83fb-544d-9023-aa25122e0f11" "22e3c4c1-1f44-5819-aa66-c5d8a8d3bd13"
+			"2fa655e7-484d-59fa-b946-7d7d49efe3dc" "37702397-97f7-5cba-80e3-271380d8bccb"
+			"37bfd642-e7dc-5dce-9474-8b8379ec1511" "4e797b95-58f7-5412-b3b6-4b8095818308"
+			"527179ac-bd18-590d-9eea-f92fe12dc760" "55fba2eb-f875-5084-8e8a-d56438bfac13"
+			"56acc864-4ff8-5963-a5bb-96ba08192269" "5839a660-7981-5b39-a4eb-a43636a02624"
+			"79fb6056-4e2f-5e0a-9c2c-bce5114265e8" "7c67a67f-ae58-5a7c-9aa9-026a0ca25630"
+			"7e402c49-959c-5dc2-bf5f-d2caa93362f9" "7f969102-e247-5ac9-8d80-17b0aacc9e8a"
+			"948843af-76d8-582e-a81b-fea892d62146" "a7fffd7a-5ebe-57ed-942e-03076040f1fb"
+			"ab86c747-9187-5d3d-a8a1-e28423f05917" "b6116fcb-5497-5615-9113-bf4b6ad4a7c9"
+			"befe02bb-e29d-5a4b-a351-b636d7118cfd" "c9dec67b-1756-59a0-a700-deda437f4e0e"
+			"d825a41c-7bab-5bd6-af68-e6cfa85a3e8d" "d9883668-ea68-57e9-a1e5-1597673886b3"
+			"dd7c687a-5440-5554-8545-520f640168e1" "e60b6ea6-ecdf-50a1-aa55-9565f8228d8d"
+		)
+	)
+	(group "5 V header, rail bypass and ground link"
+		(uuid "e967162f-ff36-55f0-81a2-9762793d2e76")
+		(members "00e60e3d-64d5-5a58-990f-e4dfc3c0ecf1" "0705f5f5-8b58-58ff-ae12-3dd7346e4292"
+			"10a04e4d-00bb-5b94-8111-980feeec0968" "14d63975-90c2-5b2d-98ba-fa5ab1eacc69"
+			"1ff1c092-11d4-5bd5-9e66-546363420214" "20726591-d348-5fc7-a963-78f83333ae33"
+			"2b1040e1-67d8-500c-bf1d-f6952e981d36" "2f8e1748-d811-5717-b6be-59cd35993003"
+			"3a81202e-3a7a-51f3-b6ee-f7859a44ac52" "46fe8649-fe93-56ea-b6d0-ba47b63b49bd"
+			"47e0f5ac-12d5-5d99-afb2-31251c3e09ac" "4950b67d-1a2b-590c-8f5b-be2ec5ea723b"
+			"4e724fc2-cdaf-50d9-a83d-9cd2991ef630" "510c3cb6-bc53-55c3-a80c-4bb2a22f4a90"
+			"570e2781-e6a5-5168-9fae-7f7e99ef742f" "820dfbdc-62c8-55b4-a1aa-99b0e6282d3a"
+			"84c88c16-2706-502e-885e-33ded39b0b2b" "8c2114bc-db06-548f-9e01-2a8f2016d227"
+			"a881c545-54a2-5d53-b888-a00220bdbdd3" "b95b92cf-7651-5712-92e5-f5ac9c597fc3"
+			"c02c000f-f82e-5ec2-85f0-d6863a338646" "c7002d85-d0fa-5fab-92e1-0c40bd5ecfdf"
+			"c746434e-8aab-54a5-a914-a86dc918a0c3" "cad5a982-7362-5a6b-a7a0-8c7b0d7ddf43"
+			"cf48efe1-8311-5049-a874-9e536d58c04c" "d4f76823-6bf4-5daa-891c-e566b281d81c"
+			"d67696fa-2e1d-5496-bd5b-923638c50e41" "d9429235-8ccc-5405-8cee-897f252be46d"
+			"de21fab9-a80c-5d38-b4d3-0533ed4330e3" "e29575eb-6e71-5cf7-9b9c-38d8aa63227e"
+			"fd2cb1e8-c49b-5e2f-8d1c-33653cfbf199" "fdc6c449-58d1-5c08-8f5c-98d97064fbeb"
+		)
+	)
+)
