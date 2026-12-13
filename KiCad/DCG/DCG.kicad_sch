@@ -4821,7 +4821,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 107.95 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4832,7 +4832,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 107.95 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -5558,7 +5558,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 241.3 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -5569,7 +5569,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 241.3 66.04 0)
 			(hide yes)
 			(show_name no)

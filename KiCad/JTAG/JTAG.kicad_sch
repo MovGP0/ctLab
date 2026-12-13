@@ -6117,7 +6117,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Dsub:DSUB-25_Pins_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm"
+		(property "Footprint" "ctLab:EDAC_621_025"
 			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6128,7 +6128,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://disti-assets.s3.amazonaws.com/tonar/files/datasheets/16730.pdf"
+		(property "Datasheet" "https://files.edac.net/edac/content/series/og/English/EDAC%20621%20622%20Series%20D-sub%20Connectors%20English%20Ordering%20Guide.pdf#page=2"
 			(at 44.45 96.52 0)
 			(hide yes)
 			(show_name no)

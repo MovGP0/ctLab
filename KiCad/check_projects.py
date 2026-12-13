@@ -2,15 +2,50 @@
 
 import argparse
 import csv
+from functools import lru_cache
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
+
+
+@lru_cache(maxsize=None)
+def pad_numbers(module):
+    source = module.read_text(encoding="utf-8")
+    return set(re.findall(r'^\s*\(pad\s+"([^"]+)"', source, re.MULTILINE))
+
+
+def check_footprints(cli, netlist, parts):
+    """Match electrical pins to numbered pads, including the actual custom library."""
+    exe = Path(shutil.which(str(cli)) or cli).resolve()
+    stock = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", exe.parent.parent / "share/kicad/footprints"))
+    symbols = {(part.get("lib"), part.get("part")): {p.get("num") for p in part.findall("pins/pin")}
+               for part in netlist.findall("./libparts/libpart")}
+    mechanical = {"DIV.R38": {"S1", "S2"}, "IFP.RS1": {"SH"}, "PM8.SW4": {"MP"}}
+    for component in parts:
+        footprint = component.findtext("footprint")
+        if not footprint:
+            continue
+        lib, name = footprint.split(":")
+        if lib == "ctLab":
+            base = ROOT / "libraries"
+        elif stock.is_dir():
+            base = stock
+        else:
+            continue
+        source = component.find("libsource")
+        pins = symbols[source.get("lib"), source.get("part")]
+        pads = pad_numbers(base / (lib + ".pretty") / (name + ".kicad_mod"))
+        ref = component.get("ref")
+        assert pins <= pads, (ref, footprint, "missing pads", pins - pads)
+        assert pads - pins == mechanical.get(ref, set()), (ref, footprint, "extra pads", pads - pins)
 
 
 def check_population(cli, schematic, tmp, variant, overrides):
@@ -72,6 +107,8 @@ def check(project, cli, tmp):
     assert pages[0]["uuid_path"] == "/" + top["uuid"], project
     errors = [v for page in pages for v in page["violations"] if v["severity"] == "error"]
     parts = netlist.findall("./components/comp")
+    if name != "ctLab":
+        check_footprints(cli, netlist, parts)
     missing = [c.get("ref") for c in parts if not c.findtext("datasheet", "").startswith("http")
                or not c.findtext("footprint")]
     for component in parts:

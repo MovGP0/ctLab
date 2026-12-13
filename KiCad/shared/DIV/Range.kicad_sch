@@ -4720,7 +4720,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 39.37 49.53 0)
 			(hide yes)
 			(show_name no)

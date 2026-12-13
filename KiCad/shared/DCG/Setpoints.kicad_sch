@@ -2745,7 +2745,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFA"
 			(at 248.92 66.04 0)
 			(hide yes)
 			(show_name no)

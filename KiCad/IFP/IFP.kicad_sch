@@ -10948,7 +10948,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 435.61 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -10959,7 +10959,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 435.61 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -11091,7 +11091,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 298.45 283.21 0)
 			(hide yes)
 			(show_name no)
@@ -11102,7 +11102,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 298.45 283.21 0)
 			(hide yes)
 			(show_name no)
@@ -11298,7 +11298,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 429.26 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -11309,7 +11309,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 429.26 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -11488,7 +11488,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "T"
+		(property "EN IEC 81346-2:2019" "TBA"
 			(at 233.68 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -12453,7 +12453,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 96.52 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -12464,7 +12464,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 96.52 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -12689,7 +12689,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "T"
+		(property "EN IEC 81346-2:2019" "TAA"
 			(at 96.52 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13078,7 +13078,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 285.75 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -13089,7 +13089,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 285.75 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -13296,7 +13296,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 233.68 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -13529,7 +13529,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "T"
+		(property "EN IEC 81346-2:2019" "TAA"
 			(at 44.45 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -13648,7 +13648,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "T"
+		(property "EN IEC 81346-2:2019" "TBA"
 			(at 44.45 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -14257,7 +14257,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 148.59 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -14268,7 +14268,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 148.59 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -14429,7 +14429,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Dsub:DSUB-9_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset14.56mm_Housed_MountingHolesOffset8.20mm"
+		(property "Footprint" "ctLab:EDAC_626_009"
 			(at 500.38 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -14440,7 +14440,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://disti-assets.s3.amazonaws.com/tonar/files/datasheets/16730.pdf"
+		(property "Datasheet" "https://files.edac.net/edac/content/series/og/English/EDAC%20625%20626%20Series%20D-sub%20Connectors%20English%20Ordering%20Guide.pdf#page=3"
 			(at 500.38 228.6 0)
 			(hide yes)
 			(show_name no)
@@ -15825,7 +15825,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 96.52 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -15836,7 +15836,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 96.52 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -16742,7 +16742,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "T"
+		(property "EN IEC 81346-2:2019" "TBA"
 			(at 44.45 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -17139,7 +17139,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 240.03 281.94 0)
 			(hide yes)
 			(show_name no)
@@ -17150,7 +17150,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "KEC"
 			(at 240.03 281.94 0)
 			(hide yes)
 			(show_name no)

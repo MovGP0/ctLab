@@ -12,6 +12,8 @@ Open [FPGA.kicad_pro](FPGA.kicad_pro). The root follows c’t 16/2008 p. 188. [S
 
 ## Voltage checks before hardware
 
+CONN4 uses the [EDAC 634 connector drawing](https://files.edac.net/edac/content/series/og/English/EDAC%20633%20634%20Series%20D-sub%20Connectors%20English%20Ordering%20Guide.pdf#page=3). The 2.54 mm row pitch and 8.89 mm front-row offset place the board edge 13.97 mm from row one. The custom footprint marks that edge on Dwgs.User. Check the mating face and shell clearance before routing.
+
 The article circuit has been retained. **The following margins are unresolved.** See [Spartan-3 recommended conditions, table 31](https://www-wjp.cs.uni-saarland.de/lehre/hadeprak/block_ss13/Upload/ds099%20-%20Spartan-3%20FPGA%20Family%20Data%20Sheet.pdf#page=58).
 
 1. VccInt requires 1.140–1.260 V. Grounding ADJ sets U5 to its reference voltage. The [LM317 table](https://www.ti.com/lit/ds/symlink/lm317.pdf#page=8) gives 1.20–1.30 V under the specified conditions. Typical 1.25 V leaves 10 mV of upper margin. A 1.30 V part exceeds the limit by 40 mV. With only 3.3 − 1.25 = 2.05 V of headroom, also check dropout and minimum load. Consider a regulated 1.2 V supply before layout.

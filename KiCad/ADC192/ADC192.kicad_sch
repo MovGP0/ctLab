@@ -10294,7 +10294,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFA"
 			(at 58.42 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -10817,7 +10817,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 455.93 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10828,7 +10828,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFD"
 			(at 455.93 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -12127,7 +12127,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 391.16 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -12718,7 +12718,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 104.14 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -12729,7 +12729,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 104.14 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -13704,7 +13704,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFA"
 			(at 58.42 314.96 0)
 			(hide yes)
 			(show_name no)
@@ -15781,7 +15781,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 224.79 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -15999,7 +15999,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 224.79 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -16010,7 +16010,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 224.79 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -16166,7 +16166,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "G"
 			(at 289.56 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -16177,7 +16177,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "GFB"
 			(at 289.56 196.85 0)
 			(hide yes)
 			(show_name no)

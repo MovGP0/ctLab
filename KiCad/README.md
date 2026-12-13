@@ -2,11 +2,21 @@
 
 Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group shows the two ends of a cable or a mating pair. The connector symbols are excluded from the overview BOM and board. External power for EDL, ACV and FPGA is outside this example. The example uses one PM8 on ADA-IO and one TRMSC on DIV.
 
-Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The PCB files are empty layout starting points. Several schematics are still in progress.
+Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The 23 board projects include three alternative assemblies and the optional DCG correction board. The PCB files are empty layout starting points. These are schematic captures. Review the board notes, ratings and mechanical drawings before starting layout.
+
+| Function | Projects |
+| --- | --- |
+| Host and power | [IFP](IFP/IFP.kicad_pro), [PS3-2](PS3-2/PS3-2.kicad_pro) |
+| Panel and backplane | [PM8](PM8/PM8.kicad_pro), [ADA-IO](ADA-IO/ADA-IO.kicad_pro) |
+| Expansion cards | [IO8-32](IO8-32/IO8-32.kicad_pro), [AD16-8](AD16-8/AD16-8.kicad_pro), [DA12-8](DA12-8/DA12-8.kicad_pro), [OUT8](OUT8/OUT8.kicad_pro), [SSR8](SSR8/SSR8.kicad_pro) |
+| Measurement and generation | [DIV](DIV/DIV.kicad_pro), [DIV-LM399](DIV-LM399/DIV-LM399.kicad_pro), [DDS](DDS/DDS.kicad_pro), [TRMSC](TRMSC/TRMSC.kicad_pro) |
+| Supply and load | [DCG](DCG/DCG.kicad_pro), [DCG-12](DCG-12/DCG-12.kicad_pro), [DCG-FIX](DCG-FIX/DCG-FIX.kicad_pro), [DCP](DCP/DCP.kicad_pro), [EDL](EDL/EDL.kicad_pro) |
+| Audio | [ACV](ACV/ACV.kicad_pro), [ACV-MANUAL](ACV-MANUAL/ACV-MANUAL.kicad_pro), [ADC192](ADC192/ADC192.kicad_pro) |
+| Programmable logic | [FPGA](FPGA/FPGA.kicad_pro), [JTAG](JTAG/JTAG.kicad_pro) |
 
 ## Shared modules
 
-The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ACV, ADA-IO, DDS and both DIV projects. The parent sheets connect the local rails and UART signals. The power input keeps AGnd and DGnd separate. Each board contains its own ground link and filtering.
+The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ACV, ADA-IO, DDS, EDL, both DCG hosts and both DIV projects. FPGA shares the supply input and uses an [0805 Opto-Bus](FPGA/OptoBus0805.kicad_sch). The parent sheets connect the local rails and UART signals. The power sheet keeps AGnd and DGnd separate.
 
 Open shared sheets through a board project so KiCad selects the correct instance references. For example, the transmitter resistor is `ADAIO.R1` on ADA-IO and `DIV.R2` on DIV. Check each affected project after changing common circuitry.
 
@@ -31,9 +41,15 @@ The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nomin
 
 These are schematic captures only. Mains protection, insulation, clearances, transformer polarity, panel fit and heat dissipation require independent review before construction. The IFP drawing assumes upstream protection.
 
-## DCG
+## DCG and DCP
 
 [DCG](DCG/DCG.kicad_pro) and [DCG-12](DCG-12/DCG-12.kicad_pro) use the same controller, setpoint, voltage, current and output sheets plus the shared power and Opto-Bus sheets. See [DCG assembly and compensation notes](DCG/README.md).
+
+The optional [DCG-FIX](DCG-FIX/README.md) replaces the host U10 and U13 and adds one wire to U6.2. Select matching BOM variants before ordering. The [DCP supply notes](DCP/README.md) cover reservoir voltage, regulator headroom and the two transformer taps. Review those limits before using the supply.
+
+## FPGA and JTAG
+
+The [FPGA notes](FPGA/README.md) describe expansion pin assignments, the alternative SD socket and the unresolved core and auxiliary supply margins. The [JTAG adapter](JTAG/README.md) uses the original 14-pin header. Check voltage compatibility in both directions. The original adapter schematic and FPGA connector table are in the [Heise project archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip).
 
 ## EDL
 
@@ -64,6 +80,8 @@ The project library tables use paths relative to `${KIPRJMOD}`. Keep the [symbol
 
 Use the board prefix on designators and signal labels, for example `DIV.U1:XTAL2` or `DIV.U1:Pin12`. Reuse the same label at every endpoint of the signal. Supply labels keep the rail names from the articles. The DIN 40719-2 and EN IEC 81346-2:2019 fields store component class codes. Where the article specifies only a generic part, a datasheet can describe a representative family.
 
+Further assembly notes cover [DIV](DIV/README.md), [DDS](DDS/README.md), [TRMSC](TRMSC/README.md), [IFP](IFP/README.md), [PM8](PM8/README.md) and [IO8-32](IO8-32/README.md).
+
 ## Checks
 
-Run `py KiCad/check_projects.py` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, validates its library paths, checks the cable pairs and compares the two DIV netlists. Add `--strict` to fail on ERC errors or missing component links. A link check verifies that a URL is present and does not check the remote server.
+Run `py KiCad/check_projects.py --strict` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, checks ERC, class fields, cable pairs, selected circuits and variant BOMs, and compares common nets in the DIV, ACV and DCG pairs. It verifies URL presence, not the remote server. It compares pins with custom footprint pads and checks stock footprints when the standard library is installed beside KiCad or located by `KICAD10_FOOTPRINT_DIR`. The only allowed extra pads are the two unused DIV shunt sense contacts, the IFP DE9 shell and the PM8 encoder mounts.

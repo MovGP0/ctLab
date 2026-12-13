@@ -14908,7 +14908,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 107.95 297.18 0)
 			(hide yes)
 			(show_name no)
@@ -15892,7 +15892,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "KEB"
 			(at 71.12 168.91 0)
 			(hide yes)
 			(show_name no)

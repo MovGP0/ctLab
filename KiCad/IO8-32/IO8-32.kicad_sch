@@ -9031,7 +9031,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 214.63 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -9697,7 +9697,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 359.41 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -12013,7 +12013,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 214.63 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -12546,7 +12546,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "D"
 			(at 359.41 146.05 0)
 			(hide yes)
 			(show_name no)

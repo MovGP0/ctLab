@@ -3184,7 +3184,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 175.26 71.12 0)
 			(hide yes)
 			(show_name no)

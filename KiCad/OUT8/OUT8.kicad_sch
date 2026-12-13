@@ -6074,7 +6074,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 217.17 290.83 0)
 			(hide yes)
 			(show_name no)
@@ -6177,7 +6177,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 377.19 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -6281,7 +6281,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 217.17 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -6371,7 +6371,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 52.07 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -6382,7 +6382,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 52.07 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -6834,7 +6834,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 166.37 317.5 0)
 			(hide yes)
 			(show_name no)
@@ -6938,7 +6938,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 217.17 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -7142,7 +7142,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 427.99 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -7550,7 +7550,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 166.37 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -7858,7 +7858,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 166.37 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -8087,7 +8087,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 427.99 290.83 0)
 			(hide yes)
 			(show_name no)
@@ -8291,7 +8291,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 427.99 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -8392,7 +8392,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 217.17 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8495,7 +8495,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 377.19 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -9722,7 +9722,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 427.99 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -10117,7 +10117,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "U"
 			(at 52.07 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -10128,7 +10128,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "TFC"
 			(at 52.07 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -10578,7 +10578,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 166.37 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -10787,7 +10787,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 377.19 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -11097,7 +11097,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "Q"
 			(at 377.19 317.5 0)
 			(hide yes)
 			(show_name no)

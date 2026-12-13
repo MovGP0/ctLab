@@ -15095,7 +15095,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "G"
 			(at 166.37 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -15106,7 +15106,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "GFB"
 			(at 166.37 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -17584,7 +17584,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "P"
+		(property "EN IEC 81346-2:2019" "PFA"
 			(at 419.1 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -18601,7 +18601,7 @@
 				)
 			)
 		)
-		(property "DIN 40719-2" "N"
+		(property "DIN 40719-2" "G"
 			(at 166.37 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -18612,7 +18612,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "K"
+		(property "EN IEC 81346-2:2019" "GFB"
 			(at 166.37 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -18675,7 +18675,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Dsub:DSUB-15-HD_Socket_Horizontal_P2.29x2.54mm_EdgePinOffset8.35mm_Housed_MountingHolesOffset10.89mm"
+		(property "Footprint" "ctLab:EDAC_634_015"
 			(at 421.64 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -18686,7 +18686,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://disti-assets.s3.amazonaws.com/tonar/files/datasheets/16730.pdf"
+		(property "Datasheet" "https://files.edac.net/edac/content/series/og/English/EDAC%20633%20634%20Series%20D-sub%20Connectors%20English%20Ordering%20Guide.pdf#page=3"
 			(at 421.64 78.74 0)
 			(hide yes)
 			(show_name no)

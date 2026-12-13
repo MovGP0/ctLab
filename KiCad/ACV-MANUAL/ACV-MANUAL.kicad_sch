@@ -6027,7 +6027,7 @@
 				)
 			)
 		)
-		(property "EN IEC 81346-2:2019" "T"
+		(property "EN IEC 81346-2:2019" "TAB"
 			(at 50.8 63.5 0)
 			(hide yes)
 			(show_name no)
