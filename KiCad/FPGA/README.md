@@ -1,6 +1,6 @@
 # FPGA module
 
-Open [FPGA.kicad_pro](FPGA.kicad_pro). The root follows c’t 16/2008 p. 188. [Spartan](Spartan.kicad_sch) follows p. 190. The board uses [the common supply input](../shared/PowerInput.kicad_sch) and [a separate Opto-Bus sheet](OptoBus0805.kicad_sch) because the parts list specifies 0805 for R5, R6 and R8.
+Open [FPGA.kicad_pro](FPGA.kicad_pro). Select the **DualClock** assembly to populate both U2 (64 MHz) and U3 (50 MHz) in the BOM and 3D view. The default assembly leaves U2 empty. Both oscillators reference the same DIP-14 model. The root follows c’t 16/2008 p. 188. [Spartan](Spartan.kicad_sch) follows p. 190. The board uses [the common supply input](../shared/PowerInput.kicad_sch) and [a separate Opto-Bus sheet](OptoBus0805.kicad_sch) because the parts list specifies 0805 for R5, R6 and R8.
 
 ## Connector and assembly decisions
 

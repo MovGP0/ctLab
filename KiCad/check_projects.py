@@ -109,6 +109,10 @@ def check(project, cli, tmp):
     parts = netlist.findall("./components/comp")
     if name != "ctLab":
         check_footprints(cli, netlist, parts)
+    if name == "FPGA":
+        oscillator = netlist.find("./components/comp[@ref='FPGA.U2']")
+        assert oscillator.find("property[@name='dnp']") is not None
+        check_population(cli, schematic, tmp, "DualClock", {"U2": None})
     missing = [c.get("ref") for c in parts if not c.findtext("datasheet", "").startswith("http")
                or not c.findtext("footprint")]
     for component in parts:

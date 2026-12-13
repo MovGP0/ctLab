@@ -15134,6 +15134,10 @@
 				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/bbe60c5f-c1e5-5fa6-940b-6a2e0d93d29d"
 					(reference "FPGA.U2")
 					(unit 1)
+					(variant
+						(name "DualClock")
+						(dnp no)
+					)
 				)
 			)
 		)

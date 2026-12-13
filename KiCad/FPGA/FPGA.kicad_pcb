@@ -87,6 +87,12 @@
 			(outputdirectory "")
 		)
 	)
+	(variants
+		(variant
+			(name "DualClock")
+			(description "Fit the optional 64 MHz oscillator U2")
+		)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "02593a75-39e8-45a4-ab0c-c81ae20fc32d")
@@ -2368,6 +2374,10 @@
 			(pinfunction "Vcc_14")
 			(pintype "power_in")
 			(uuid "f702ba3e-4220-4032-a603-82348c9b70dc")
+		)
+		(variant
+			(name "DualClock")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_DIP-14.step"
