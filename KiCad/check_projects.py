@@ -204,6 +204,18 @@ def check(project, cli, tmp):
         assert contact("U10", 6) == contact("D1", 2) == contact("Q2", 3)
         assert contact("Q1", 1) == contact("PL13", 5)
         assert contact("Q1", 3) == contact("PL13", 4)
+        assert contact("PL1", 1) == contact("R3", 1)
+        assert contact("R3", 2) == contact("D1", 1)
+        assert contact("D2", 1) == contact("Q2", 2)
+        assert contact("Q2", 1) == contact("R2", 2) == contact("R4", 2)
+        assert contact("Q1", 2) == contact("R2", 1)
+        assert contact("R4", 1) == contact("PL10", 7)
+        assert contact("R5", 1) == contact("U10", 6)
+        assert contact("R5", 2) == contact("C1", 1)
+        assert contact("C1", 2) == contact("U10", 2)
+        for ref, pins in (("PL10", (6, 8)), ("PL13", (1, 2, 3, 6))):
+            for pin in pins:
+                assert contact(ref, pin).startswith("unconnected-")
     if name in ("JTAG", "DCP", "FPGA"):
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
 

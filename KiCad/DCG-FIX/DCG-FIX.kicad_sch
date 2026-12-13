@@ -3128,7 +3128,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+		(property "Footprint" "ctLab:Aries_08-600-2_Down"
 			(at 111.76 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4165,7 +4165,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-6_W7.62mm"
+		(property "Footprint" "ctLab:Aries_06-600-2_Down"
 			(at 242.57 66.04 0)
 			(hide yes)
 			(show_name no)

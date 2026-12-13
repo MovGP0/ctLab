@@ -14,6 +14,8 @@ Rows marked ctLab are project footprints. All other rows are local adaptations o
 
 | STEP | Footprint source | Lead and pad positions | Approximate height above PCB (mm) |
 | --- | --- | ---: | ---: |
+| [Aries_06-600-2_Down](ctLab.3dshapes/Aries_06-600-2_Down.step) | ctLab | 6 | 6.86 below |
+| [Aries_08-600-2_Down](ctLab.3dshapes/Aries_08-600-2_Down.step) | ctLab | 8 | 6.86 below |
 | [SD_Hirose_DM1AA_SF_PEJ82](ctLab.3dshapes/SD_Hirose_DM1AA_SF_PEJ82.step) | Connector_Card | 16 | 3.1 |
 | [DIN41612_B_2x32_Female_Vertical_THT](ctLab.3dshapes/DIN41612_B_2x32_Female_Vertical_THT.step) | Connector_DIN | 64 | 11.5 |
 | [DIN41612_B_2x32_Male_Horizontal_THT](ctLab.3dshapes/DIN41612_B_2x32_Male_Horizontal_THT.step) | Connector_DIN | 64 | 8.5 |
