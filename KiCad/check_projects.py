@@ -565,7 +565,7 @@ def check_layouts(cli, work):
                         "-o", out, board], check=True, stdout=subprocess.DEVNULL)
         report = json.loads(out.read_text(encoding="utf-8"))
         print(project.stem, len(report["unconnected_items"]), "unrouted connections")
-        if project.stem in {"ADA-IO", "JTAG", "DIV", "DIV-LM399", "FPGA"}:
+        if project.stem in {"ADA-IO", "JTAG", "DIV", "DIV-LM399", "FPGA", "DCG-FIX"}:
             assert not report["unconnected_items"], (project.stem, report["unconnected_items"][:3])
         for section in ("schematic_parity", "violations"):
             assert not report[section], (project.stem, section, report[section][:3])

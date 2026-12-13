@@ -14,6 +14,10 @@ The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) contains two 
 
 The host variants omit U10, U13, D4, R40, C24 and the extra output capacitor C32. Both select 2.2 kΩ for R25 and 4.7 kΩ for R41. R52 is already 1.8 kΩ. The standalone option uses C12 = 150 pF. The February option instead uses C12 = 2.2 nF, C27 = 150 pF, R27 = 12 kΩ, R30 = 0 Ω and R32 = 470 Ω. These are assembly overrides. The default host schematic still shows the original footprints and all of their copper connections.
 
+## Routing draft
+
+All traces are 0.375 mm on B.Cu, following the single-sided `Layout/bottom_DCG-bugfix.pdf` in the Heise archive. No jumper or via is needed on the shield itself. The separate PL1 wire to the host is still required. The U10 feedback trace passes around the right edge beside D1. R4, R5, D1, C1 and the tracks at the inline TO-92 packages accommodate the selected footprints. PL10 and PL13 retain their underside positions. The [layout check](../check_projects.py) compares every plug pin against both host boards.
+
 ## Mating and feedback
 
 This 14-part board needs the host for power, feedback and the current command. Fit sockets at DCG.U10 and DCG.U13. The replacement LF411 goes on top of DCG-FIX. PL10 and PL13 go **underneath**, with pin numbers matching the host when viewed from above. PL13 pin 1 is 25.40 mm right and 17.78 mm below PL10 pin 1. Its notch faces right.
