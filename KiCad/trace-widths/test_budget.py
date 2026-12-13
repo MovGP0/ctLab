@@ -4,9 +4,32 @@ import math
 import unittest
 
 import budget
+import routed
 
 
 class TraceTest(unittest.TestCase):
+    def test_series_widths(self):
+        a, b, c = (0, 0), (10, 0), (10, 5)
+        graph = {(a, "F.Cu"): [((b, "F.Cu"), 10, .5)],
+                 (b, "F.Cu"): [((b, "B.Cu"), 0, math.inf)],
+                 (b, "B.Cu"): [((c, "B.Cu"), 5, 1)]}
+        length, narrowest, ohms = routed.path_metrics(graph, a, c)
+        self.assertEqual((length, narrowest), (15, .5))
+        self.assertAlmostEqual(ohms, 25 * budget.RHO / budget.COPPER_MM)
+        del graph[b, "F.Cu"][:]
+        self.assertIsNone(routed.path_metrics(graph, a, c))
+
+    def test_saved_routing_report(self):
+        with (budget.HERE / "routed.csv").open(encoding="utf-8") as file:
+            saved = list(csv.reader(file))[1:]
+        expected = [[f"{x:.6g}" if isinstance(x, float) else x for x in row]
+                    for row in routed.rows()]
+        self.assertEqual(saved, expected)
+        self.assertTrue(saved)
+        for row in saved:
+            if row[0] in {"ADA-IO", "JTAG"}:
+                self.assertNotIn(row[-1], {"no complete segment path", "no tracks"})
+
     def test_constant_current(self):
         heat, drop, width, mv, mw = budget.size(budget.Load(2, 2), 100, .2)
         self.assertAlmostEqual(heat, .78144, places=4)

@@ -491,7 +491,7 @@ def check_dcg_shield():
 
 
 def check_layouts(cli, work):
-    """Resolve actual model files and check populated boards before routing."""
+    """Resolve models, check placement and require continuity on routed boards."""
     check_dcg_shield()
     share = Path(shutil.which(str(cli)) or cli).resolve().parent.parent / "share/kicad"
     stock = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", share / "footprints"))
@@ -541,6 +541,8 @@ def check_layouts(cli, work):
                         "-o", out, board], check=True, stdout=subprocess.DEVNULL)
         report = json.loads(out.read_text(encoding="utf-8"))
         print(project.stem, len(report["unconnected_items"]), "unrouted connections")
+        if project.stem in {"ADA-IO", "JTAG"}:
+            assert not report["unconnected_items"], (project.stem, report["unconnected_items"][:3])
         for section in ("schematic_parity", "violations"):
             assert not report[section], (project.stem, section, report[section][:3])
     print(count, "components,", len(used), "footprints with resolved models")

@@ -10,10 +10,14 @@ With V = IR and P = I²R, 1 A produces 100 mV and 0.1 W. At 10 A this becomes 1 
 
 [DIV-LM399](../DIV-LM399/DIV-LM399.kicad_pro) shares the range, acquisition and controller sheets. Only the reference circuitry changes. See also the [TRMSC population](../TRMSC/README.md) and [PS3-2 relay check](../PS3-2/relay-supply.md).
 
-## Unrouted PCB
+## Partial routing
 
 [DIV](DIV.kicad_pcb) and [DIV-LM399](../DIV-LM399/DIV-LM399.kicad_pcb) share the same 160 × 100 mm outline, mounting pattern and placement for common parts. The [article image](../../Attachements/messwerkeln-291398-01.jpeg) and the DIV3 silk and copper plots in the Heise archive guide the placement. Origins use a 5 mil grid. Package pitch and edge dimensions remain metric where required. The base board takes U3. The other project replaces it with the LM399 circuit.
 
-- The original R38 holes are about 800 mil apart, or 20.32 mm. The A-H2 footprint adds 7.18 mm between terminals, so its body moves toward the upper right. Check its mounting, temperature rise, trace resistance and clearance to PL8 before routing.
+- The original R38 holes are about 800 mil apart, or 20.32 mm. The A-H2 footprint adds 7.18 mm between terminals, so its body moves toward the upper right. Check its mounting, temperature rise, trace resistance and clearance to PL8.
 - The WAGO blocks face the board edge. On each, pad 2 is common and sits above pad 1 in the board view. This reverses the order shown in the article. The silk labels follow the netlist. Check the panel wiring and accessibility.
 - Confirm the eight mounting holes, fuse carrier, relay clearances and daughterboard clearance against actual hardware. The placement does not establish a safe input range or a continuous current rating.
+
+Both drafts use the same copper for the input terminals, shunt, fuse, range contacts and relay drivers, following the [article](../../ctLab/0802%20messwerkeln-291398.md) and the DIV 3.2 top and bottom plots. The 1.25 mm PL8 feed runs around R38 and its unused sense holes. The 2 mm common link passes around PL8.1 on B.Cu. The fuse route clears the holder's center hole. The SW6 coil control changes layers at one via. The controller, acquisition, reference, supply and ground routing is incomplete.
+
+**Width warning for both variants.** The 47.27 mm PL8.1 to R38.1 trace gives approximately 52.1 mV and 130 mW at 2.5 A using the [copper model](../trace-widths/README.md). The 10 A stress case gives approximately 208 mV and 2.08 W in that trace alone. The R38.2 to PL8.2 return adds 51 mV at 10 A before any parallel copper. Both paths exceed the thermal estimate at 10 A. The 10 A input is unfused. Keep this as a stress case pending review. The routing preserves the plot widths and the estimate supplies warnings only.

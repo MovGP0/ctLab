@@ -1,6 +1,12 @@
 # Trace current and copper loss
 
-These are advisory estimates for the 23 unrouted boards. They use **35 µm finished outer copper**, **10 °C permitted rise** and **50 mV peak drop per conductor**. The assumed local air temperature is 40 °C. Both supply and return consume part of a circuit's voltage budget. A 50 mV allowance on each can cost 100 mV around the loop. The KiCad width rules remain unchanged.
+These are advisory estimates for 23 boards. They use **35 µm finished outer copper**, **10 °C permitted rise** and **50 mV peak drop per conductor**. The assumed local air temperature is 40 °C. Both supply and return consume part of a circuit's voltage budget. A 50 mV allowance on each can cost 100 mV around the loop. The KiCad width rules remain unchanged.
+
+## Routed copper
+
+[routed.csv](routed.csv) compares the article-based layouts to the estimates. Filter the result column for “below estimated width”, “thermal” or “drop”. A short narrow section can trigger the first warning even if the whole path meets the voltage budget. See [ADA-IO](../ADA-IO/README.md) and [both DIV boards](../DIV/README.md) for the flagged paths. No calculated width changes the board or the KiCad DRC settings.
+
+For each simulated branch and 100 mA comparison on a board with tracks, [routed.py](routed.py) follows the shortest connected segment path between the stated pad centers. It adds ρ × length / (width × thickness) for every segment and checks the narrowest section for heating. The layer can change at a plated pad. This approximation neglects pad and barrel resistance, current sharing and alternate paths. Open paths and nets with zones, vias, arcs or ambiguous pad choices are marked for separate review. Use KiCad DRC for connectivity. The 100 mA probe remains hypothetical.
 
 ## Read the results
 
@@ -64,6 +70,7 @@ Run from the repository root with Python 3.10+ and RSpice. The checked-in run us
 
 ```powershell
 py KiCad/trace-widths/budget.py --rspice D:/GitHub/RSpice/target/debug/rspice.exe
+py KiCad/trace-widths/routed.py
 py -m unittest discover -s KiCad/trace-widths
 ```
 

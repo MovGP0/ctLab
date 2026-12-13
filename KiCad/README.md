@@ -2,9 +2,9 @@
 
 Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group shows the two ends of a cable or a mating pair. The connector symbols are excluded from the overview BOM and board. External power for EDL, ACV and FPGA is outside this example. The example uses one PM8 on ADA-IO and one TRMSC on DIV.
 
-Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. All 23 board projects have **unrouted placement drafts**. The connector overview has no physical board. Check the project notes and mechanical drawings before routing or ordering parts.
+Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-Before routing, consult the [RSpice current, loss and width estimates](trace-widths/README.md) and the [FPGA expansion connector warning](FPGA/README.md).
+The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md) and [JTAG](JTAG/README.md) have complete connections. [DIV and DIV-LM399](DIV/README.md) have partial input and relay routing. The remaining 19 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |
@@ -106,4 +106,4 @@ Further assembly notes cover [DIV](DIV/README.md), [DDS](DDS/README.md), [TRMSC]
 
 Run `py KiCad/check_projects.py --strict` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, checks ERC, class fields, cable pairs, selected circuits and variant BOMs, and compares common nets in the DIV, ACV and DCG pairs. It verifies URL presence, not the remote server. It compares pins with custom footprint pads and checks stock footprints when the standard library is installed beside KiCad or located by `KICAD10_FOOTPRINT_DIR`. The only allowed extra pads are the two unused DIV shunt sense contacts, the IFP DE9 shell and the PM8 encoder mounts.
 
-Add `--layouts` to resolve 3D paths on every board project. The checker compares placed references and model lists, verifies the IO8 rows, PL6 orientation and all 14 DCG shield contacts, and runs placement DRC with schematic parity. It reports unrouted connections separately. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.
+Add `--layouts` to resolve 3D paths on every board project. The checker compares placed references and model lists, verifies the IO8 rows, PL6 orientation and all 14 DCG shield contacts, and runs DRC with schematic parity. It requires full connectivity on ADA-IO and JTAG and reports outstanding connections on the other boards. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.

@@ -1,6 +1,12 @@
 # ADA-IO backplane
 
-The [unrouted layout](ADA-IO.kicad_pcb) follows the ADAC silk and drill positions in the [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip). The 160 × 100 mm outline uses a 5 mil placement grid and five slots on 900 mil centers (22.86 mm).
+The [routing draft](ADA-IO.kicad_pcb) follows the [article](../../ctLab/0711%20modulbaukasten-291034.md) on p. 215 and the ADAC silk and copper plots in the [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip). The 160 × 100 mm outline uses a 5 mil placement grid and five slots on 900 mil centers (22.86 mm).
+
+## Routing and width warnings
+
+The five slots share parallel runs on B.Cu. The board uses 0.375 mm signals, 0.625 mm supply branches and 1.25 mm supply and return trunks. The separated F.Cu pours meet electrically through R3. B.Cu has DGnd fill. All layer changes use component holes. C2 was turned around so its AREF pad lies on the bus and its other pad returns to AGnd. Its origin was snapped to the 5 mil grid.
+
+The [advisory check](../trace-widths/routed.csv) at 500 mA gives about 90 mV between R7.1 and JP2.2 on DVcc. This is a hypothetical end-to-end current. Measure the installed card loads and check each shared segment from PL1. The 0.625 mm links between paired PL1 contacts also fall below the initial width estimates for V++ and V--. The full paths to CONN5 still give about 25 mV each at this test current. Review return pours and thermal reliefs separately. No routing rule was derived from these tests.
 
 ## Physical contact numbering
 
