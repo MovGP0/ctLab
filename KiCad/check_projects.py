@@ -72,6 +72,56 @@ def check_population(cli, schematic, tmp, variant, overrides):
     assert bom(variant) == expected, variant
 
 
+def check_din(name, nets):
+    """Physical DIN positions from card drawings, mounting holes and copper plots."""
+    signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+    if name == "ctLab":
+        for slot, card in enumerate(("IO8", "AD16", "DA12"), 1):
+            for row in "ab":
+                for n in range(1, 33):
+                    pin = f"{row}{n}"
+                    assert signals[f"ADAIO.CONN{slot}", pin] == signals[card + ".CONN1", pin]
+        return
+    prefix = {"AD16-8": "AD16", "DA12-8": "DA12", "IO8-32": "IO8",
+              "FPGA": "FPGA", "ADA-IO": "ADAIO"}[name]
+
+    def net(ref, pin):
+        return signals[prefix + "." + ref, str(pin)]
+
+    # Unlisted positions on the cards and ADA-IO must be individually open.
+    expected = {1: "/V++", 2: "/AGnd", 3: "/AGnd", 4: "/V--", 23: "/DVcc",
+                11: "/AGnd", 24: "/AGnd"}
+    if name == "ADA-IO":
+        expected.update({11: "/DGnd", 24: "/DGnd", 12: net("U1", 32)})
+        expected.update({32-i: net("U1", 1+i) for i in range(8)})
+        expected.update({20-i: net("U1", 40-i) for i in range(8)})
+        expected.update({5+i: net("U1", 22+i) for i in range(6)})
+    elif name == "IO8-32":
+        expected = {5: net("U1", 14), 6: net("U1", 15), 11: "/DGnd", 23: "/DVcc", 24: "/DGnd"}
+        expected.update({20-i: net(f"C{3+i}", 1) for i in range(8)})
+    elif name == "FPGA":
+        expected.update({2: "/DGnd", 3: "/DGnd", 10: "/DGnd", 11: "/VccoF", 24: "/DGnd"})
+    else:
+        expected.update({7: net("U3", 1), 8: net("U3", 16), 9: net("U3", 15)})
+        if name == "DA12-8":
+            expected.update({10: net("U3", 2), 12: net("JP1", 1), 25: net("R10", 2),
+                             29: net("U2", 3), 31: net("U2", 2), 32: net("U2", 1)})
+        else:
+            expected.update({12: net("JP2", 1), 25: net("R15", 2), 27: net("R16", 1),
+                             28: net("R4", 1), 30: net("R3", 2), 32: net("R1", 1)})
+    for slot in range(1, {"ADA-IO": 5, "FPGA": 3}.get(name, 1) + 1):
+        for n in range(1, 33):
+            if name == "FPGA" and n not in expected:
+                continue  # U7 differential pair checks below
+            target = None if name == "FPGA" and slot == 3 and n == 11 else expected.get(n)
+            for row in "ab":
+                actual = net(f"CONN{slot}", f"{row}{n}")
+                if target is None:
+                    assert actual.startswith("unconnected-") and len(nets[actual]) == 1, (name, slot, row, n)
+                else:
+                    assert actual == target, (name, slot, row, n, actual, target)
+
+
 def check(project, cli, tmp):
     name = project.stem
     directory = project.parent
@@ -123,6 +173,8 @@ def check(project, cli, tmp):
             assert component.findtext("footprint") == "Package_DIP:DIP-8_W7.62mm"
     nets = {n.get("name"): {(p.get("ref"), p.get("pin")) for p in n}
             for n in netlist.findall("./nets/net")}
+    if name in ("ctLab", "ADA-IO", "IO8-32", "AD16-8", "DA12-8", "FPGA"):
+        check_din(name, nets)
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
@@ -276,7 +328,7 @@ def check(project, cli, tmp):
                     assert line(conn, f"b{row}") == line("U7", pin)
                     assert line(conn, f"a{row}") == line("U7", pin + 1)
                 assert line("CONN3", f"a{row}") == line("U7", pin + 1)
-                assert len(nets[line("CONN3", f"b{row}")]) == 1
+                assert line("CONN3", f"b{row}") == line("U7", pin + 1)
             for pin, r, target in [(111, 28, 4), (110, 27, 6), (109, 26, 8), (144, 29, 10)]:
                 assert line("U7", pin) == line(f"R{r}", 1)
                 assert line(f"R{r}", 2) == line("PL7", target)

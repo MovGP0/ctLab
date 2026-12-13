@@ -1,6 +1,26 @@
 # ADA-IO backplane
 
-The [unrouted layout](ADA-IO.kicad_pcb) follows the ADAC silk and drill positions in the [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip). The 160 × 100 mm outline uses a 5 mil placement grid and five slots on 900 mil centers (22.86 mm). Check the first and last contact numbers and compare a mating card before routing. Card and backplane drawings number the mating faces in opposite directions.
+The [unrouted layout](ADA-IO.kicad_pcb) follows the ADAC silk and drill positions in the [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip). The 160 × 100 mm outline uses a 5 mil placement grid and five slots on 900 mil centers (22.86 mm).
+
+## Physical contact numbering
+
+The [ADA-IO article](../../ctLab/0711%20modulbaukasten-291034.md) on p. 214 numbers PB0 as 1 and V++ as 32. The [AD16-8 and DA12-8 drawings](../../ctLab/0713%20komplementaeres-paar-291076.md) on pp. 204 and 206 number PB0 as 32 and V++ as 1. **Use physical contact numbers throughout KiCad.** Translate the ADA-IO article's slot position n to 33 − n once. The harness connects a1 to a1, b1 to b1 and so on. Never reverse a cable or a footprint to compensate.
+
+The HARTING mounting drawing places the fixing holes closer to row b. With the component side facing up and PL1 on the left, the ADAC holes are on the right of each slot, placing contact 1 at the top. In the archived `Layout/board_bottom_ADAC.pdf`, the trace from PL1 pins 5 and 6 runs to that end. The DA12-8 component plot puts U2 at the left of the card. The leftmost signal runs to U2 pin 1 (CLK), while the rightmost runs to the positive supply filter R21. This agrees with the plug drilling diagram and `Layout/board_DA12-8.pdf`.
+
+| DIN position, both rows | ADA-IO | Selected card functions |
+| --- | --- | --- |
+| 1, 2–3, 4 | V++, AGnd, V-- | Analogue supply and return |
+| 5, 6 | PC0, PC1 | IO8-32 SCL, SDA |
+| 7–9 | PC2–PC4 | Multiplexer address A–C |
+| 10 | PC5 | DA12-8 U3 enable |
+| 11, 12 | DGnd, AREF | Ground and optional reference |
+| 13–20 | PA7–PA0 | IO8-32 ADC7–ADC0 |
+| 21, 22 | Open | Unused |
+| 23, 24 | DVcc, DGnd | Digital supply and return |
+| 25–32 | PB7–PB0 | Includes SENSE at 25 and SCLK at 32 |
+
+The analogue cards use AGnd at 11 and 24, joining the return domains when installed. Check the effect on R3 and the measurement return. Verify physical continuity on unpowered hardware before mating. [FPGA has different slot functions](../FPGA/README.md).
 
 ## DIN type B socket
 

@@ -1,12 +1,28 @@
 # FPGA module
 
-**Hold expansion card installation.** The current footprint nets on all three FPGA sockets assign V++ to a1/b1 and V− to a4/b4. ADA-IO, AD16-8 and DA12-8 assign these rails to a32/b32 and a29/b29. For example, DA12-8 uses a1 for clock and a4 for load. A straight same-number connection would apply supply voltages to signals. Verify end numbering, row assignment, ground and continuity against the physical connector and original artwork before routing or applying power. Mechanical keying alone cannot establish electrical compatibility.
+**Keep ADA-IO cards out of CONN1 and CONN2.** These sockets carry 3.3 V at a11/b11 where all three cards connect ground. The cards also join independent FPGA signals across rows. CONN3 is the only candidate for these cards. Keep it unpopulated pending the checks below.
 
 Open [FPGA.kicad_pro](FPGA.kicad_pro). Select the **DualClock** assembly to populate both U2 (64 MHz) and U3 (50 MHz) in the BOM and 3D view. The default assembly leaves U2 empty. Both oscillators reference the same DIP-14 model. The root follows c’t 16/2008 p. 188. [Spartan](Spartan.kicad_sch) follows p. 190. The board uses [the common supply input](../shared/PowerInput.kicad_sch) and [a separate Opto-Bus sheet](OptoBus0805.kicad_sch) because the parts list specifies 0805 for R5, R6 and R8.
 
+## Expansion contacts
+
+All three sockets have V++ at position 1, V-- at 4 and DVcc at 23. The [ADA-IO physical numbering review](../ADA-IO/README.md) explains the discrepancy in the printed backplane drawing. The [FPGA article](../../ctLab/0816%20loetfreies-basteln-291660.md) specifies that the FPGA sockets face the opposite way to ADA-IO. The fixing holes next to row b in `Layout/top_FPGA.pdf` place contact 1 at the bottom with PL1 on the left. The FPGA 1.3 silk marks V++ there. Rotating the socket on the board does not change mating contact numbers.
+
+In the [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip), `Dokumentation/FPGA-Pinbelegung.pdf` assigns FN21 to a32 and FP20 to b32 on the full slots. `Schematics/schem_FPGA-IO.pdf` shows only the N signals entering row a on CONN3. The article text and `Layout/bottom_FPGA.pdf` resolve the ambiguity. Copper bridges connect the a and b pads of all 24 N signals there. Both contacts at position 11 remain open.
+
+| Contact | CONN3 | Card consequence |
+| --- | --- | --- |
+| 5, 6 | FN87, FN90 | IO8-32 SCL and SDA share VGA signals. Check the 5 V pull-ups and voltage translation. |
+| 10 | DGnd | DA12-8 needs PC5 here. Ground disables U3 according to the [DG508B truth table](../../datasheets/DG508B-DG509B.pdf#page=2). |
+| 11 | Open | No return at this position. Check return paths at 24 and, for analogue cards, 2 and 3. |
+| 12 | FN100 | ADA-IO uses AREF. Review AD16-8 JP2 and DA12-8 JP1 before connecting a reference. |
+| 32 | FN21 on both rows | AD16-8 and DA12-8 serial clock. |
+
+Verify continuity, configuration-time pin states, drive direction and voltage levels for each card. DA12-8 requires an interface change to control EN. No rerouting of the original ground contact is assumed.
+
 ## Connector and assembly decisions
 
-- U7 uses [DS099 table 90](https://www-wjp.cs.uni-saarland.de/lehre/hadeprak/block_ss13/Upload/ds099%20-%20Spartan-3%20FPGA%20Family%20Data%20Sheet.pdf#page=131). Signal names use the physical TQ144 pin number. CONN1 and CONN2 carry the same 24 pairs. CONN3 takes the 24 N signals on row a. The drawing leaves their row b counterparts open despite the text describing duplicated contacts. Confirm continuity against hardware before plugging in an ADA-IO card. CONN3 also omits 3.3 V at position 11.
+- U7 uses [DS099 table 90](https://www-wjp.cs.uni-saarland.de/lehre/hadeprak/block_ss13/Upload/ds099%20-%20Spartan-3%20FPGA%20Family%20Data%20Sheet.pdf#page=131). Signal names use the physical TQ144 pin number. CONN1 and CONN2 carry the same 24 pairs.
 - VGA uses nine expansion lines for RGB. Horizontal sync shares U7.87 with the expansion headers. Vertical sync uses U7.85. Avoid simultaneous drivers. CONN4's shell is assigned to DGnd pending chassis review.
 - PL5 pin 10 is 3.3 V. PL4 and PL6 use 5 V. PL7 pin 2 is 5 V for the optional adapter. Only pins 4, 6, 8 and 10 carry JTAG signals, in TMS, TCK, TDO, TDI order.
 - PL8 uses a [Hirose DM1AA-SF-PEJ(82)](https://datasheet.octopart.com/DM1AA-SF-PEJ-Hirose-datasheet-62290574.pdf#page=3) as a layout alternative. The drawing for FPS009-2700-0 was unavailable. Check the ejector and board edge. CP goes to PC3, SW and the shell to ground. WP is unused.

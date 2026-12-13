@@ -296,7 +296,7 @@ def status(name, net, pads, selected):
     if len(pads) < 2:
         return "single pad"
     if name == "FPGA" and any(".CONN" in pin and re.search(r":[ab]\d+$", pin) for pin, _ in pads):
-        return "hold DIN mapping"
+        return "review FPGA card compatibility"
     if name in {"DCG", "DCG-12"} and any(pin in ("DCG.PL7:2", "DCG.PL7:3") for pin, _ in pads):
         return "Kelvin"
     if name == "EDL" and any(pin in ("EDL.PL11:2", "EDL.PL11:3") for pin, _ in pads):
