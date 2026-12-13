@@ -33,7 +33,7 @@ def main():
                     raise ValueError(f"Conflicting digests for {name}")
                 continue
             seen[name] = digest
-            if args.fetch and not target.exists():
+            if args.fetch and row["download_url"] and not target.exists():
                 with tempfile.TemporaryDirectory(dir=ROOT) as folder:
                     dest = Path(folder) / name
                     result = subprocess.run([

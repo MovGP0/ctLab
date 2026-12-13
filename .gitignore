@@ -27,6 +27,3 @@ target
 .idea/
 .vscode/
 .vs/
-
-# Local manufacturer documents. Track the source manifest and checksums.
-/datasheets/*.pdf

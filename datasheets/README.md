@@ -1,8 +1,8 @@
 # ctLab datasheets
 
-The 23 KiCad board projects contain 1,699 component instances. Their fields point to 145 distinct source addresses after removing page anchors. The local archive has 139 different PDFs, including one related drawing for the [outstanding HARTING variant](MISSING.md). Shared documents are stored once.
+The 23 KiCad board projects contain 1,699 component instances. Their fields point to 145 distinct source addresses after removing page anchors. The local archive has 140 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
 
-Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. Local PDFs stay out of Git. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs.
+Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. PDFs are tracked alongside their checksums. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs. Restore the user-supplied drawing from Git. Verification uses Python 3.11 or newer.
 
 An alternate may be an earlier edition or a catalogue covering the part. The Würth 6130xx11121 drawing gives the dimensions as a function of pin count. The SIBA catalogue covers the 5 × 20 mm FF 2.5 A part on page 26 and the Fair-Rite catalogue lists 2743005112 on page 42. A series reference does not certify the selected value, package, rating or suitability. Check the board notes before procurement.
 
@@ -73,7 +73,8 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | GBU6 | [GBU6.pdf](GBU6.pdf) | [original](https://www.vishay.com/docs/88615/gbu6a.pdf) | DCP |
 | HAHN-EI | [HAHN-EI.pdf](HAHN-EI.pdf) | [original](https://www.annapol.eu/documents/cddf32c2cf114f74ebbd7040877865ea/Hahn-D.pdf) | DCP, PS3-2 |
 | Harting-09021646951 | [Harting-09021646951.pdf](Harting-09021646951.pdf#page=3) | [alternate](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20%28converters%29/DIN41612%20-%20Connector%20-%20HARTING.pdf) | AD16-8, DA12-8, IO8-32 |
-| Harting-09022646825222 | [Harting-09022646825.pdf](Harting-09022646825.pdf) | [related only](https://www.evg.de/media/files_public/e84366a9c366b8c3b933394bebf678b3/Harting_FEDERLEISTE-09_02_264_6825-103.pdf) | ADA-IO, FPGA |
+| Harting-09022646825222 | [0902264X825222_100179617DRW031D.pdf](0902264X825222_100179617DRW031D.pdf) | Supplied drawing 0902264X825222 rev D | ADA-IO, FPGA |
+| Harting-09022646825 | [Harting-09022646825.pdf](Harting-09022646825.pdf) | [supplement](https://www.evg.de/media/files_public/e84366a9c366b8c3b933394bebf678b3/Harting_FEDERLEISTE-09_02_264_6825-103.pdf) | ADA-IO, FPGA |
 | HCF4094 | [HCF4094.pdf](HCF4094.pdf) | [original](https://www.st.com/resource/en/datasheet/hcf4094.pdf) | DDS |
 | HE700 | [HE700.pdf](HE700.pdf) | [original](https://media.digikey.com/pdf/Data%20Sheets/Hamlin%20PDFs/HE700%20Series.pdf) | ACV, ACV-MANUAL, DIV, DIV-LM399 |
 | Hirose-DM1AA | [Hirose-DM1AA.pdf](Hirose-DM1AA.pdf) | [original](https://datasheet.octopart.com/DM1AA-SF-PEJ-Hirose-datasheet-62290574.pdf) | FPGA |

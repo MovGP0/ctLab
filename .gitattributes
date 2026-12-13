@@ -1,3 +1,6 @@
 
 # Use bd merge for beads JSONL files
 .beads/issues.jsonl merge=beads
+
+# Preserve manufacturer PDFs byte for byte.
+/datasheets/*.pdf binary

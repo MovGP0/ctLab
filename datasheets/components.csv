@@ -46,8 +46,8 @@ ACV,ACV.JP4,+2,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,613002
 ACV,ACV.JP5,+1,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 ACV,ACV.L1,100µH,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC,SMCC,original,SMCC.pdf,,https://www.triopak.fi/files/product/Fastron/SMCC.pdf
 ACV,ACV.LED1,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
-ACV,ACV.P1,10k lin,Potentiometer_THT:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
-ACV,ACV.P2,10k lin,Potentiometer_THT:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
+ACV,ACV.P1,10k lin,ctLab:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
+ACV,ACV.P2,10k lin,ctLab:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
 ACV,ACV.PL1,Power Supply,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
 ACV,ACV.PL10,Input,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,61300311121,alternate,61300311121.pdf,,https://www.we-online.com/components/products/datasheet/61300311121.pdf
 ACV,ACV.PL11,External pot,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,61300311121,alternate,61300311121.pdf,,https://www.we-online.com/components/products/datasheet/61300311121.pdf
@@ -172,8 +172,8 @@ ACV-MANUAL,ACV.D7,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,origi
 ACV-MANUAL,ACV.D8,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
 ACV-MANUAL,ACV.D9,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
 ACV-MANUAL,ACV.L2,10µH,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC,SMCC,original,SMCC.pdf,,https://www.triopak.fi/files/product/Fastron/SMCC.pdf
-ACV-MANUAL,ACV.P1,10k lin,Potentiometer_THT:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
-ACV-MANUAL,ACV.P2,10k lin,Potentiometer_THT:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
+ACV-MANUAL,ACV.P1,10k lin,ctLab:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
+ACV-MANUAL,ACV.P2,10k lin,ctLab:Potentiometer_Piher_PC-16_Single_Horizontal,Piher-PC16,alternate,Piher-PC16.pdf,,https://www.piher.net/wp-content/uploads/PIHER_PC-16.pdf
 ACV-MANUAL,ACV.PL10,Input,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,61300311121,alternate,61300311121.pdf,,https://www.we-online.com/components/products/datasheet/61300311121.pdf
 ACV-MANUAL,ACV.PL11,External pot,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,61300311121,alternate,61300311121.pdf,,https://www.we-online.com/components/products/datasheet/61300311121.pdf
 ACV-MANUAL,ACV.PL12,External pot,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,61300311121,alternate,61300311121.pdf,,https://www.we-online.com/components/products/datasheet/61300311121.pdf
@@ -243,7 +243,7 @@ ACV-MANUAL,ACV.U6,NE5532,Package_DIP:DIP-8_W7.62mm,NE5532,original,NE5532.pdf,,h
 ACV-MANUAL,ACV.U7,DG419,Package_DIP:DIP-8_W7.62mm,DG417-DG419,original,DG417-DG419.pdf,,https://www.vishay.com/docs/70051/dg417.pdf
 ACV-MANUAL,ACV.U8,LF412A,Package_DIP:DIP-8_W7.62mm,LF412,original,LF412.pdf,,https://www.ti.com/lit/ds/symlink/lf412-n.pdf
 ACV-MANUAL,ACV.U9,DG419,Package_DIP:DIP-8_W7.62mm,DG417-DG419,original,DG417-DG419.pdf,,https://www.vishay.com/docs/70051/dg417.pdf
-ACV-MANUAL,ACV.UA1,TBA2-0522,Converter_DCDC:Converter_DCDC_TRACO_TBA2-xxxx_Dual_THT,Traco-TBA2,alternate,Traco-TBA2.pdf,,https://www.tracopower.com/sites/default/files/products/datasheets/tba2_datasheet.pdf
+ACV-MANUAL,ACV.UA1,TBA2-0522,ctLab:Converter_DCDC_TRACO_TBA2-xxxx_Dual_THT,Traco-TBA2,alternate,Traco-TBA2.pdf,,https://www.tracopower.com/sites/default/files/products/datasheets/tba2_datasheet.pdf
 AD16-8,AD16.C1,4µ7 35V Ta,Capacitor_THT:CP_Radial_Tantal_D6.0mm_P2.50mm,KEMET-T35X,alternate,KEMET-T35X.pdf,,https://content.kemet.com/datasheets/KEM_T2043_T35X.pdf
 AD16-8,AD16.C2,4µ7 35V Ta,Capacitor_THT:CP_Radial_Tantal_D6.0mm_P2.50mm,KEMET-T35X,alternate,KEMET-T35X.pdf,,https://content.kemet.com/datasheets/KEM_T2043_T35X.pdf
 AD16-8,AD16.C3,220n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
@@ -253,7 +253,7 @@ AD16-8,AD16.C6,100n 63V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,ori
 AD16-8,AD16.C7,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,Vishay-K.pdf,,https://www.vishay.com/docs/45171/kseries.pdf
 AD16-8,AD16.C8,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,Vishay-K.pdf,,https://www.vishay.com/docs/45171/kseries.pdf
 AD16-8,AD16.C9,2n2,Capacitor_SMD:C_0805_2012Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
-AD16-8,AD16.CONN1,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT,Harting-09021646951,alternate,Harting-09021646951.pdf,3,https://www.harting.com/en-US/p/DIN-Signal-B064MS-30C1-2-V2-09021646951
+AD16-8,AD16.CONN1,DIN 41612 B,ctLab:DIN41612_B_2x32_Male_Horizontal_THT,Harting-09021646951,alternate,Harting-09021646951.pdf,3,https://www.harting.com/en-US/p/DIN-Signal-B064MS-30C1-2-V2-09021646951
 AD16-8,AD16.D1,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
 AD16-8,AD16.JP1,×1,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 AD16-8,AD16.JP2,Ref Out,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
@@ -289,11 +289,11 @@ ADA-IO,ADAIO.C4,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,origina
 ADA-IO,ADAIO.C5,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,Vishay-K.pdf,,https://www.vishay.com/docs/45171/kseries.pdf
 ADA-IO,ADAIO.C6,22p,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,Vishay-D,original,Vishay-D.pdf,,https://www.vishay.com/docs/28549/dseries.pdf
 ADA-IO,ADAIO.C7,22p,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,Vishay-D,original,Vishay-D.pdf,,https://www.vishay.com/docs/28549/dseries.pdf
-ADA-IO,ADAIO.CONN1,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
-ADA-IO,ADAIO.CONN2,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
-ADA-IO,ADAIO.CONN3,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
-ADA-IO,ADAIO.CONN4,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
-ADA-IO,ADAIO.CONN5,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+ADA-IO,ADAIO.CONN1,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+ADA-IO,ADAIO.CONN2,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+ADA-IO,ADAIO.CONN3,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+ADA-IO,ADAIO.CONN4,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+ADA-IO,ADAIO.CONN5,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
 ADA-IO,ADAIO.JP1,Jumper-Steckbrücke,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 ADA-IO,ADAIO.JP2,Jumper-Steckbrücke,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 ADA-IO,ADAIO.JP3,+4,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
@@ -397,7 +397,7 @@ DA12-8,DA12.C6,100n 63V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,ori
 DA12-8,DA12.C7,100n 63V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,original,WIMA-MKS2.pdf,,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
 DA12-8,DA12.C8,100n 63V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,original,WIMA-MKS2.pdf,,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
 DA12-8,DA12.C9,100n 63V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,original,WIMA-MKS2.pdf,,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
-DA12-8,DA12.CONN1,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT,Harting-09021646951,alternate,Harting-09021646951.pdf,3,https://www.harting.com/en-US/p/DIN-Signal-B064MS-30C1-2-V2-09021646951
+DA12-8,DA12.CONN1,DIN 41612 B,ctLab:DIN41612_B_2x32_Male_Horizontal_THT,Harting-09021646951,alternate,Harting-09021646951.pdf,3,https://www.harting.com/en-US/p/DIN-Signal-B064MS-30C1-2-V2-09021646951
 DA12-8,DA12.D1,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
 DA12-8,DA12.JP1,External ref,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 DA12-8,DA12.L1,10µH,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC,SMCC,original,SMCC.pdf,,https://www.triopak.fi/files/product/Fastron/SMCC.pdf
@@ -480,8 +480,8 @@ DCG,DCG.PL2,Opto Out,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,
 DCG,DCG.PL3,Opto In,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 DCG,DCG.PL4,Panel,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 DCG,DCG.PL5,ISP,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
-DCG,DCG.PL6,Mini-Fit Jr.,Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical,Molex-0039281083,alternate,Molex-0039281083.pdf,,https://www.molex.com/en-us/products/part-detail/0039281083
-DCG,DCG.PL7,Output,TerminalBlock_Altech:Altech_AK100_1x04_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+DCG,DCG.PL6,Mini-Fit Jr.,ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical,Molex-0039281083,alternate,Molex-0039281083.pdf,,https://www.molex.com/en-us/products/part-detail/0039281083
+DCG,DCG.PL7,Output,ctLab:Altech_AK100_1x04_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 DCG,DCG.Q1,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
 DCG,DCG.Q10,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
 DCG,DCG.Q11,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
@@ -621,8 +621,8 @@ DCG-12,DCG.PL2,Opto Out,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,612010216
 DCG-12,DCG.PL3,Opto In,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 DCG-12,DCG.PL4,Panel,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 DCG-12,DCG.PL5,ISP,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
-DCG-12,DCG.PL6,Mini-Fit Jr.,Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical,Molex-0039281083,alternate,Molex-0039281083.pdf,,https://www.molex.com/en-us/products/part-detail/0039281083
-DCG-12,DCG.PL7,Output,TerminalBlock_Altech:Altech_AK100_1x04_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+DCG-12,DCG.PL6,Mini-Fit Jr.,ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical,Molex-0039281083,alternate,Molex-0039281083.pdf,,https://www.molex.com/en-us/products/part-detail/0039281083
+DCG-12,DCG.PL7,Output,ctLab:Altech_AK100_1x04_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 DCG-12,DCG.Q1,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
 DCG-12,DCG.Q10,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
 DCG-12,DCG.Q11,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
@@ -738,17 +738,17 @@ DCP,DCP.C9,1000µ 25V,Capacitor_THT:CP_Radial_D12.5mm_P5.00mm,Panasonic-Aluminum
 DCP,DCP.D1,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
 DCP,DCP.D2,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
 DCP,DCP.D3,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,1N4148,original,1N4148.pdf,,https://www.vishay.com/docs/81857/1n4148.pdf
-DCP,DCP.FS1,Holder,Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-111,alternate,Littelfuse-111.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-clip-111-datasheet?assetguid=b1ca8750-5406-48d2-b921-b86728e90adf
-DCP,DCP.FS1,T 630mA,Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-215,alternate,Littelfuse-215.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-215-datasheet?assetguid=990f7193-d9a2-48e4-b760-2b43514249cf
-DCP,DCP.FS2,Holder,Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-111,alternate,Littelfuse-111.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-clip-111-datasheet?assetguid=b1ca8750-5406-48d2-b921-b86728e90adf
-DCP,DCP.FS2,T 3.15A,Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-215,alternate,Littelfuse-215.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-215-datasheet?assetguid=990f7193-d9a2-48e4-b760-2b43514249cf
+DCP,DCP.FS1,Holder,ctLab:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-111,alternate,Littelfuse-111.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-clip-111-datasheet?assetguid=b1ca8750-5406-48d2-b921-b86728e90adf
+DCP,DCP.FS1,T 630mA,ctLab:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-215,alternate,Littelfuse-215.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-215-datasheet?assetguid=990f7193-d9a2-48e4-b760-2b43514249cf
+DCP,DCP.FS2,Holder,ctLab:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-111,alternate,Littelfuse-111.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-clip-111-datasheet?assetguid=b1ca8750-5406-48d2-b921-b86728e90adf
+DCP,DCP.FS2,T 3.15A,ctLab:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Littelfuse-215,alternate,Littelfuse-215.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-215-datasheet?assetguid=990f7193-d9a2-48e4-b760-2b43514249cf
 DCP,DCP.PL1,DCG,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
-DCP,DCP.PL2,230 V in,TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
-DCP,DCP.PL3,230 V out,TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
-DCP,DCP.PL4,30 / 15 / 0 V,TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+DCP,DCP.PL2,230 V in,ctLab:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+DCP,DCP.PL3,230 V out,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+DCP,DCP.PL4,30 / 15 / 0 V,ctLab:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
 DCP,DCP.PL5,Fan,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
-DCP,DCP.PL6,Mini-Fit Jr.,Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical,Molex-0039281083,alternate,Molex-0039281083.pdf,,https://www.molex.com/en-us/products/part-detail/0039281083
-DCP,DCP.PL7,External DC,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+DCP,DCP.PL6,Mini-Fit Jr.,ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical,Molex-0039281083,alternate,Molex-0039281083.pdf,,https://www.molex.com/en-us/products/part-detail/0039281083
+DCP,DCP.PL7,External DC,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 DCP,DCP.Q12,BD249C,Package_TO_SOT_THT:TO-218-3_Vertical,BD249C,original,BD249C.pdf,,https://bourns.com/docs/technical-documents/obsolete-parts/bd249-bd249a-bd249b-bd249c.pdf
 DCP,DCP.Q2,BC337,Package_TO_SOT_THT:TO-92_Inline,BC337,alternate,BC337.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc337-d.pdf
 DCP,DCP.Q3,BC337,Package_TO_SOT_THT:TO-92_Inline,BC337,alternate,BC337.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc337-d.pdf
@@ -901,9 +901,9 @@ DDS,DDS.R9,4k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MR
 DDS,DDS.SW1,G5V-1 DC12,Relay_THT:Relay_SPDT_Omron_G5V-1,Omron-G5V1,original,Omron-G5V1.pdf,,https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf
 DDS,DDS.SW2,G5V-2 DC12,Relay_THT:Relay_DPDT_Omron_G5V-2,Omron-G5V2,original,Omron-G5V2.pdf,,https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_2.pdf
 DDS,DDS.SW3,G5V-2 DC12,Relay_THT:Relay_DPDT_Omron_G5V-2,Omron-G5V2,original,Omron-G5V2.pdf,,https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_2.pdf
-DDS,DDS.TP1,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
-DDS,DDS.TP2,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
-DDS,DDS.TP3,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+DDS,DDS.TP1,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+DDS,DDS.TP2,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+DDS,DDS.TP3,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
 DDS,DDS.U1,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
 DDS,DDS.U10,NE5534,Package_DIP:DIP-8_W7.62mm,NE5534,original,NE5534.pdf,,https://www.ti.com/lit/ds/symlink/ne5534.pdf
 DDS,DDS.U11,LTC1257,Package_DIP:DIP-8_W7.62mm,LTC1257,alternate,LTC1257.pdf,,https://www.analog.com/media/en/technical-documentation/data-sheets/1257fc.pdf
@@ -954,8 +954,8 @@ DIV,DIV.PL4,ISP,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alter
 DIV,DIV.PL5,PM8,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 DIV,DIV.PL6,Platinen-Steckverbinder 2-pol.,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 DIV,DIV.PL7,TRMSC,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
-DIV,DIV.PL8,10 A,TerminalBlock_WAGO:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
-DIV,DIV.PL9,Input,TerminalBlock_WAGO:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
+DIV,DIV.PL8,10 A,ctLab:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
+DIV,DIV.PL9,Input,ctLab:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
 DIV,DIV.Q1,BC547B,Package_TO_SOT_THT:TO-92_Inline,BC547-BC550,original,BC547-BC550.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
 DIV,DIV.Q2,BC547B,Package_TO_SOT_THT:TO-92_Inline,BC547-BC550,original,BC547-BC550.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
 DIV,DIV.R1,470R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
@@ -1043,8 +1043,8 @@ DIV-LM399,DIV.PL4,ISP,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621
 DIV-LM399,DIV.PL5,PM8,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 DIV-LM399,DIV.PL6,Platinen-Steckverbinder 2-pol.,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 DIV-LM399,DIV.PL7,TRMSC,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
-DIV-LM399,DIV.PL8,10 A,TerminalBlock_WAGO:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
-DIV-LM399,DIV.PL9,Input,TerminalBlock_WAGO:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
+DIV-LM399,DIV.PL8,10 A,ctLab:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
+DIV-LM399,DIV.PL9,Input,ctLab:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree,WAGO-236-102,alternate,WAGO-236-102.pdf,,https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/236-102
 DIV-LM399,DIV.Q1,BC547B,Package_TO_SOT_THT:TO-92_Inline,BC547-BC550,original,BC547-BC550.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
 DIV-LM399,DIV.Q2,BC547B,Package_TO_SOT_THT:TO-92_Inline,BC547-BC550,original,BC547-BC550.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
 DIV-LM399,DIV.R1,470R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
@@ -1140,7 +1140,7 @@ EDL,EDL.L2,4µ7 5A,ctLab:Fastron_5RCC-4R7M,Fastron-5RCC,original,Fastron-5RCC.pd
 EDL,EDL.LED1,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
 EDL,EDL.PL1,Power Supply,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
 EDL,EDL.PL10,Fan,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
-EDL,EDL.PL11,In and sense,TerminalBlock_Altech:Altech_AK100_1x04_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+EDL,EDL.PL11,In and sense,ctLab:Altech_AK100_1x04_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 EDL,EDL.PL2,Opto Out,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 EDL,EDL.PL3,Opto In,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 EDL,EDL.PL4,ISP,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
@@ -1148,7 +1148,7 @@ EDL,EDL.PL5,Panel,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alt
 EDL,EDL.PL6,Trigger in,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 EDL,EDL.PL7,Trigger out,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 EDL,EDL.PL8,External fan,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,61300511121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300511121.pdf
-EDL,EDL.PL9,External FET,TerminalBlock_Altech:Altech_AK100_1x03_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+EDL,EDL.PL9,External FET,ctLab:Altech_AK100_1x03_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 EDL,EDL.Q1,BS170,Package_TO_SOT_THT:TO-92_Inline,BS170,original,BS170.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf
 EDL,EDL.Q2,BC547B,Package_TO_SOT_THT:TO-92_Inline,BC547-BC550,original,BC547-BC550.pdf,,https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf
 EDL,EDL.Q3,Ferrite datasheet,Package_TO_SOT_THT:TO-220-3_Vertical,Fair-Rite-2743005112,alternate,Fair-Rite-2743005112.pdf,42,https://fair-rite.com/product/beads-on-leads-2743005112/
@@ -1228,8 +1228,8 @@ EDL,EDL.R69,2R2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,M
 EDL,EDL.R7,2k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 EDL,EDL.R8,0R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 EDL,EDL.R9,2k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
-EDL,EDL.TP1,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
-EDL,EDL.TP2,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+EDL,EDL.TP1,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+EDL,EDL.TP2,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
 EDL,EDL.U1,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
 EDL,EDL.U10,OP27,Package_DIP:DIP-8_W7.62mm,OP27,alternate,OP27.pdf,,https://www.analog.com/media/en/technical-documentation/data-sheets/op27.pdf
 EDL,EDL.U11,DG419,Package_DIP:DIP-8_W7.62mm,DG417-DG419,original,DG417-DG419.pdf,,https://www.vishay.com/docs/70051/dg417.pdf
@@ -1268,9 +1268,9 @@ FPGA,FPGA.C6,22µ 16V Ta,Capacitor_THT:CP_Radial_Tantal_D6.0mm_P2.50mm,KEMET-T35
 FPGA,FPGA.C7,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
 FPGA,FPGA.C8,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
 FPGA,FPGA.C9,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
-FPGA,FPGA.CONN1,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
-FPGA,FPGA.CONN2,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
-FPGA,FPGA.CONN3,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,related only,Harting-09022646825.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+FPGA,FPGA.CONN1,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+FPGA,FPGA.CONN2,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
+FPGA,FPGA.CONN3,DIN 41612 B,ctLab:DIN41612_B_2x32_Female_Vertical_THT,Harting-09022646825222,drawing,0902264X825222_100179617DRW031D.pdf,,https://www.harting.com/en-US/p/DIN-Signal-B064FS-45C1-2-NFF-09022646825222
 FPGA,FPGA.CONN4,VGA,ctLab:EDAC_634_015,EDAC-633-634,original,EDAC-633-634.pdf,3,https://files.edac.net/edac/content/series/og/English/EDAC%20633%20634%20Series%20D-sub%20Connectors%20English%20Ordering%20Guide.pdf#page=3
 FPGA,FPGA.D1,1N4007,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,1N4001-4007,original,1N4001-4007.pdf,,https://www.vishay.com/docs/88503/1n4001.pdf
 FPGA,FPGA.JP1,Return,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
@@ -1288,7 +1288,7 @@ FPGA,FPGA.PL4,ISP,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alt
 FPGA,FPGA.PL5,Port B,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 FPGA,FPGA.PL6,Panel,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 FPGA,FPGA.PL7,JTAG,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
-FPGA,FPGA.PL8,DM1AA-SF-PEJ(82),Connector_Card:SD_Hirose_DM1AA_SF_PEJ82,Hirose-DM1AA,original,Hirose-DM1AA.pdf,3,https://datasheet.octopart.com/DM1AA-SF-PEJ-Hirose-datasheet-62290574.pdf#page=3
+FPGA,FPGA.PL8,DM1AA-SF-PEJ(82),ctLab:SD_Hirose_DM1AA_SF_PEJ82,Hirose-DM1AA,original,Hirose-DM1AA.pdf,3,https://datasheet.octopart.com/DM1AA-SF-PEJ-Hirose-datasheet-62290574.pdf#page=3
 FPGA,FPGA.R1,4k7,Resistor_SMD:R_0805_2012Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
 FPGA,FPGA.R10,220R,Resistor_SMD:R_0805_2012Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
 FPGA,FPGA.R11,220R,Resistor_SMD:R_0805_2012Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
@@ -1381,8 +1381,8 @@ IFP,IFP.JP3,XPort,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,613
 IFP,IFP.L1,10µH,Inductor_THT:L_Axial_L9.5mm_D4.0mm_P12.70mm_Horizontal_Fastron_SMCC,SMCC,original,SMCC.pdf,,https://www.triopak.fi/files/product/Fastron/SMCC.pdf
 IFP,IFP.PL1,Power,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
 IFP,IFP.PL2,Opto-Bus,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
-IFP,IFP.PL3,230 V AC,TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
-IFP,IFP.PL4,USB-B,Connector_USB:USB_B_Lumberg_2411_02_Horizontal,Lumberg-2411-02,original,Lumberg-2411-02.pdf,,https://downloads.lumberg.com/datenblaetter/en/2411_02.pdf
+IFP,IFP.PL3,230 V AC,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+IFP,IFP.PL4,USB-B,ctLab:USB_B_Lumberg_2411_02_Horizontal,Lumberg-2411-02,original,Lumberg-2411-02.pdf,,https://downloads.lumberg.com/datenblaetter/en/2411_02.pdf
 IFP,IFP.R1,0R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 IFP,IFP.R2,220R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 IFP,IFP.R3,220R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
@@ -1415,7 +1415,7 @@ IO8-32,IO8.C6,2n2 100V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,orig
 IO8-32,IO8.C7,2n2 100V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,original,WIMA-MKS2.pdf,,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
 IO8-32,IO8.C8,2n2 100V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,original,WIMA-MKS2.pdf,,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
 IO8-32,IO8.C9,2n2 100V,Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm,WIMA-MKS2,original,WIMA-MKS2.pdf,,https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf
-IO8-32,IO8.CONN1,DIN 41612 B,Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT,Harting-09021646951,alternate,Harting-09021646951.pdf,3,https://www.harting.com/en-US/p/DIN-Signal-B064MS-30C1-2-V2-09021646951
+IO8-32,IO8.CONN1,DIN 41612 B,ctLab:DIN41612_B_2x32_Male_Horizontal_THT,Harting-09021646951,alternate,Harting-09021646951.pdf,3,https://www.harting.com/en-US/p/DIN-Signal-B064MS-30C1-2-V2-09021646951
 IO8-32,IO8.JP1,Bank A2,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 IO8-32,IO8.PL1,Port 0,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 IO8-32,IO8.PL2,Port 1,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
@@ -1486,14 +1486,14 @@ OUT8,OUT8.LED5,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https:
 OUT8,OUT8.LED6,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
 OUT8,OUT8.LED7,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
 OUT8,OUT8.LED8,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
-OUT8,OUT8.PL1,Output 1,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL2,Output 2,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL3,Output 3,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL4,Output 4,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL5,Output 5,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL6,Output 6,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL7,Output 7,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-OUT8,OUT8.PL8,Output 8,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL1,Output 1,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL2,Output 2,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL3,Output 3,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL4,Output 4,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL5,Output 5,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL6,Output 6,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL7,Output 7,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+OUT8,OUT8.PL8,Output 8,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 OUT8,OUT8.PL9,Inputs,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 OUT8,OUT8.Q1,BDX53C,Package_TO_SOT_THT:TO-220-3_Vertical,BDX53C,original,BDX53C.pdf,,https://www.st.com/resource/en/datasheet/bdx53c.pdf
 OUT8,OUT8.Q2,BDX53C,Package_TO_SOT_THT:TO-220-3_Vertical,BDX53C,original,BDX53C.pdf,,https://www.st.com/resource/en/datasheet/bdx53c.pdf
@@ -1535,7 +1535,7 @@ PM8,PM8.R11,2k7,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,M
 PM8,PM8.R12,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 PM8,PM8.R2,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 PM8,PM8.R3,560R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
-PM8,PM8.R4,2k2,Potentiometer_THT:Potentiometer_Piher_PT-10-V05_Vertical,Piher-PT10,original,Piher-PT10.pdf,,https://datasheet.octopart.com/PT10LV10-104A2020-Piher-datasheet-141422515.pdf
+PM8,PM8.R4,2k2,ctLab:Potentiometer_Piher_PT-10-V05_Vertical,Piher-PT10,original,Piher-PT10.pdf,,https://datasheet.octopart.com/PT10LV10-104A2020-Piher-datasheet-141422515.pdf
 PM8,PM8.R5,560R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 PM8,PM8.R6,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 PM8,PM8.R7,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
@@ -1544,7 +1544,7 @@ PM8,PM8.R9,560R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,M
 PM8,PM8.SW1,D6C UP,ctLab:D6C,D6C,original,D6C.pdf,,https://docs.rs-online.com/9eaa/0900766b81403991.pdf
 PM8,PM8.SW2,D6C DOWN,ctLab:D6C,D6C,original,D6C.pdf,,https://docs.rs-online.com/9eaa/0900766b81403991.pdf
 PM8,PM8.SW3,D6C ENTER,ctLab:D6C,D6C,original,D6C.pdf,,https://docs.rs-online.com/9eaa/0900766b81403991.pdf
-PM8,PM8.SW4,EC11E push,Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,ALPS-EC11E,original,ALPS-EC11E.pdf,,https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf
+PM8,PM8.SW4,EC11E push,ctLab:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm,ALPS-EC11E,original,ALPS-EC11E.pdf,,https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf
 PM8,PM8.U1,PCA9555D,Package_SO:SOIC-24W_7.5x15.4mm_P1.27mm,PCA9555,original,PCA9555.pdf,,https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf
 PM8,PM8.U2,EA_DIPS082,ctLab:EA_DIPS082,EA-DIPS082,original,EA-DIPS082.pdf,,https://www.lcd-module.de/eng/pdf/doma/dips082e.pdf
 PS3-2,PS3.C1,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,Vishay-K.pdf,,https://www.vishay.com/docs/45171/kseries.pdf
@@ -1567,12 +1567,12 @@ PS3-2,PS3.C6,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,V
 PS3-2,PS3.C7,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,Vishay-K.pdf,,https://www.vishay.com/docs/45171/kseries.pdf
 PS3-2,PS3.C8,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,Vishay-K,original,Vishay-K.pdf,,https://www.vishay.com/docs/45171/kseries.pdf
 PS3-2,PS3.C9,1000µ 16V,Capacitor_THT:CP_Radial_D12.5mm_P5.00mm,Panasonic-Aluminum-Catalog,original,Panasonic-Aluminum-Catalog.pdf,,https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf
-PS3-2,PS3.FS1,T 100mA,Fuse:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+PS3-2,PS3.FS1,T 100mA,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
 PS3-2,PS3.JP1,Test only,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 PS3-2,PS3.JP2,Test only,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,61300211121,family,Wurth-6130xx11121.pdf,,https://www.we-online.com/components/products/datasheet/61300211121.pdf
 PS3-2,PS3.PL1,Power,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
 PS3-2,PS3.PL2,Power,Connector_IDC:IDC-Header_2x07_P2.54mm_Vertical,61201421621,alternate,61201421621.pdf,,https://www.we-online.com/components/products/datasheet/61201421621.pdf
-PS3-2,PS3.PL3,230 V AC,TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+PS3-2,PS3.PL3,230 V AC,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
 PS3-2,PS3.RB1,B80C1500R,Diode_THT:Diode_Bridge_Round_D8.9mm,B80C1500R,original,B80C1500R.pdf,,https://bg-electronics.de/datenblaetter/Dioden/B80C1500R.pdf
 PS3-2,PS3.RB2,B80C1500R,Diode_THT:Diode_Bridge_Round_D8.9mm,B80C1500R,original,B80C1500R.pdf,,https://bg-electronics.de/datenblaetter/Dioden/B80C1500R.pdf
 PS3-2,PS3.RB3,B80C1500R,Diode_THT:Diode_Bridge_Round_D8.9mm,B80C1500R,original,B80C1500R.pdf,,https://bg-electronics.de/datenblaetter/Dioden/B80C1500R.pdf
@@ -1597,14 +1597,14 @@ SSR8,SSR8.LED5,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https:
 SSR8,SSR8.LED6,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
 SSR8,SSR8.LED7,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
 SSR8,SSR8.LED8,Red,LED_THT:LED_D3.0mm,WP710A10ID,original,WP710A10ID.pdf,,https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf
-SSR8,SSR8.PL1,Output 1,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL2,Output 2,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL3,Output 3,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL4,Output 4,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL5,Output 5,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL6,Output 6,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL7,Output 7,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
-SSR8,SSR8.PL8,Output 8,TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL1,Output 1,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL2,Output 2,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL3,Output 3,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL4,Output 4,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL5,Output 5,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL6,Output 6,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL7,Output 7,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
+SSR8,SSR8.PL8,Output 8,ctLab:Altech_AK100_1x02_P5.00mm,Altech-AK100,alternate,Altech-AK100.pdf,3,https://altechcorp.com/PDFS/PCBMETRC.PDF
 SSR8,SSR8.PL9,Inputs,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
 SSR8,SSR8.R1,100R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 SSR8,SSR8.R2,100R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
@@ -1690,8 +1690,8 @@ TRMSC,TRMSC.R6,5k,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,Bourns-3
 TRMSC,TRMSC.R7,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 TRMSC,TRMSC.R8,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
 TRMSC,TRMSC.R9,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,MRS16-MRS25,original,MRS16-MRS25.pdf,,https://www.vishay.com/docs/28724/mrs16m25.pdf
-TRMSC,TRMSC.TP4,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
-TRMSC,TRMSC.TP5,5000,TestPoint:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+TRMSC,TRMSC.TP4,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
+TRMSC,TRMSC.TP5,5000,ctLab:TestPoint_Keystone_5000-5004_Miniature,Keystone-5000,alternate,Keystone-5000.pdf,,https://www.keyelco.com/product-pdf.cfm?p=1309
 TRMSC,TRMSC.U1,LF411,Package_DIP:DIP-8_W7.62mm,LF411,original,LF411.pdf,,https://www.ti.com/lit/gpn/lf411
 TRMSC,TRMSC.U10,DG419,Package_DIP:DIP-8_W7.62mm,DG417-DG419,original,DG417-DG419.pdf,,https://www.vishay.com/docs/70051/dg417.pdf
 TRMSC,TRMSC.U2,OP07,Package_DIP:DIP-8_W7.62mm,OP07,alternate,OP07.pdf,,https://www.analog.com/media/en/technical-documentation/data-sheets/OP07.pdf
