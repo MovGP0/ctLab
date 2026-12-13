@@ -35,16 +35,17 @@ def check(project, cli, tmp):
         check=True,
     )
     netlist = ET.parse(output)
-    sheet, = netlist.findall("./design/sheet")
-    assert sheet.get("name") == "/", project
+    sheets = netlist.findall("./design/sheet")
+    assert sheets[0].get("name") == "/", project
+    assert len(sheets) == len(config["sheets"]), project
     report = tmp / (name + ".json")
     subprocess.run(
         [cli, "sch", "erc", "--format", "json", "-o", report, schematic],
         check=True, stdout=subprocess.DEVNULL,
     )
-    page, = json.loads(report.read_text(encoding="utf-8"))["sheets"]
-    assert page["uuid_path"] == "/" + top["uuid"], project
-    errors = [v for v in page["violations"] if v["severity"] == "error"]
+    pages = json.loads(report.read_text(encoding="utf-8"))["sheets"]
+    assert pages[0]["uuid_path"] == "/" + top["uuid"], project
+    errors = [v for page in pages for v in page["violations"] if v["severity"] == "error"]
     parts = netlist.findall("./components/comp")
     missing = [c.get("ref") for c in parts if not c.findtext("datasheet", "").startswith("http")
                or not c.findtext("footprint")]
@@ -53,11 +54,36 @@ def check(project, cli, tmp):
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
-    if name == "DIV":
-        assert nets["/DIV.U1:XTAL2"] == {("DIV.U1", "12"), ("DIV.XTAL1", "2"), ("DIV.C2", "1")}
+    if name in ("DIV", "DIV-LM399"):
+        assert nets["/Controller/DIV.U1:XTAL2"] == {
+            ("DIV.U1", "12"), ("DIV.XTAL1", "2"), ("DIV.C2", "1")
+        }
     print(f"{name:10} {len(parts):4} parts  {len(nets):4} nets  "
           f"{len(errors):3} ERC errors  {len(missing):3} missing part links")
     return {p.get("ref") for p in parts}, bool(errors or missing)
+
+
+def compare_references(tmp):
+    def read(name):
+        tree = ET.parse(tmp / (name + ".xml"))
+        parts = {c.get("ref"): (c.findtext("value"), c.findtext("footprint"))
+                 for c in tree.findall("./components/comp")}
+        return parts, tree.findall("./nets/net")
+
+    standard, fixed = read("DIV")
+    precision, adjustable = read("DIV-LM399")
+    assert standard.keys() - precision.keys() == {"DIV.U3"}
+    assert precision.keys() - standard.keys() == {
+        "DIV." + ref for ref in "U5 U8 R17 R18 R21 R22 R26 R27 C14".split()
+    }
+    common = standard.keys() & precision.keys()
+    assert all(standard[r] == precision[r] for r in common)
+
+    def connections(nets):
+        return {frozenset((p.get("ref"), p.get("pin")) for p in net
+                          if p.get("ref") in common) for net in nets} - {frozenset()}
+
+    assert connections(fixed) == connections(adjustable)
 
 
 def main():
@@ -72,6 +98,7 @@ def main():
             parts, problems = check(project, args.cli, Path(work))
             boards.update(parts)
             failed |= problems
+        compare_references(Path(work))
     assert not harness - boards, sorted(harness - boards)
     return int(args.strict and failed)
 

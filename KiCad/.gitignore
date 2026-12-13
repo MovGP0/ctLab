@@ -7,3 +7,4 @@
 
 # Per-user KiCad view and session settings
 *.kicad_prl
+__pycache__/

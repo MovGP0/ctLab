@@ -1,0 +1,26 @@
+# ctLab projects
+
+Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group shows the two ends of a cable or a mating pair. The connector symbols are excluded from the overview BOM and board. External power for EDL, ACV and FPGA is outside this example. The example uses one PM8 on ADA-IO and one TRMSC on DIV.
+
+Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The PCB files are empty layout starting points. Several schematics are still in progress.
+
+## DIV reference selection
+
+| Project | Reference | Test point |
+| --- | --- | --- |
+| [DIV](DIV/DIV.kicad_pro) | U3, LT1019-2.5 | U3 pin 6 |
+| [DIV-LM399](DIV-LM399/DIV-LM399.kicad_pro) | U8, LM399 with U5, OP27 | U5 pin 6 |
+
+Both projects use the same `DIV.` designators and connectors. Edit [range selection](shared/DIV/Range.kicad_sch), [acquisition](shared/DIV/Acquisition.kicad_sch) and [controller](shared/DIV/Controller.kicad_sch) through either project's hierarchy. Changes to these files affect both variants. Close the other project before editing a shared sheet to avoid saving an older copy over the changes.
+
+The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before layout.
+
+## Libraries and naming
+
+The project library tables use paths relative to `${KIPRJMOD}`. Keep the [symbols](libraries/ctLab.kicad_sym) and [footprints](libraries/ctLab.pretty) together in this checkout. Standard library parts use KiCad 10 libraries.
+
+Use the board prefix on designators and signal labels, for example `DIV.U1:XTAL2` or `DIV.U1:Pin12`. Reuse the same label at every endpoint of the signal. Supply labels keep the rail names from the articles. The DIN 40719-2 and EN IEC 81346-2:2019 fields store component class codes. Where the article specifies only a generic part, a datasheet can describe a representative family.
+
+## Checks
+
+Run `py KiCad/check_projects.py` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, validates its library paths, checks the cable pairs and compares the two DIV netlists. Add `--strict` to fail on ERC errors or missing component links. A link check verifies that a URL is present and does not check the remote server.
