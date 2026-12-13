@@ -1,5 +1,7 @@
 # DCG programmable supply
 
+The [DCG-FIX shield](../DCG-FIX/README.md) fits the same two socket positions on both layouts. Relative to the upper left of the host, U10 pin 1 is at (3005, 1425) mil and U13 pin 1 at (4005, 2125) mil. The 1200 × 1300 mil shield starts at (2905, 1325) mil. All 14 pad centers match by pin number. Select sockets that provide clearance over U11 and the horizontal components underneath, including trimmed solder tails. Verify the assembled height and run the PL1 wire to U6 pin 2 before powering the retrofit.
+
 [DCG](DCG.kicad_pro) uses the 16-bit converters. [DCG-12](../DCG-12/DCG-12.kicad_pro) uses a 12-bit DAC and the AVR's 10-bit ADC. Both retain the DCG designators from c’t 19/2007 pp. 214–216. The roots contain the converters and scaling parts that change between versions. Use KiCad's hierarchy navigator to edit the shared functions.
 
 | Sheet | Functions |
