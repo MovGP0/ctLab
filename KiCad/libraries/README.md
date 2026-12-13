@@ -10,6 +10,8 @@ The three EDAC models use the flange width, contact pitch, mating shell dimensio
 
 ## Footprint sources
 
+The [Molex 5566-08A](../../datasheets/Molex-0039281083.pdf) model shared by DCG, DCG-12 and DCP uses the [SD-5566-002 drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/556/5566/039293046_sd.pdf) and the keyed openings on the KiCad fabrication layer. The PCB tails are on rows 5.50 mm apart. The square contact posts follow the 4.20 mm mating pitch. The latch projects 1.4 mm from the side by pins 5–8. Pin tips and latch slope are illustrative.
+
 Rows marked ctLab are project footprints. All other rows are local adaptations of the named [KiCad 10 footprint libraries](https://gitlab.com/kicad/libraries/kicad-footprints) by KiCad library contributors. They retain the original footprint geometry and replace the missing stock model path. These adapted footprints retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the [KiCad design exception](https://www.kicad.org/libraries/license/). The STEP representations were created separately.
 
 | STEP | Footprint source | Lead and pad positions | Approximate height above PCB (mm) |
