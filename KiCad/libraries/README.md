@@ -6,6 +6,8 @@ The STEP files below are simplified SolidCraft placement models. XY dimensions f
 
 Validation used the SolidCraft CLI. The target for each pad center was within 0.01 mm, with nominal heights within 0.05 mm. All 40 builds and a second pass extending through-hole leads by 0.25 mm produced closed solids at the expected positions. The lead count includes repeated pad numbers and metal tabs. Unnumbered mechanical holes do not count as electrical contacts.
 
+The three EDAC models use the flange width, contact pitch, mating shell dimensions and mounting centers from the [634 receptacle](../../datasheets/EDAC-633-634.pdf#page=3), [626 receptacle](../../datasheets/EDAC-625-626.pdf#page=3) and [621 plug](../../datasheets/EDAC-621-622.pdf#page=2) drawings. The 634 has 1.98 mm between mating rows and 2.54 mm between PCB rows. The VGA face follows the supplied photo. Hex posts and contacts are illustrative, with simplified concentric grooves in place of helical threads.
+
 ## Footprint sources
 
 Rows marked ctLab are project footprints. All other rows are local adaptations of the named [KiCad 10 footprint libraries](https://gitlab.com/kicad/libraries/kicad-footprints) by KiCad library contributors. They retain the original footprint geometry and replace the missing stock model path. These adapted footprints retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with the [KiCad design exception](https://www.kicad.org/libraries/license/). The STEP representations were created separately.
@@ -35,9 +37,9 @@ Rows marked ctLab are project footprints. All other rows are local adaptations o
 | [DA101C](ctLab.3dshapes/DA101C.step) | ctLab | 4 | 6 |
 | [EA_DIPS082](ctLab.3dshapes/EA_DIPS082.step) | ctLab | 14 | 9 |
 | [EC350X](ctLab.3dshapes/EC350X.step) | ctLab | 2 | 9 |
-| [EDAC_621_025](ctLab.3dshapes/EDAC_621_025.step) | ctLab | 27 | 12.5 |
-| [EDAC_626_009](ctLab.3dshapes/EDAC_626_009.step) | ctLab | 11 | 12.5 |
-| [EDAC_634_015](ctLab.3dshapes/EDAC_634_015.step) | ctLab | 17 | 12.5 |
+| [EDAC_621_025](ctLab.3dshapes/EDAC_621_025.step) | ctLab | 27 | 12.55 |
+| [EDAC_626_009](ctLab.3dshapes/EDAC_626_009.step) | ctLab | 11 | 12.55 |
+| [EDAC_634_015](ctLab.3dshapes/EDAC_634_015.step) | ctLab | 17 | 12.55 |
 | [Fastron_5RCC-4R7M](ctLab.3dshapes/Fastron_5RCC-4R7M.step) | ctLab | 2 | 19 |
 | [HAHN_EI303](ctLab.3dshapes/HAHN_EI303.step) | ctLab | 6 | 23 |
 | [HAHN_EI382](ctLab.3dshapes/HAHN_EI382.step) | ctLab | 6 | 29 |
