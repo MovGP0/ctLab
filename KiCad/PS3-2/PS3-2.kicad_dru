@@ -1,0 +1,12 @@
+(version 1)
+
+# Mutually exclusive transformer bodies on the same station. Copper rules still apply.
+(rule "PS3.TR1 or PS3.TR2"
+    (condition "A.Reference == 'PS3.TR1' && B.Reference == 'PS3.TR2'")
+    (constraint courtyard_clearance (min -1mm)))
+(rule "PS3.TR4 or PS3.TR3"
+    (condition "A.Reference == 'PS3.TR4' && B.Reference == 'PS3.TR3'")
+    (constraint courtyard_clearance (min -1mm)))
+(rule "PS3.TR5 or PS3.TR6"
+    (condition "A.Reference == 'PS3.TR5' && B.Reference == 'PS3.TR6'")
+    (constraint courtyard_clearance (min -1mm)))
