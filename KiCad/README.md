@@ -6,7 +6,7 @@ Open the project inside the corresponding board directory for its schematic, BOM
 
 ## Shared modules
 
-The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ADA-IO, DDS and both DIV projects. The parent sheets connect the local rails and UART signals. The power input keeps AGnd and DGnd separate. Each board contains its own ground link and filtering.
+The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ACV, ADA-IO, DDS and both DIV projects. The parent sheets connect the local rails and UART signals. The power input keeps AGnd and DGnd separate. Each board contains its own ground link and filtering.
 
 Open shared sheets through a board project so KiCad selects the correct instance references. For example, the transmitter resistor is `ADAIO.R1` on ADA-IO and `DIV.R2` on DIV. Check each affected project after changing common circuitry.
 
@@ -30,6 +30,10 @@ The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two refer
 The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nominal) supplement the 100 nF outputs in the drawing. See the [capacitor calculations and RSpice results](PS3-2/lm2940.md). **Check the [12 V relay pickup margin](PS3-2/relay-supply.md) before pairing this supply with DDS or DIV.** The raw rail is separate from the regulated 5 V output.
 
 These are schematic captures only. Mains protection, insulation, clearances, transformer polarity, panel fit and heat dissipation require independent review before construction. The IFP drawing assumes upstream protection.
+
+## ACV and ADC192
+
+[ACV](ACV/ACV.kicad_pro) defaults to digital control. PL6 and PL9 mate with ADC192 PL1 and PL2. The `Manual` variant selects the panel switch and standalone converter. Review the [power calculations, switch wiring and RMS channel assignments](ACV/README.md) before assembly.
 
 ## DDS and TRMSC
 

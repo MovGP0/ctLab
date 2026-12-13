@@ -2155,6 +2155,12 @@
 					(unit 1)
 				)
 			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.JP1")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -2271,6 +2277,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.R8")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.R4")
 					(unit 1)
 				)
 			)
@@ -2394,6 +2406,12 @@
 					(unit 1)
 				)
 			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.JP2")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -2510,6 +2528,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.R1")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.R1")
 					(unit 1)
 				)
 			)
@@ -2647,6 +2671,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.U2")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.U1")
 					(unit 1)
 				)
 			)
@@ -2815,6 +2845,12 @@
 					(unit 1)
 				)
 			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.PL3")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -2980,6 +3016,12 @@
 					(unit 1)
 				)
 			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.PL4")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -3096,6 +3138,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.R2")
+					(unit 1)
+				)
+			)
+			(project "ACV"
+				(path "/fdeab6e7-5295-5176-9e84-c1f69c8beb6c/df4b24cc-dceb-5ecb-8264-adffe5ff627d"
+					(reference "ACV.R2")
 					(unit 1)
 				)
 			)

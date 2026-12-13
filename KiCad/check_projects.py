@@ -111,7 +111,16 @@ def check(project, cli, tmp):
         check_population(cli, schematic, tmp, "DIV", dict(
             R3="27k", R7="10k", R8="82k", R10="8k2", R11="1k", R20="27k",
             JP2="Full gain - fit shunt", PL3=None, PL4=None, PL5=None))
-    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS"):
+    if name == "ACV":
+        manual = "S1 PL8 UA1 L2 R13 R18 C7 C13 C18".split() + [f"D{i}" for i in range(1, 11)]
+        digital = ("PL1 PL3 PL4 PL5 PL6 PL7 U1 U2 U3 U4 JP1 JP2 JP3 JP4 JP5 LED1 L1 XTAL1 "
+                   "R1 R2 R3 R4 R5 R6 R7 R8 R9 R11 R12 D11 D12 D13 D14 "
+                   "C1 C2 C3 C4 C5 C6 C8 C9 C10 C11 C12 C15 C16").split()
+        omitted = {p.get("ref") for p in parts if p.find("property[@name='dnp']") is not None}
+        assert omitted == {"ACV." + ref for ref in manual}, omitted
+        check_population(cli, schematic, tmp, "Manual", {
+            **dict.fromkeys(manual + digital), "C19": "100µ 25V", "C21": "100µ 25V"})
+    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV"):
         prefix = name.split("-LM")[0].replace("-", "")
         assert all(c.get("ref").startswith(prefix + ".") for c in parts)
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
@@ -123,20 +132,36 @@ def check(project, cli, tmp):
             "ADAIO": ("U1", 15, 14, "U2", "R1", "R2", "R8", "JP1", "JP2"),
             "DIV": ("U1", 15, 14, "U2", "R2", "R3", "R24", "JP1", "JP2"),
             "DDS": ("U2", 10, 9, "U1", "R3", "R1", "R5", "JP4", "JP5"),
+            "ACV": ("U2", 3, 2, "U1", "R1", "R2", "R4", "JP1", "JP2"),
         }[prefix]
+        out_port, in_port = ("PL3", "PL4") if name == "ACV" else ("PL2", "PL3")
         assert net(mcu, txpin) == net(tx, 2)
-        assert net(tx, 1) == net("PL2", 1) == net("PL2", 2) == net(j1, 2)
-        assert net(rx, 1) == net("PL3", 1) == net("PL3", 2)
+        assert net(tx, 1) == net(out_port, 1) == net(out_port, 2) == net(j1, 2)
+        assert net(rx, 1) == net(in_port, 1) == net(in_port, 2)
         assert net(rx, 2) == net(opto, 3)
-        assert net(opto, 2) == net("PL3", 3) == net("PL3", 4)
+        assert net(opto, 2) == net(in_port, 3) == net(in_port, 4)
         assert net(opto, 6) == net(mcu, rxpin) == net(pull, 1)
-        assert net("PL1", 13) == net(opto, 8) == net("PL2", 3) == net(j2, 2)
+        assert net("PL1", 13) == net(opto, 8) == net(out_port, 3) == net(j2, 2)
         assert net("PL1", 3) == net("PL1", 11) == net(opto, 5)
         assert net("PL1", 3) != net("PL1", 7)
         for pin in range(1, 15, 2):
             assert net("PL1", pin) == net("PL1", pin + 1)
         for pin in (7, 8, 9, 10):
-            assert net("PL2", pin) == net("PL3", pin)
+            assert net(out_port, pin) == net(in_port, pin)
+        if name == "ACV":
+            bits = [net("U5", 1), net("U5", 16), net("U7", 6), net("R19", 1)]
+            assert net("U9", 6) == bits[2]
+            assert net("S1", 13) == net("PL8", 1) == net("U2", 7)
+            for i, bit in enumerate(bits):
+                assert net(f"D{14-i}", 1) == bit
+                assert net(f"D{14-i}", 2) == net("U2", 14 + i)
+            for pos, code in enumerate([8, 9, 0, 1, 4, 5, 6, 7], 1):
+                contact = net("S1", pos)
+                active = {contact}
+                for d in range(1, 11):
+                    if net(f"D{d}", 2) == contact:
+                        active.add(net(f"D{d}", 1))
+                assert sum(1 << i for i, bit in enumerate(bits) if bit in active) == code, pos
     if name in ("DIV", "DIV-LM399"):
         assert nets["/Controller/DIV.U1:XTAL2"] == {
             ("DIV.U1", "12"), ("DIV.XTAL1", "2"), ("DIV.C2", "1")
