@@ -426,6 +426,63 @@ FPGA,/V--,probe100mA,PL1.9,CONN3.a4,0.25,,,,,"review zone, via or arc"
 FPGA,/VccAux,probe100mA,U7.48,C17.1,0.2,,,,,"review zone, via or arc"
 FPGA,/VccInt,probe100mA,U7.133,U5.2,0.2,,,,,"review zone, via or arc"
 FPGA,/VccoF,probe100mA,C20.1,C12.1,0.3,,,,,"review zone, via or arc"
+IO8-32,/IO8.U1:SCL,Rpull,R10.2,PL6.3,0.2,,,,,"review zone, via or arc"
+IO8-32,/IO8.U1:SDA,Rpull,R11.2,PL6.4,0.2,,,,,"review zone, via or arc"
+IO8-32,/DGnd,Rlogic,PL5.9,CONN1.a24,0.4,,,,,"review zone, via or arc"
+IO8-32,/DVcc,Rlogic,PL5.10,CONN1.a23,0.4,,,,,"review zone, via or arc"
+IO8-32,/DGnd,probe100mA,PL5.9,CONN1.a24,0.2,,,,,"review zone, via or arc"
+IO8-32,/DVcc,probe100mA,PL5.10,CONN1.a23,0.2,,,,,"review zone, via or arc"
+IO8-32,/IO8.C10:Pin1,probe100mA,R9.2,CONN1.a13,0.2,41.0941,0.375,5.88502,0.588502,within screen
+IO8-32,/IO8.C3:Pin1,probe100mA,R2.2,CONN1.a20,0.2,42.1319,0.375,6.03741,0.603741,within screen
+IO8-32,/IO8.C4:Pin1,probe100mA,R3.2,CONN1.a19,0.2,37.0631,0.375,5.29312,0.529312,within screen
+IO8-32,/IO8.C5:Pin1,probe100mA,R4.2,CONN1.a18,0.2,33.9264,0.375,4.83253,0.483253,within screen
+IO8-32,/IO8.C6:Pin1,probe100mA,R5.2,CONN1.a17,0.2,31.6824,0.375,4.50302,0.450302,within screen
+IO8-32,/IO8.C7:Pin1,probe100mA,R6.2,CONN1.a16,0.2,31.209,0.375,4.4335,0.44335,within screen
+IO8-32,/IO8.C8:Pin1,probe100mA,R7.2,CONN1.a15,0.2,33.1554,0.375,4.71931,0.471931,within screen
+IO8-32,/IO8.C9:Pin1,probe100mA,R8.2,CONN1.a14,0.2,35.9945,0.375,5.1362,0.51362,within screen
+IO8-32,/IO8.PL3:Pin1,probe100mA,R2.1,PL3.1,0.2,11.7307,0.375,1.72252,0.172252,within screen
+IO8-32,/IO8.PL3:Pin2,probe100mA,R3.1,PL3.2,0.2,14.0077,0.375,2.05687,0.205687,within screen
+IO8-32,/IO8.PL3:Pin3,probe100mA,R4.1,PL3.3,0.2,10.1525,0.375,1.49078,0.149078,within screen
+IO8-32,/IO8.PL3:Pin4,probe100mA,R5.1,PL3.4,0.2,12.4295,0.375,1.82513,0.182513,within screen
+IO8-32,/IO8.PL3:Pin5,probe100mA,R6.1,PL3.5,0.2,9.20563,0.375,1.35174,0.135174,within screen
+IO8-32,/IO8.PL3:Pin6,probe100mA,R7.1,PL3.6,0.2,13.0608,0.375,1.91783,0.191783,within screen
+IO8-32,/IO8.PL3:Pin7,probe100mA,R8.1,PL3.7,0.2,10.7838,0.375,1.58348,0.158348,within screen
+IO8-32,/IO8.PL3:Pin8,probe100mA,R9.1,PL3.8,0.2,14.6389,0.375,2.14956,0.214956,within screen
+IO8-32,/IO8.U1:A2,probe100mA,U4.3,U1.3,0.2,140.513,0.375,20.6328,2.06328,within screen
+IO8-32,/IO8.U1:P0,probe100mA,U1.4,PL1.1,0.2,18.4603,0.375,2.71068,0.271068,within screen
+IO8-32,/IO8.U1:P1,probe100mA,U1.5,PL1.2,0.2,25.6592,0.375,3.76776,0.376776,within screen
+IO8-32,/IO8.U1:P2,probe100mA,U1.6,PL1.3,0.2,14.3599,0.375,2.10859,0.210859,within screen
+IO8-32,/IO8.U1:P3,probe100mA,U1.7,PL1.4,0.2,15.4811,0.375,2.27323,0.227323,within screen
+IO8-32,/IO8.U1:P4,probe100mA,U1.9,PL1.5,0.2,10.2651,0.375,1.50731,0.150731,within screen
+IO8-32,/IO8.U1:P5,probe100mA,U1.10,PL1.6,0.2,16.2284,0.375,2.38296,0.238296,within screen
+IO8-32,/IO8.U1:P6,probe100mA,U1.11,PL1.7,0.2,15.0892,0.375,2.21567,0.221567,within screen
+IO8-32,/IO8.U1:P7,probe100mA,U1.12,PL1.8,0.2,19.8588,0.375,2.91604,0.291604,within screen
+IO8-32,/IO8.U1:SCL,probe100mA,U1.14,CONN1.a5,0.2,,,,,"review zone, via or arc"
+IO8-32,/IO8.U1:SDA,probe100mA,U4.15,R11.2,0.2,,,,,"review zone, via or arc"
+IO8-32,/IO8.U2:P0,probe100mA,U2.4,PL2.1,0.2,18.4603,0.375,2.71068,0.271068,within screen
+IO8-32,/IO8.U2:P1,probe100mA,U2.5,PL2.2,0.2,25.6592,0.375,3.76776,0.376776,within screen
+IO8-32,/IO8.U2:P2,probe100mA,U2.6,PL2.3,0.2,14.3599,0.375,2.10859,0.210859,within screen
+IO8-32,/IO8.U2:P3,probe100mA,U2.7,PL2.4,0.2,15.4811,0.375,2.27323,0.227323,within screen
+IO8-32,/IO8.U2:P4,probe100mA,U2.9,PL2.5,0.2,10.2651,0.375,1.50731,0.150731,within screen
+IO8-32,/IO8.U2:P5,probe100mA,U2.10,PL2.6,0.2,16.2284,0.375,2.38296,0.238296,within screen
+IO8-32,/IO8.U2:P6,probe100mA,U2.11,PL2.7,0.2,15.0892,0.375,2.21567,0.221567,within screen
+IO8-32,/IO8.U2:P7,probe100mA,U2.12,PL2.8,0.2,19.8588,0.375,2.91604,0.291604,within screen
+IO8-32,/IO8.U3:P0,probe100mA,U3.4,PL4.1,0.2,18.4603,0.375,2.71068,0.271068,within screen
+IO8-32,/IO8.U3:P1,probe100mA,U3.5,PL4.2,0.2,25.6592,0.375,3.76776,0.376776,within screen
+IO8-32,/IO8.U3:P2,probe100mA,U3.6,PL4.3,0.2,14.3599,0.375,2.10859,0.210859,within screen
+IO8-32,/IO8.U3:P3,probe100mA,U3.7,PL4.4,0.2,15.4811,0.375,2.27323,0.227323,within screen
+IO8-32,/IO8.U3:P4,probe100mA,U3.9,PL4.5,0.2,10.2651,0.375,1.50731,0.150731,within screen
+IO8-32,/IO8.U3:P5,probe100mA,U3.10,PL4.6,0.2,16.2284,0.375,2.38296,0.238296,within screen
+IO8-32,/IO8.U3:P6,probe100mA,U3.11,PL4.7,0.2,15.0892,0.375,2.21567,0.221567,within screen
+IO8-32,/IO8.U3:P7,probe100mA,U3.12,PL4.8,0.2,19.8588,0.375,2.91604,0.291604,within screen
+IO8-32,/IO8.U4:P0,probe100mA,U4.4,PL5.1,0.2,18.4603,0.375,2.71068,0.271068,within screen
+IO8-32,/IO8.U4:P1,probe100mA,U4.5,PL5.2,0.2,25.6592,0.375,3.76776,0.376776,within screen
+IO8-32,/IO8.U4:P2,probe100mA,U4.6,PL5.3,0.2,14.3599,0.375,2.10859,0.210859,within screen
+IO8-32,/IO8.U4:P3,probe100mA,U4.7,PL5.4,0.2,15.4811,0.375,2.27323,0.227323,within screen
+IO8-32,/IO8.U4:P4,probe100mA,U4.9,PL5.5,0.2,10.2651,0.375,1.50731,0.150731,within screen
+IO8-32,/IO8.U4:P5,probe100mA,U4.10,PL5.6,0.2,16.2284,0.375,2.38296,0.238296,within screen
+IO8-32,/IO8.U4:P6,probe100mA,U4.11,PL5.7,0.2,15.0892,0.375,2.21567,0.221567,within screen
+IO8-32,/IO8.U4:P7,probe100mA,U4.12,PL5.8,0.2,19.8588,0.375,2.91604,0.291604,within screen
 JTAG,/DGnd,Rcard,PL9.13,CONN5.25,0.2,,,,,"review zone, via or arc"
 JTAG,/DVcc,Rcard,U9.14,C22.1,0.2,36.274,0.625,1.59793,0.0798966,within screen
 JTAG,/DGnd,probe100mA,PL9.13,CONN5.25,0.2,,,,,"review zone, via or arc"

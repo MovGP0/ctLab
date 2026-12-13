@@ -4,7 +4,7 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md), [JTAG](JTAG/README.md) the [shared DIV board](DIV/README.md) [FPGA](FPGA/README.md) and [DCG-FIX](DCG-FIX/README.md) have complete connections. The remaining 17 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
+The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md), [JTAG](JTAG/README.md) the [shared DIV board](DIV/README.md) [FPGA](FPGA/README.md) [DCG-FIX](DCG-FIX/README.md) and [IO8-32](IO8-32/README.md) have complete connections. The remaining 16 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |
@@ -91,7 +91,7 @@ The TRMSC parts list specifies C21 as 22 pF and also lists it as omitted. The ci
 
 - PM8 uses a vertical ALPS EC11E push encoder as an alternative to the Panasonic example in the article. Check the shaft, mounting holes and panel fit before layout.
 - [ADA-IO and its cards](ADA-IO/README.md) use the same physical DIN contact numbers on both sides. IO8-32 ADC0 mates with a20 and b20. The printed ADA-IO backplane schematic numbers that position 13. Check the [FPGA slot restrictions](FPGA/README.md) before considering any card on FPGA.
-- IO8-32 PL6 uses the six contacts in the circuit drawing. The parts list describes all six headers as ten-pin.
+- Check [IO8-32 PL3 pin 10](IO8-32/README.md) before connecting a cable. IO8-32 PL6 uses the six contacts in the circuit drawing. The parts list describes all six headers as ten-pin.
 - DA12-8 uses the LTC1257 population. [R11](DA12-8/r11.md) follows the 220 Ω callout on the schematic. The parts list specifies 100 Ω.
 
 ## Libraries and naming

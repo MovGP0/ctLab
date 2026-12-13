@@ -97,6 +97,8 @@ def check_din(name, nets):
         expected.update({20-i: net("U1", 40-i) for i in range(8)})
         expected.update({5+i: net("U1", 22+i) for i in range(6)})
     elif name == "IO8-32":
+        # c’t 11/2007 p. 217 differs from the later PL3 ground bridge.
+        assert net("PL3", 9) == "/DGnd" and net("PL3", 10) == "/DVcc"
         expected = {5: net("U1", 14), 6: net("U1", 15), 11: "/DGnd", 23: "/DVcc", 24: "/DGnd"}
         expected.update({20-i: net(f"C{3+i}", 1) for i in range(8)})
     elif name == "FPGA":
@@ -558,14 +560,14 @@ def check_layouts(cli, work):
             ports = [positions[f"U{i}"] for i in range(1, 5)]
             assert len({y for x, y in headers}) == len({y for x, y in ports}) == 1
             assert [x for x, y in headers] == [headers[0][0] + i * 20320 for i in range(5)]
-            assert [x for x, y in ports] == [headers[i][0] + 5080 for i in (0, 1, 3, 4)]
+            assert [x for x, y in ports] == [headers[i][0] + 2921 for i in (0, 1, 3, 4)]
         assert sorted(model_paths(source, project.parent, models)) == sorted(population), board
         out = work / (project.stem + ".drc.json")
         subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--format", "json",
                         "-o", out, board], check=True, stdout=subprocess.DEVNULL)
         report = json.loads(out.read_text(encoding="utf-8"))
         print(project.stem, len(report["unconnected_items"]), "unrouted connections")
-        if project.stem in {"ADA-IO", "JTAG", "DIV", "DIV-LM399", "FPGA", "DCG-FIX"}:
+        if project.stem in {"ADA-IO", "JTAG", "DIV", "DIV-LM399", "FPGA", "DCG-FIX", "IO8-32"}:
             assert not report["unconnected_items"], (project.stem, report["unconnected_items"][:3])
         for section in ("schematic_parity", "violations"):
             assert not report[section], (project.stem, section, report[section][:3])
