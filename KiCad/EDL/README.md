@@ -1,5 +1,7 @@
 # EDL assembly and checks
 
+The [unrouted main board](EDL.kicad_pcb) follows the 160 × 100 mm portion of the EDL3 drawing. The separate adapter strip and external power module are outside this schematic. Q3 through Q6 share a mounting axis on 500 mil centers. Check the SK451 cross-section, insulating hardware, tab positions and copper clearance against the actual heatsink. The alternative SO8 converter U5 has a separate position on the back near U4 to keep its pads clear of the DIP drills.
+
 The controller follows c’t 12/2008, p. 178. The analogue stage is on p. 179, with assembly notes and parts list on pp. 180–181.
 
 ## R69 and C24
