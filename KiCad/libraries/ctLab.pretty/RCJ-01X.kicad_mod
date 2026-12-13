@@ -51,7 +51,7 @@
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
-		(start -7.2 -13.8)
+		(start -7.2 -8.5)
 		(end 7.2 2.2)
 		(stroke
 			(width 0.12)
