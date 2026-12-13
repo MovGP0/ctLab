@@ -408,8 +408,39 @@ def compare_references(tmp):
     assert connections(external_adc) == connections(internal_adc)
 
 
+def check_dcg_shield():
+    """Compare every numbered plug pad to its host after one translation."""
+    def contacts(board, prefix, layer):
+        source = (ROOT / board / (board + ".kicad_pcb")).read_text(encoding="utf-8")
+        points = {}
+        for block in source.split("\n\t(footprint ")[1:]:
+            ref = re.search(r'\(property "Reference" "([^"]+)"', block)[1]
+            if ref not in (prefix + "10", prefix + "13"):
+                continue
+            assert re.search(r'\(layer "([^"]+)"', block)[1] == layer, ref
+            x, y, *angle = map(float, re.search(r'\(at ([^)]*)\)', block)[1].split())
+            degrees = angle[0] if angle else 0
+            assert degrees % 90 == 0
+            # KiCad stores the flipped pad coordinates in the board footprint.
+            for pin, dx, dy in re.findall(
+                    r'\(pad "(\d+)" thru_hole \w+\s+\(at ([-\d.]+) ([-\d.]+)', block):
+                u, v = float(dx), float(dy)
+                for _ in range(int(degrees / 90) % 4):
+                    u, v = v, -u
+                points[ref[-2:], int(pin)] = (round((x + u) * 1000), round((y + v) * 1000))
+        assert len(points) == 14, board
+        x0, y0 = points["10", 1]
+        return {key: (x - x0, y - y0) for key, (x, y) in points.items()}
+
+    shield = contacts("DCG-FIX", "DCGFIX.PL", "B.Cu")
+    assert shield["13", 1] == (25400, 17780)
+    for host in ("DCG", "DCG-12"):
+        assert contacts(host, "DCG.U", "F.Cu") == shield, host
+
+
 def check_layouts(cli, work):
     """Resolve actual model files and check populated boards before routing."""
+    check_dcg_shield()
     share = Path(shutil.which(str(cli)) or cli).resolve().parent.parent / "share/kicad"
     stock = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", share / "footprints"))
     models = Path(os.environ.get("KICAD10_3DMODEL_DIR", share / "3dmodels"))
