@@ -1,0 +1,6 @@
+(version 1)
+
+# Only the factory pad pattern of the 0.50 mm pitch MSOP-10.
+(rule "DDS.U7 internal pad spacing"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'DDS.U7' && B.Reference == 'DDS.U7'")
+    (constraint clearance (min 0.15mm)))

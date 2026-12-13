@@ -1,5 +1,13 @@
 # DDS output options
 
+## Placement and fabrication
+
+U7 uses the KiCad MSOP-10 land pattern. The 0.50 mm pitch minus the 0.35 mm pad width leaves 0.15 mm between adjacent pads. The [local rule](DDS.kicad_dru) permits this gap only between two pads of DDS.U7. The 0.20 mm default still applies to tracks and other parts. Confirm the fabricator's copper and solder mask capabilities before routing.
+
+The [TRMSC](../TRMSC/README.md) mounting holes are 1600 mil to the right of PL5 pin 1, with offsets of −3430 and +70 mil along Y. Confirm the connector stack height and the clearance to taller parts beneath the module.
+
+## Output impedance
+
 The drawing in c’t 15/2007 and the [archived DDS schematic](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) include R10 and U13 without values. The article parts list omits them. No replacement parts or assumed values were added.
 
 Use the default assembly for the low-impedance output or select `50R` before exporting the alternate BOM. In the ideal unloaded divider, R49 and R50 form the series leg. R51 and R52 are in parallel to AGnd. The Thevenin resistance of the divided branch is the parallel combination of both legs.
