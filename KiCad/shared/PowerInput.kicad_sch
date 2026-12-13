@@ -998,6 +998,12 @@
 			(uuid "5b019ad0-36ac-5cff-b503-9a55f13ae261")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "#FLG29523")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "#FLG29523")
@@ -1177,6 +1183,12 @@
 			(uuid "3422fced-dba7-40ab-b81e-d7085e6f906d")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "FPGA.PL1")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "DDS.PL1")
@@ -1294,6 +1306,12 @@
 			(uuid "ad36235b-bc6d-5e79-9df3-b80fc310c1be")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "#FLG41187")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "#FLG41187")
@@ -1411,6 +1429,12 @@
 			(uuid "9b5ce718-387e-5852-aa96-4977e1f02a4d")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "#FLG45747")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "#FLG45747")
@@ -1528,6 +1552,12 @@
 			(uuid "d93a00e5-d8e2-5fca-ae5c-7b71aa70eb5f")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "#FLG47415")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "#FLG47415")
@@ -1645,6 +1675,12 @@
 			(uuid "8df17eb9-1f37-50ac-a3c7-d87a5b7ef3c9")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "#FLG47849")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "#FLG47849")
@@ -1762,6 +1798,12 @@
 			(uuid "35b22697-23ce-5e6f-a7de-1c1ec3212302")
 		)
 		(instances
+			(project "FPGA"
+				(path "/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db"
+					(reference "#FLG69893")
+					(unit 1)
+				)
+			)
 			(project "DDS"
 				(path "/0fb40422-52fd-458d-b679-e8335a6dca3c/859ee266-adf9-5d1e-8bb6-e9b661b6addb"
 					(reference "#FLG69893")
