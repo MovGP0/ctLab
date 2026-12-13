@@ -6,7 +6,7 @@ Open the project inside the corresponding board directory for its schematic, BOM
 
 ## Shared modules
 
-The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ADA-IO and both DIV projects. The parent sheets connect the local rails and UART signals. The power input keeps AGnd and DGnd separate. Each board contains its own ground link and filtering.
+The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ADA-IO, DDS and both DIV projects. The parent sheets connect the local rails and UART signals. The power input keeps AGnd and DGnd separate. Each board contains its own ground link and filtering.
 
 Open shared sheets through a board project so KiCad selects the correct instance references. For example, the transmitter resistor is `ADAIO.R1` on ADA-IO and `DIV.R2` on DIV. Check each affected project after changing common circuitry.
 
@@ -20,6 +20,14 @@ Open shared sheets through a board project so KiCad selects the correct instance
 Both projects use the same `DIV.` designators and connectors. Edit [range selection](shared/DIV/Range.kicad_sch), [acquisition](shared/DIV/Acquisition.kicad_sch) and [controller](shared/DIV/Controller.kicad_sch) through either project's hierarchy. Changes to these files affect both variants. Close the other project before editing a shared sheet to avoid saving an older copy over the changes.
 
 The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before layout.
+
+## DDS and TRMSC
+
+[DDS](DDS/DDS.kicad_pro) defaults to the low impedance output. Choose the `50R` KiCad variant for the six alternate output resistors. R10 and U13 are omitted per the parts list in c’t 15/2007, p. 192. R36 and R58 use the RXEF010 option. The test points on both boards assume Keystone 5000 terminals.
+
+[TRMSC](TRMSC/TRMSC.kicad_pro) defaults to the DDS assembly, which plugs into DDS.PL5. Fit JP2 if the external 22 kΩ vernier is absent. For either DIV board, select the `DIV` variant before exporting the BOM. It changes R3, R7, R8, R10, R11 and R20, specifies the JP2 shunt and omits PL3–PL5 per the [DIV article](../ctLab/0802%20messwerkeln-291398.md). Connect PL1 to DIV.M1 and PL2 pin 2 to DIV.PL7 pin 1 with the return on PL2 pin 1.
+
+The TRMSC parts list specifies C21 as 22 pF and also lists it as omitted. The circuit drawing shows 22 pF for C21 and leaves C20 and C22 unspecified. The schematic uses 22 pF for C21 and marks C20 and C22 DNP. Check these positions against the physical board before assembly.
 
 ## Panel and ADA-IO cards
 

@@ -1,0 +1,114 @@
+(footprint "Trimmer_RS_6mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "RS PRO ceramic 6 mm trimmer, 5 mm pitch")
+	(property "Reference" "REF**"
+		(at 2.5 -4.75 0)
+		(layer "F.SilkS")
+		(uuid "636fe37a-a4fd-4479-bd1d-4169a3eade8d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Trimmer_RS_6mm"
+		(at 2.5 4.75 0)
+		(layer "F.Fab")
+		(uuid "e9a7d0bf-ad73-49ca-972e-33ec00794c6e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "06001622-baa4-4711-9003-48b3001c0a13")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d5d7836f-b141-4307-ba58-0afbba392c07")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.35 -3.45)
+		(end 6.35 3.45)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "d0629594-a5eb-4fba-86a3-372ad001024d")
+	)
+	(fp_circle
+		(center 0 -3.47)
+		(end 0.2 -3.47)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "976a42a5-0b35-4716-b7be-7705600449ef")
+	)
+	(fp_rect
+		(start -1.65 -3.75)
+		(end 6.65 3.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "29d2bf1f-851f-4a9c-bfec-6794f82d64c1")
+	)
+	(fp_rect
+		(start -0.65 -3.15)
+		(end 5.65 3.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "3be9b9d8-fe3e-416c-89f6-2cf6d4b059a6")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.1 2.1)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "adc3319c-a20e-43c5-b73a-9f4e72930164")
+	)
+	(pad "2" thru_hole circle
+		(at 5 0)
+		(size 2.1 2.1)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "783a694b-f328-4498-8d36-ca30cb96e985")
+	)
+	(embedded_fonts no)
+)

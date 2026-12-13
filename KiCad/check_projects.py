@@ -1,6 +1,7 @@
 """Check project roots, portable library paths, and cable continuity with KiCad 10."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
 import re
@@ -10,6 +11,25 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
+
+
+def check_population(cli, schematic, tmp, variant, overrides):
+    """Compare KiCad's actual BOM exports, including the do-not-populate column."""
+    def bom(assembly):
+        output = tmp / f"{schematic.stem}-{assembly}.csv"
+        args = ["--variant", assembly] if assembly else []
+        subprocess.run([cli, "sch", "export", "bom", *args, "-o", output, schematic],
+                       check=True, stdout=subprocess.DEVNULL)
+        with output.open(encoding="utf-8-sig", newline="") as stream:
+            return {row["Refs"]: (row["Value"], row["DNP"]) for row in csv.DictReader(stream)}
+
+    expected = bom("")
+    for ref, value in overrides.items():
+        key = f"{schematic.stem}.{ref}"
+        old, dnp = expected[key]
+        assert not dnp and old != value, key
+        expected[key] = (old, "DNP") if value is None else (value, "")
+    assert bom(variant) == expected, variant
 
 
 def check(project, cli, tmp):
@@ -54,23 +74,34 @@ def check(project, cli, tmp):
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
-    if name in ("DIV", "DIV-LM399", "ADA-IO"):
-        prefix = "ADAIO" if name == "ADA-IO" else "DIV"
+    if name == "DDS":
+        check_population(cli, schematic, tmp, "50R", dict(
+            R45="100R", R47="100R", R49="1k8", R50="150R", R51="100R", R52="100R"))
+    if name == "TRMSC":
+        check_population(cli, schematic, tmp, "DIV", dict(
+            R3="27k", R7="10k", R8="82k", R10="8k2", R11="1k", R20="27k",
+            JP2="Full gain - fit shunt", PL3=None, PL4=None, PL5=None))
+    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS"):
+        prefix = name.split("-LM")[0].replace("-", "")
         assert all(c.get("ref").startswith(prefix + ".") for c in parts)
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
 
         def net(ref, pin):
             return signals[(prefix + "." + ref, str(pin))]
 
-        tx, rx, pull = ("R1", "R2", "R8") if prefix == "ADAIO" else ("R2", "R3", "R24")
-        assert net("U1", 15) == net(tx, 2)
-        assert net(tx, 1) == net("PL2", 1) == net("PL2", 2) == net("JP1", 2)
+        mcu, txpin, rxpin, opto, tx, rx, pull, j1, j2 = {
+            "ADAIO": ("U1", 15, 14, "U2", "R1", "R2", "R8", "JP1", "JP2"),
+            "DIV": ("U1", 15, 14, "U2", "R2", "R3", "R24", "JP1", "JP2"),
+            "DDS": ("U2", 10, 9, "U1", "R3", "R1", "R5", "JP4", "JP5"),
+        }[prefix]
+        assert net(mcu, txpin) == net(tx, 2)
+        assert net(tx, 1) == net("PL2", 1) == net("PL2", 2) == net(j1, 2)
         assert net(rx, 1) == net("PL3", 1) == net("PL3", 2)
-        assert net(rx, 2) == net("U2", 3)
-        assert net("U2", 2) == net("PL3", 3) == net("PL3", 4)
-        assert net("U2", 6) == net("U1", 14) == net(pull, 1)
-        assert net("PL1", 13) == net("U2", 8) == net("PL2", 3) == net("JP2", 2)
-        assert net("PL1", 3) == net("PL1", 11) == net("U2", 5)
+        assert net(rx, 2) == net(opto, 3)
+        assert net(opto, 2) == net("PL3", 3) == net("PL3", 4)
+        assert net(opto, 6) == net(mcu, rxpin) == net(pull, 1)
+        assert net("PL1", 13) == net(opto, 8) == net("PL2", 3) == net(j2, 2)
+        assert net("PL1", 3) == net("PL1", 11) == net(opto, 5)
         assert net("PL1", 3) != net("PL1", 7)
         for pin in range(1, 15, 2):
             assert net("PL1", pin) == net("PL1", pin + 1)

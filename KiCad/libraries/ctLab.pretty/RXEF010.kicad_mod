@@ -1,0 +1,114 @@
+(footprint "RXEF010"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Littelfuse RXEF010 radial PPTC, SCD25213, 5.08 mm pitch")
+	(property "Reference" "REF**"
+		(at 2.54 -3.1 0)
+		(layer "F.SilkS")
+		(uuid "7a4eba39-26d9-4496-9f44-6c7eee37cbe2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RXEF010"
+		(at 2.54 3.1 0)
+		(layer "F.Fab")
+		(uuid "aaf6e548-cdfc-4e0b-a9e8-3c5bf3ed1768")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5acc209d-3d17-438e-8046-28fd82ef6250")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "573c1be4-9a50-474e-a393-a4301c768196")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.46 -1.8)
+		(end 6.54 1.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "53861894-2d03-4f34-80d8-0d65f7d02ccd")
+	)
+	(fp_circle
+		(center 0 -1.82)
+		(end 0.2 -1.82)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "b7c639db-a0ca-4652-a70f-b85674b3d78a")
+	)
+	(fp_rect
+		(start -1.8 -2.1)
+		(end 6.85 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "b1da4276-5330-40fc-951a-54c12b3d743a")
+	)
+	(fp_rect
+		(start -1.16 -1.5)
+		(end 6.24 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "cf4c39e9-1359-44ac-86fa-54bd74a3e5c8")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.65 1.65)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "64cdf473-08d5-4988-a848-5590a3d63973")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 1.65 1.65)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c9082867-5365-4491-a4d9-cab07c53509f")
+	)
+	(embedded_fonts no)
+)
