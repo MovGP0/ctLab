@@ -111,4 +111,9 @@
 		(uuid "587812fc-adea-408e-af30-ba0c0194debe")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/EC350X.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

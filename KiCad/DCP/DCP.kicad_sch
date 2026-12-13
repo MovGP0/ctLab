@@ -8838,7 +8838,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal"
+		(property "Footprint" "ctLab:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal"
 			(at 344.17 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -10586,7 +10586,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal"
+		(property "Footprint" "ctLab:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal"
 			(at 232.41 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -11110,7 +11110,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal"
+		(property "Footprint" "ctLab:TerminalBlock_MetzConnect_Type175_RT02703HBLC_1x03_P7.50mm_Horizontal"
 			(at 44.45 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -11619,7 +11619,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal"
+		(property "Footprint" "ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal"
 			(at 95.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -11823,7 +11823,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 477.52 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -12036,7 +12036,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal"
+		(property "Footprint" "ctLab:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal"
 			(at 143.51 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -12845,7 +12845,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
+		(property "Footprint" "ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 			(at 425.45 187.96 0)
 			(hide yes)
 			(show_name no)

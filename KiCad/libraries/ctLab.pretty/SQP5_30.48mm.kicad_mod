@@ -111,4 +111,9 @@
 		(uuid "608cf17e-5fd6-43e1-980b-613fff262f5e")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/SQP5_30.48mm.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -5030,7 +5030,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
+		(property "Footprint" "ctLab:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
 			(at 48.26 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -6695,7 +6695,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Piher_PT-10-V05_Vertical"
+		(property "Footprint" "ctLab:Potentiometer_Piher_PT-10-V05_Vertical"
 			(at 314.96 92.71 0)
 			(hide yes)
 			(show_name no)

@@ -12996,7 +12996,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 354.33 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -15068,7 +15068,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 250.19 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -15355,7 +15355,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 406.4 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -16138,7 +16138,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 458.47 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -16653,7 +16653,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 302.26 194.31 0)
 			(hide yes)
 			(show_name no)

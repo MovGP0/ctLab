@@ -8064,7 +8064,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal"
+		(property "Footprint" "ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal"
 			(at 44.45 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -9043,7 +9043,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_Littelfuse_372_D8.50mm"
+		(property "Footprint" "ctLab:Fuse_Littelfuse_372_D8.50mm"
 			(at 92.71 69.85 0)
 			(hide yes)
 			(show_name no)

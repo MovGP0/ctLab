@@ -363,4 +363,9 @@
 		(uuid "545ed292-141c-47d6-8cab-7af787548c03")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/EDAC_634_015.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

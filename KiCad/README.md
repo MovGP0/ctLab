@@ -2,7 +2,7 @@
 
 Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group shows the two ends of a cable or a mating pair. The connector symbols are excluded from the overview BOM and board. External power for EDL, ACV and FPGA is outside this example. The example uses one PM8 on ADA-IO and one TRMSC on DIV.
 
-Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The 23 board projects include three alternative assemblies and the optional DCG correction board. The PCB files are empty layout starting points. These are schematic captures. Review the board notes, ratings and mechanical drawings before starting layout.
+Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The 23 board projects include three alternative assemblies and the optional DCG correction board. PCB files with footprints are unrouted placement drafts. Empty boards still need placement. Check the project notes and mechanical drawings before routing or ordering parts.
 
 | Function | Projects |
 | --- | --- |
@@ -76,7 +76,7 @@ The TRMSC parts list specifies C21 as 22 pF and also lists it as omitted. The ci
 
 ## Libraries and naming
 
-The project library tables use paths relative to `${KIPRJMOD}`. Keep the [symbols](libraries/ctLab.kicad_sym) and [footprints](libraries/ctLab.pretty) together in this checkout. Standard library parts use KiCad 10 libraries.
+The project library tables use paths relative to `${KIPRJMOD}`. Keep the [symbols](libraries/ctLab.kicad_sym) and [footprints](libraries/ctLab.pretty) together in this checkout. Standard library parts use KiCad 10 libraries. The [3D inventory](libraries/README.md) lists the project-specific STEP files and adapted footprints. The [datasheet index](../datasheets/README.md) maps each designator to its PDF.
 
 Use the board prefix on designators and signal labels, for example `DIV.U1:XTAL2` or `DIV.U1:Pin12`. Reuse the same label at every endpoint of the signal. Supply labels keep the rail names from the articles. The DIN 40719-2 and EN IEC 81346-2:2019 fields store component class codes. Where the article specifies only a generic part, a datasheet can describe a representative family.
 
@@ -85,3 +85,5 @@ Further assembly notes cover [DIV](DIV/README.md), [DDS](DDS/README.md), [TRMSC]
 ## Checks
 
 Run `py KiCad/check_projects.py --strict` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, checks ERC, class fields, cable pairs, selected circuits and variant BOMs, and compares common nets in the DIV, ACV and DCG pairs. It verifies URL presence, not the remote server. It compares pins with custom footprint pads and checks stock footprints when the standard library is installed beside KiCad or located by `KICAD10_FOOTPRINT_DIR`. The only allowed extra pads are the two unused DIV shunt sense contacts, the IFP DE9 shell and the PM8 encoder mounts.
+
+Add `--layouts` to resolve 3D paths on every board project. The checker compares model lists and runs placement DRC with schematic parity on populated boards. It reports unrouted connections separately. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.

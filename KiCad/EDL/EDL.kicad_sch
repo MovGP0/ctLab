@@ -18061,7 +18061,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x03_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x03_P5.00mm"
 			(at 650.24 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -24358,7 +24358,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x04_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x04_P5.00mm"
 			(at 650.24 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -26589,7 +26589,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "ctLab:TestPoint_Keystone_5000-5004_Miniature"
 			(at 251.46 439.42 0)
 			(hide yes)
 			(show_name no)
@@ -31704,7 +31704,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "ctLab:TestPoint_Keystone_5000-5004_Miniature"
 			(at 302.26 439.42 0)
 			(hide yes)
 			(show_name no)

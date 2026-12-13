@@ -11173,7 +11173,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Piher_PC-16_Single_Horizontal"
+		(property "Footprint" "ctLab:Potentiometer_Piher_PC-16_Single_Horizontal"
 			(at 494.03 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -14594,7 +14594,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Piher_PC-16_Single_Horizontal"
+		(property "Footprint" "ctLab:Potentiometer_Piher_PC-16_Single_Horizontal"
 			(at 306.07 198.12 0)
 			(hide yes)
 			(show_name no)

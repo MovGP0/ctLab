@@ -199,4 +199,9 @@
 		(uuid "ffaa40cf-8590-4bf2-98f5-9760f5e9a2bd")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/Lorlin_CK1049.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -127,4 +127,9 @@
 		(uuid "5ce59ee5-81fd-4719-9a48-ad503f4fafa1")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/DA101C.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

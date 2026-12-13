@@ -15239,7 +15239,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "ctLab:TestPoint_Keystone_5000-5004_Miniature"
 			(at 631.19 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -17849,7 +17849,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+		(property "Footprint" "ctLab:TestPoint_Keystone_5000-5004_Miniature"
 			(at 580.39 275.59 0)
 			(hide yes)
 			(show_name no)

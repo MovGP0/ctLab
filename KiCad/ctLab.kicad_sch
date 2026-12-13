@@ -21891,7 +21891,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 532.13 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -22179,7 +22179,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 532.13 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -23223,7 +23223,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
+		(property "Footprint" "ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 			(at 214.63 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -24243,7 +24243,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Female_Vertical_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Female_Vertical_THT"
 			(at 532.13 369.57 0)
 			(hide yes)
 			(show_name no)
@@ -25473,7 +25473,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Male_Horizontal_THT"
 			(at 590.55 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -26163,7 +26163,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Male_Horizontal_THT"
 			(at 590.55 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -26721,7 +26721,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
+		(property "Footprint" "ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 			(at 273.05 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -27495,7 +27495,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Male_Horizontal_THT"
 			(at 590.55 369.57 0)
 			(hide yes)
 			(show_name no)

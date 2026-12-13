@@ -392,9 +392,58 @@ def compare_references(tmp):
     assert connections(external_adc) == connections(internal_adc)
 
 
+def check_layouts(cli, work):
+    """Resolve actual model files and check populated boards before routing."""
+    share = Path(shutil.which(str(cli)) or cli).resolve().parent.parent / "share/kicad"
+    stock = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", share / "footprints"))
+    models = Path(os.environ.get("KICAD10_3DMODEL_DIR", share / "3dmodels"))
+    used = {}
+    count = 0
+    for project in sorted(ROOT.glob("*/*.kicad_pro")):
+        board = project.with_suffix(".kicad_pcb")
+        parts = ET.parse(work / (project.stem + ".xml")).findall("./components/comp")
+        population = []
+        for component in parts:
+            fp = component.findtext("footprint")
+            lib, name = fp.split(":")
+            base = ROOT / "libraries" if lib == "ctLab" else stock
+            module = base / (lib + ".pretty") / (name + ".kicad_mod")
+            paths = model_paths(module.read_text(encoding="utf-8"), project.parent, models)
+            assert paths, (component.get("ref"), "no 3D model", fp)
+            used[fp] = paths
+            count += 1
+            if component.find("property[@name='exclude_from_board']") is None:
+                population.extend(paths)
+
+        source = board.read_text(encoding="utf-8")
+        if "(footprint " not in source:
+            continue
+        assert sorted(model_paths(source, project.parent, models)) == sorted(population), board
+        out = work / (project.stem + ".drc.json")
+        subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--format", "json",
+                        "-o", out, board], check=True, stdout=subprocess.DEVNULL)
+        report = json.loads(out.read_text(encoding="utf-8"))
+        print(project.stem, len(report["unconnected_items"]), "unrouted connections")
+        for section in ("schematic_parity", "violations"):
+            assert not report[section], (project.stem, section, report[section][:3])
+    print(count, "components,", len(used), "footprints with resolved models")
+
+
+def model_paths(source, project, models):
+    paths = []
+    for raw in re.findall(r'\(model\s+"([^"]+)"', source):
+        path = Path(raw.replace("${KIPRJMOD}", str(project))
+                    .replace("${KICAD10_3DMODEL_DIR}", str(models))).resolve()
+        assert path.is_file() and path.stat().st_size, path
+        paths.append(path)
+    return paths
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", default="kicad-cli")
+    parser.add_argument("--layouts", action="store_true",
+                        help="Require installed 3D models and check placement DRC on populated boards")
     parser.add_argument("--strict", action="store_true", help="Fail on ERC errors or missing part links")
     args = parser.parse_args()
     boards = set()
@@ -405,6 +454,8 @@ def main():
             boards.update(parts)
             failed |= problems
         compare_references(Path(work))
+        if args.layouts:
+            check_layouts(args.cli, Path(work))
     assert not harness - boards, sorted(harness - boards)
     return int(args.strict and failed)
 

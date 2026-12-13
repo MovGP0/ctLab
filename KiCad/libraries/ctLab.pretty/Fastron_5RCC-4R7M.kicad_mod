@@ -111,4 +111,9 @@
 		(uuid "6a52722e-9b25-429d-becb-2759b93eeadf")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/Fastron_5RCC-4R7M.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

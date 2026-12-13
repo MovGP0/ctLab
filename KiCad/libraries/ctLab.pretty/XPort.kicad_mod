@@ -189,4 +189,9 @@
 		(uuid "86549a96-9e48-46a5-80b7-9ea85ea9c2fd")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/XPort.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

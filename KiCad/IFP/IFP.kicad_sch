@@ -12524,7 +12524,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_B_Lumberg_2411_02_Horizontal"
+		(property "Footprint" "ctLab:USB_B_Lumberg_2411_02_Horizontal"
 			(at 422.91 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -13917,7 +13917,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal"
+		(property "Footprint" "ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal"
 			(at 148.59 74.93 0)
 			(hide yes)
 			(show_name no)

@@ -116,4 +116,9 @@
 		(uuid "1f4a6409-b7ae-4dd2-8379-442c0a752fa4")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/RCJ-01X.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -127,4 +127,9 @@
 		(uuid "709d56c5-5062-45bb-adb6-fa27f023941c")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/ISA-A-H2.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

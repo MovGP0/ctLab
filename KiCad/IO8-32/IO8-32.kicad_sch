@@ -12123,7 +12123,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_DIN:DIN41612_B_2x32_Male_Horizontal_THT"
+		(property "Footprint" "ctLab:DIN41612_B_2x32_Male_Horizontal_THT"
 			(at 52.07 106.68 0)
 			(hide yes)
 			(show_name no)

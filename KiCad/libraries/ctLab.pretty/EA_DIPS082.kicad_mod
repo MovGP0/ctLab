@@ -207,4 +207,9 @@
 		(uuid "8e251d40-c3a9-4df7-abf7-72f6a8fc83b5")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/EA_DIPS082.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

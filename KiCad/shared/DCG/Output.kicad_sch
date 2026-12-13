@@ -6224,7 +6224,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
+		(property "Footprint" "ctLab:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical"
 			(at 44.45 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7400,7 +7400,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x04_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x04_P5.00mm"
 			(at 425.45 66.04 0)
 			(hide yes)
 			(show_name no)

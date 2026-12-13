@@ -143,4 +143,9 @@
 		(uuid "f28d8b10-6b67-4c65-9ceb-f8f1b8a79d68")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/HAHN_EI422.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

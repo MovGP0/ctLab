@@ -1724,7 +1724,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TBA2-xxxx_Dual_THT"
+			(property "Footprint" "ctLab:Converter_DCDC_TRACO_TBA2-xxxx_Dual_THT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5983,7 +5983,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TBA2-xxxx_Dual_THT"
+		(property "Footprint" "ctLab:Converter_DCDC_TRACO_TBA2-xxxx_Dual_THT"
 			(at 50.8 63.5 0)
 			(hide yes)
 			(show_name no)

@@ -111,4 +111,9 @@
 		(uuid "783a694b-f328-4498-8d36-ca30cb96e985")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/Trimmer_RS_6mm.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -3339,7 +3339,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 220.98 295.91 0)
 			(hide yes)
 			(show_name no)
@@ -3955,7 +3955,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 431.8 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -4474,7 +4474,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 220.98 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -5201,7 +5201,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 431.8 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -5839,7 +5839,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 431.8 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -5940,7 +5940,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 431.8 295.91 0)
 			(hide yes)
 			(show_name no)
@@ -6144,7 +6144,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 220.98 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -6558,7 +6558,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Altech:Altech_AK100_1x02_P5.00mm"
+		(property "Footprint" "ctLab:Altech_AK100_1x02_P5.00mm"
 			(at 220.98 223.52 0)
 			(hide yes)
 			(show_name no)

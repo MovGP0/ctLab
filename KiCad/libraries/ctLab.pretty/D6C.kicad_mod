@@ -138,4 +138,9 @@
 		(uuid "7bf59e78-8289-4ec9-beca-52868976a990")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../libraries/ctLab.3dshapes/D6C.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

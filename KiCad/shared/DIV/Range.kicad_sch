@@ -5080,7 +5080,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree"
+		(property "Footprint" "ctLab:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree"
 			(at 81.28 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -6925,7 +6925,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_WAGO:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree"
+		(property "Footprint" "ctLab:TerminalBlock_WAGO_236-102_1x02_P5.00mm_45Degree"
 			(at 81.28 115.57 0)
 			(hide yes)
 			(show_name no)

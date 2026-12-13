@@ -2834,7 +2834,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_Card:SD_Hirose_DM1AA_SF_PEJ82"
+			(property "Footprint" "ctLab:SD_Hirose_DM1AA_SF_PEJ82"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7814,7 +7814,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Card:SD_Hirose_DM1AA_SF_PEJ82"
+		(property "Footprint" "ctLab:SD_Hirose_DM1AA_SF_PEJ82"
 			(at 241.3 69.85 0)
 			(hide yes)
 			(show_name no)
