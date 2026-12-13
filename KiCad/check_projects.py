@@ -140,7 +140,77 @@ def check(project, cli, tmp):
             for i, bit in enumerate(bits):
                 assert net(f"D{14-i}", 1) == bit
                 assert net(f"D{14-i}", 2) == net("U2", 14 + i)
-    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV", "EDL", "DCG", "DCG-12"):
+    if name in ("JTAG", "DCP", "FPGA"):
+        signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+
+        def line(ref, pin):
+            return signals[(name + "." + ref, str(pin))]
+
+        if name == "DCP":
+            assert len(parts) == 52
+            assert line("PL2", 3) == line("FS1", 1)
+            assert line("PL3", 2) == line("FS1", 2) == line("TR1", 5) == line("TR2", 5)
+            assert line("PL2", 2) == line("PL3", 1) == line("TR1", 1) == line("TR2", 1)
+            assert line("TR1", 6) == line("TR1", 9) == line("RB2", 4)
+            assert line("TR1", 7) == line("TR1", 10) == line("RB2", 2)
+            assert line("TR2", 7) == line("TR2", 9) == line("PL1", 7)
+            assert line("PL1", 5) == line("U1", 3)
+            assert line("PL1", 9) == line("U2", 3)
+            assert line("PL1", 13) == line("U3", 3) == line("U4", 8)
+            assert line("PL4", 1) == line("SW1", 14)
+            assert line("PL4", 2) == line("SW2", 14)
+            assert line("SW1", 11) == line("SW2", 11) == line("FS2", 1)
+            assert line("RB3", 2) == line("FS2", 2)
+            assert line("RB3", 3) == line("PL4", 3)
+            assert line("PL6", 1) == line("Q12", 2) == line("RB3", 1) == line("PL7", 1)
+            assert line("PL6", 2) == line("Q12", 1)
+            assert line("PL6", 3) == line("Q12", 3)
+            assert line("PL6", 4) == line("RB3", 4) == line("PL7", 2)
+            assert len({line("PL6", i) for i in range(1, 9)}) == 8
+            assert len({line("PL2", 1), line("PL1", 3), line("PL1", 7), line("PL6", 4)}) == 4
+        else:
+            header = "PL7" if name == "FPGA" else "PL9"
+            assert len({line(header, i) for i in (1, 2, 4, 6, 8, 10)}) == 6
+            assert all(line(header, i) == line(header, 1) for i in range(3, 14, 2))
+        if name == "JTAG":
+            assert len(parts) == 24
+            for pc, rin, a, y, rout, target in [
+                (4, 56, 9, 8, 51, 4), (3, 55, 5, 6, 57, 6), (2, 53, 2, 3, 58, 10)
+            ]:
+                assert line("CONN5", pc) == line(f"R{rin}", 1)
+                assert line(f"R{rin}", 2) == line("U8", a)
+                assert line("U8", y) == line(f"R{rout}", 1)
+                assert line(f"R{rout}", 2) == line("PL9", target)
+            assert line("U8", 1) == line("U8", 4) == line("U8", 10) == line("R60", 2)
+            assert line("PL9", 8) == line("R62", 2)
+            assert line("R62", 1) == line("U9", 2) == line("U8", 11) == line("R63", 2)
+            assert line("U9", 3) == line("R64", 1)
+            assert line("R64", 2) == line("CONN5", 13)
+            assert line("PL9", 2) == line("JP6", 2) == line("D3", 2)
+            assert line("PL10", 1) == line("JP6", 1) == line("U8", 14) == line("U9", 14)
+            assert line("PL9", 2) != line("PL10", 1)
+        if name == "FPGA":
+            assert len(parts) == 99
+            # Heise FPGA-Pinbelegung.pdf, b then a on each populated pair.
+            rows = [*range(32, 24, -1), *range(22, 11, -1), *range(9, 4, -1)]
+            positive = [20, 17, 14, 12, 10, 7, 5, 140, 131, 129, 127, 124,
+                        122, 118, 112, 107, 104, 102, 99, 97, 95, 92, 89, 86]
+            for row, pin in zip(rows, positive, strict=True):
+                for conn in ("CONN1", "CONN2"):
+                    assert line(conn, f"b{row}") == line("U7", pin)
+                    assert line(conn, f"a{row}") == line("U7", pin + 1)
+                assert line("CONN3", f"a{row}") == line("U7", pin + 1)
+                assert len(nets[line("CONN3", f"b{row}")]) == 1
+            for pin, r, target in [(111, 28, 4), (110, 27, 6), (109, 26, 8), (144, 29, 10)]:
+                assert line("U7", pin) == line(f"R{r}", 1)
+                assert line(f"R{r}", 2) == line("PL7", target)
+            assert line("U7", 55) == line("U3", 8)
+            assert line("U7", 56) == line("U2", 8)
+            assert line("U7", 49) == line("U5", 2)
+            assert line("U7", 48) == line("D1", 1)
+            assert line("U7", 3) == line("U6", 3) == line("PL8", 4)
+            assert line("PL8", "CP") == line("U1", 22)
+    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV", "EDL", "DCG", "DCG-12", "FPGA"):
         prefix = name.split("-LM")[0].removesuffix("-12").replace("-", "")
         assert all(c.get("ref").startswith(prefix + ".") for c in parts)
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
@@ -155,6 +225,7 @@ def check(project, cli, tmp):
             "ACV": ("U2", 3, 2, "U1", "R1", "R2", "R4", "JP1", "JP2"),
             "EDL": ("U2", 15, 14, "U1", "R2", "R3", "R7", "JP1", "JP2"),
             "DCG": ("U2", 10, 9, "U1", "R4", "R2", "R5", "JP4", "JP5"),
+            "FPGA": ("U1", 10, 9, "U4", "R6", "R5", "R8", "JP1", "JP2"),
         }[prefix]
         out_port, in_port = ("PL3", "PL4") if name == "ACV" else ("PL2", "PL3")
         assert net(mcu, txpin) == net(tx, 2)
@@ -162,7 +233,7 @@ def check(project, cli, tmp):
         assert net(rx, 1) == net(in_port, 1) == net(in_port, 2)
         assert net(rx, 2) == net(opto, 3)
         assert net(opto, 2) == net(in_port, 3) == net(in_port, 4)
-        assert net(opto, 6) == net(mcu, rxpin) == net(pull, 1)
+        assert net(opto, 6) == net(mcu, rxpin) == net(pull, 2 if name == "FPGA" else 1)
         assert net("PL1", 13) == net(opto, 8) == net(out_port, 3) == net(j2, 2)
         assert net("PL1", 3) == net("PL1", 11) == net(opto, 5)
         assert net("PL1", 3) != net("PL1", 7)

@@ -650,7 +650,7 @@
         "uuid": "660ba3fc-385a-5e31-bce1-d8e545b237a2"
       }
     ],
-    "used_designators": "JTAG.PL9",
+    "used_designators": "#FLG15900,#FLG16736,JTAG.C21,JTAG.C22,JTAG.CONN5,JTAG.D2,JTAG.D3,JTAG.JP6,JTAG.PL10,JTAG.PL9,JTAG.R51,JTAG.R52,JTAG.R53,JTAG.R54,JTAG.R55,JTAG.R56,JTAG.R57,JTAG.R58,JTAG.R59,JTAG.R60,JTAG.R61,JTAG.R62,JTAG.R63,JTAG.R64,JTAG.U8,JTAG.U9",
     "variants": []
   },
   "sheets": [
