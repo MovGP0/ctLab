@@ -2137,6 +2137,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.JP4")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.JP1")
@@ -2158,6 +2164,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.JP1")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.JP4")
 					(unit 1)
 				)
 			)
@@ -2268,6 +2280,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.R5")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.R24")
@@ -2289,6 +2307,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.R8")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.R5")
 					(unit 1)
 				)
 			)
@@ -2400,6 +2424,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.JP5")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.JP2")
@@ -2421,6 +2451,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.JP2")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.JP5")
 					(unit 1)
 				)
 			)
@@ -2531,6 +2567,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.R4")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.R2")
@@ -2552,6 +2594,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.R1")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.R4")
 					(unit 1)
 				)
 			)
@@ -2680,6 +2728,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.U1")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.U2")
@@ -2701,6 +2755,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.U2")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.U1")
 					(unit 1)
 				)
 			)
@@ -2857,6 +2917,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.PL2")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.PL2")
@@ -2878,6 +2944,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.PL2")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.PL2")
 					(unit 1)
 				)
 			)
@@ -3034,6 +3106,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.PL3")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.PL3")
@@ -3055,6 +3133,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.PL3")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.PL3")
 					(unit 1)
 				)
 			)
@@ -3165,6 +3249,12 @@
 					(unit 1)
 				)
 			)
+			(project "DCG"
+				(path "/33dacc9e-374c-466c-86ff-bee337c89bee/77dda04f-a1d7-51a9-870f-3dc09fe3ae8f"
+					(reference "DCG.R2")
+					(unit 1)
+				)
+			)
 			(project "DIV"
 				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/4567275a-0ca6-53b6-ba6d-0fd9329c0ce4/ac5699e3-563e-5160-9ad2-d675fd7267b6"
 					(reference "DIV.R3")
@@ -3186,6 +3276,12 @@
 			(project "ADA-IO"
 				(path "/b01ea3ac-3b07-4b88-9f28-922850b89bf0/f0150572-0565-53be-801f-b3dbc9d79317"
 					(reference "ADAIO.R2")
+					(unit 1)
+				)
+			)
+			(project "DCG-12"
+				(path "/dfdbc1ea-62ea-5e64-a813-80673ee0c502/35471177-6d15-5bfb-839d-37f2e16d473b"
+					(reference "DCG.R2")
 					(unit 1)
 				)
 			)

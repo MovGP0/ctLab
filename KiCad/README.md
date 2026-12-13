@@ -31,6 +31,10 @@ The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nomin
 
 These are schematic captures only. Mains protection, insulation, clearances, transformer polarity, panel fit and heat dissipation require independent review before construction. The IFP drawing assumes upstream protection.
 
+## DCG
+
+[DCG](DCG/DCG.kicad_pro) and [DCG-12](DCG-12/DCG-12.kicad_pro) use the same controller, setpoint, voltage, current and output sheets plus the shared power and Opto-Bus sheets. See [DCG assembly and compensation notes](DCG/README.md).
+
 ## EDL
 
 [EDL](EDL/EDL.kicad_pro) uses the common supply and Opto-Bus sheets. Select the `SO8` variant for the surface-mount DAC. See the [R69 simulation and assembly checks](EDL/README.md).

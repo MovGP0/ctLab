@@ -140,8 +140,8 @@ def check(project, cli, tmp):
             for i, bit in enumerate(bits):
                 assert net(f"D{14-i}", 1) == bit
                 assert net(f"D{14-i}", 2) == net("U2", 14 + i)
-    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV", "EDL"):
-        prefix = name.split("-LM")[0].replace("-", "")
+    if name in ("DIV", "DIV-LM399", "ADA-IO", "DDS", "ACV", "EDL", "DCG", "DCG-12"):
+        prefix = name.split("-LM")[0].removesuffix("-12").replace("-", "")
         assert all(c.get("ref").startswith(prefix + ".") for c in parts)
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
 
@@ -154,6 +154,7 @@ def check(project, cli, tmp):
             "DDS": ("U2", 10, 9, "U1", "R3", "R1", "R5", "JP4", "JP5"),
             "ACV": ("U2", 3, 2, "U1", "R1", "R2", "R4", "JP1", "JP2"),
             "EDL": ("U2", 15, 14, "U1", "R2", "R3", "R7", "JP1", "JP2"),
+            "DCG": ("U2", 10, 9, "U1", "R4", "R2", "R5", "JP4", "JP5"),
         }[prefix]
         out_port, in_port = ("PL3", "PL4") if name == "ACV" else ("PL2", "PL3")
         assert net(mcu, txpin) == net(tx, 2)
@@ -169,6 +170,25 @@ def check(project, cli, tmp):
             assert net("PL1", pin) == net("PL1", pin + 1)
         for pin in (7, 8, 9, 10):
             assert net(out_port, pin) == net(in_port, pin)
+        if prefix == "DCG":
+            assert net("U2", 9) != net("U1", 5)
+            assert net("U2", 26) == net("R29", 1) == net("R31", 1)
+            assert net("R29", 2) == net("PL6", 4) == net("PL1", 7)
+            assert net("R47", 2) == net("U1", 8)
+            assert net("U5", 1) == net("R17", 2) != net("U13", 1)
+            assert net("U9", 5) == net("U8", 10) == net("U8", 7)
+            assert net("U2", 29) == net("U7", 6)
+            assert net("PL7", 2) == net("R60", 1) == net("R21", 2)
+            assert net("PL7", 3) == net("R59", 1) == net("U5", 5)
+            assert len({net("PL7", pin) for pin in range(1, 5)}) == 4
+            for pin, cpu in enumerate([19, 20, 42, 43], 5):
+                assert net("PL6", pin) == net("U2", cpu)
+            for i, shunt in enumerate([57, 53, 54, 55]):
+                assert net("U12", 4+i) == net("R45", 2+i) == net(f"Q{i+8}", 1 if i<2 else 2)
+                assert net("U12", 13-i) == net(f"R{shunt}", 1) == net(f"Q{i+8}", 3)
+                assert net("PL7", 4) == net(f"Q{i+8}", 2 if i<2 else 1)
+            if name == "DCG":
+                assert net("U7", 6) == net("U3", 1) == net("U4", 6)
         if name == "EDL":
             check_population(cli, schematic, tmp, "SO8", dict(U4=None, U5=None))
             assert all(net("U4", pin) == net("U5", pin) for pin in range(1, 9))
@@ -224,6 +244,16 @@ def compare_references(tmp):
                        "R1 R2 R3 R4 R5 R6 R7 R8 R9 R11 R12 D11 D12 D13 D14 "
                        "C1 C2 C3 C4 C5 C6 C8 C9 C10 C11 C12 C15 C16").split()
     assert digital.keys() - common == {"ACV." + ref for ref in controller_only}
+
+    full, external_adc = read("DCG")
+    reduced, internal_adc = read("DCG-12")
+    common = full.keys() & reduced.keys()
+    assert not reduced.keys() - common
+    assert full.keys() - common == {
+        "DCG." + ref for ref in "U3 U4 R10 R11 R12 R13 R14 R15 C6 C7 C9".split()}
+    assert {r for r in common if full[r] != reduced[r]} == {
+        "DCG.U7", "DCG.R17", "DCG.R18", "DCG.R33"}
+    assert connections(external_adc) == connections(internal_adc)
 
 
 def main():
