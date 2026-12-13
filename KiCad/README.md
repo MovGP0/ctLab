@@ -21,6 +21,13 @@ Both projects use the same `DIV.` designators and connectors. Edit [range select
 
 The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before layout.
 
+## Panel and ADA-IO cards
+
+- PM8 uses a vertical ALPS EC11E push encoder as an alternative to the Panasonic example in the article. Check the shaft, mounting holes and panel fit before layout.
+- The ADA-IO cards number their DIN 41612 type B contacts at the mating face. The card drawings show positions 32 through 1 opposite backplane positions 1 through 32. Both rows are populated. For example, ADC0 on the IO8-32 drawing at position 20 mates with a13 and b13.
+- IO8-32 PL6 uses the six contacts in the circuit drawing. The parts list describes all six headers as ten-pin.
+- DA12-8 uses the LTC1257 population. R11 follows the 220 Ω callout on the schematic. The parts list specifies 100 Ω.
+
 ## Libraries and naming
 
 The project library tables use paths relative to `${KIPRJMOD}`. Keep the [symbols](libraries/ctLab.kicad_sym) and [footprints](libraries/ctLab.pretty) together in this checkout. Standard library parts use KiCad 10 libraries.
