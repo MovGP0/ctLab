@@ -45,3 +45,9 @@ For the two series compensation branches, the impedance transition 1/(2πRC) mov
 - L1 follows the article's 10 µH. The former drawing showed 16 µH. C16, C21 and C26 follow the parts list's 50 V rating. R45 is a single bussed four-resistor SIP.
 - U9B is the second half of U9. The former U16B label split this dual amplifier across packages. The new capture also separates voltage feedback from the LED and current-limit path, returns the receiver output to PD0, supplies R47 from DVcc, connects the positive sense terminal and joins all four MOSFET drains to Out−. R29 pulls PC7 low at reset.
 - Fit one pass transistor. With DCP.Q12 installed, leave DCG.Q12 empty. PL6 pins 1–3 carry collector supply, base and emitter, pin 4 is AGnd and pins 5–8 carry SCL, SDA, PB2 and PB3. For standalone operation use the local BD243C option with the appropriate external supply and cooling.
+
+## Routing review
+
+Both projects follow `Layout/board_top_DCG2.pdf` and `Layout/board_bottom_DCG2.pdf` from the [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip). The routing preserves the DCG-FIX socket alignment. The two versions differ around the converters and controller. DCG-12 includes a second digital ground pour and a ground via near U2 pin 39.
+
+The 2 mm emitter path runs through the Q12 plated hole to R56 even when the transistor is omitted. For the [R57 case](../trace-widths/routed.csv), the estimated PL6.3 to R56.1 drop is 19.87 mV and R56.2 to PL7.1 is 21.94 mV. Check the return separately. Review PL7 sense pickup, current-limit stability, output noise and the shield's physical clearance on hardware.

@@ -4,7 +4,7 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-The routing drafts follow the article images and corresponding copper plots. KiCad checks all connections on AD16-8, ADA-IO, ADC192, DA12-8, DCG-FIX, DIV, FPGA, IO8-32, JTAG, OUT8, PM8, SSR8 and TRMSC. DIV and DIV-LM399 are two assemblies of the same layout. The remaining 9 layouts are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
+All 23 layout files have routed copper. DIV and DIV-LM399 are two assemblies of the same layout. The article drawings and Heise copper plots guide the placement, layer choices and trace paths. Where footprints or pin positions differ, the routing uses new paths and vias. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |
@@ -18,14 +18,14 @@ The routing drafts follow the article images and corresponding copper plots. KiC
 
 ## Placement and assembly
 
-The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. The layouts use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,708 board footprints. The additional ACV-MANUAL selector is wired off-board.
+The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. Most footprint placements use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,708 board footprints. The additional ACV-MANUAL selector is wired off-board.
 
 | Outline in mm | Boards |
 | --- | --- |
 | 160 × 100 | ACV, ACV-MANUAL, ADA-IO, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, PS3-2 |
 | 100 × 64.9 | AD16-8, DA12-8, IO8-32 |
 | 100 × 79.7 | OUT8, SSR8 |
-| 73 × 100 | ADC192, TRMSC |
+| 73 × 100 | [ADC192](ADC192/README.md) and [TRMSC](TRMSC/README.md) both have an upper left corner cutout |
 | 43.18 × 100 | PM8 |
 | 30.48 × 33.02 | DCG-FIX |
 | 58.3 × 64 | JTAG |
@@ -49,11 +49,11 @@ Open shared sheets through a board project so KiCad selects the correct instance
 
 These are two assemblies of **one PCB**. Both projects include all pads and use the same `DIV.` designators and connectors. Edit [range selection](shared/DIV/Range.kicad_sch), [acquisition](shared/DIV/Acquisition.kicad_sch) and [controller](shared/DIV/Controller.kicad_sch) through either project's hierarchy. Changes to these files affect both variants. Close the other project before editing a shared sheet to avoid saving an older copy over the changes.
 
-The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before layout.
+The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before manufacture.
 
 ## IFP and PS3-2
 
-[IFP](IFP/IFP.kicad_pro) shows USB, RS-232 and XPort together, with JP1–JP3 controlling which transmitters can drive the bus. R1 is reserved for testing. The XPort shield follows the article's connection to the interface return. Review the chassis grounding and thermal recommendations in the [Lantronix guide, p. 12](https://cdn.lantronix.com/wp-content/uploads/pdf/900-310M_XPort_IG_10042022.pdf#page=12) before layout. The DE9 mechanical mounting pads are unconnected.
+[IFP](IFP/IFP.kicad_pro) shows USB, RS-232 and XPort together, with JP1–JP3 controlling which transmitters can drive the bus. R1 is reserved for testing. The XPort shield follows the article's connection to the interface return. Review the chassis grounding and thermal recommendations in the [Lantronix guide, p. 12](https://cdn.lantronix.com/wp-content/uploads/pdf/900-310M_XPort_IG_10042022.pdf#page=12) before manufacture. The DE9 mechanical mounting pads are unconnected.
 
 [PS3-2](PS3-2/PS3-2.kicad_pro) uses the BLOCK FL 6 transformers by default. The `EI38` variant selects the HAHN BV EI 382 alternatives. Each primary and secondary winding pair uses the manufacturer's pad numbers, which differ from the article's generic symbols. Never populate both alternatives in the same position. JP1 and JP2 are for testing only.
 
@@ -89,7 +89,7 @@ The TRMSC parts list specifies C21 as 22 pF and also lists it as omitted. The ci
 
 ## Panel and ADA-IO cards
 
-- PM8 uses a vertical ALPS EC11E push encoder as an alternative to the Panasonic example in the article. Check the shaft, mounting holes and panel fit before layout.
+- PM8 uses a vertical ALPS EC11E push encoder as an alternative to the Panasonic example in the article. Check the shaft, mounting holes and panel fit before manufacture.
 - [ADA-IO and its cards](ADA-IO/README.md) use the same physical DIN contact numbers on both sides. IO8-32 ADC0 mates with a20 and b20. The printed ADA-IO backplane schematic numbers that position 13. Check the [FPGA slot restrictions](FPGA/README.md) before considering any card on FPGA.
 - Check [IO8-32 PL3 pin 10](IO8-32/README.md) before connecting a cable. IO8-32 PL6 uses the six contacts in the circuit drawing. The parts list describes all six headers as ten-pin.
 - DA12-8 uses the LTC1257 population. [R11](DA12-8/r11.md) follows the 220 Ω callout on the schematic. The parts list specifies 100 Ω.
@@ -104,6 +104,6 @@ Further assembly notes cover [DIV](DIV/README.md), [DDS](DDS/README.md), [TRMSC]
 
 ## Checks
 
-Run `py KiCad/check_projects.py --strict` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, checks ERC, class fields, cable pairs, selected circuits and variant BOMs, and compares common nets in the DIV, ACV and DCG pairs. It verifies URL presence, not the remote server. It compares pins with custom footprint pads and checks stock footprints when the standard library is installed beside KiCad or located by `KICAD10_FOOTPRINT_DIR`. The only allowed extra pads are the two unused DIV shunt sense contacts, the IFP DE9 shell and the PM8 encoder mounts.
+Run `py KiCad/check_projects.py --strict` from the repository root with KiCad 10 on the search path, or pass `--cli` followed by the path to the executable. The checker exports each project, checks ERC, class fields, cable pairs, selected circuits and variant BOMs, and compares common nets in the DIV, ACV and DCG pairs. It checks that each required URL is present. Remote availability needs a separate check. It compares pins with custom footprint pads and checks stock footprints when the standard library is installed beside KiCad or located by `KICAD10_FOOTPRINT_DIR`. The only allowed extra pads are the two unused DIV shunt sense contacts, the IFP DE9 shell and the PM8 encoder mounts.
 
-Add `--layouts` to resolve 3D paths on every board project. The checker compares placed references and model lists, verifies the IO8 rows, PL6 orientation and all 14 DCG shield contacts, and runs DRC with schematic parity. It requires full connectivity on ADA-IO and JTAG and reports outstanding connections on the other boards. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.
+Add `--layouts` to resolve 3D paths on every board project. The checker compares placed references and model lists, verifies the IO8 rows, PL6 orientation and all 14 DCG shield contacts, and runs DRC with schematic parity. It checks the physical cutouts on ADC192 and TRMSC, refills zones for the check and requires full connectivity on every board. Use the complete KiCad 10 installation or set `KICAD10_FOOTPRINT_DIR` and `KICAD10_3DMODEL_DIR` to the installed libraries.

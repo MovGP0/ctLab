@@ -2,7 +2,7 @@
 
 **DIV.R13 is optional on both DIV assemblies.** The [article’s LF411 discussion](../../ctLab/0802%20messwerkeln-291398.md#L40) calls for the 10 kΩ offset trimmer only if U6 pin 6 exceeds a few tens of millivolts at zero input and gain 10. The shared acquisition sheet marks R13 DNP, so the default assembly leaves its three pads empty. Its Bourns 3296W footprint and STEP model remain on the PCB. The end terminals connect to U6 pins 1 and 5 and the wiper connects to V−.
 
-The [article](../../ctLab/0802%20messwerkeln-291398.md) names an 0806 package for R23. The [Heise schematic archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) lists it as a 4.7 kΩ surface-mount part without a size. Both DIV projects assume 0805. Check the selected resistor dimensions and voltage rating before layout.
+The [article](../../ctLab/0802%20messwerkeln-291398.md) names an 0806 package for R23. The [Heise schematic archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) lists it as a 4.7 kΩ surface-mount part without a size. Both DIV projects assume 0805. Check the selected resistor dimensions and voltage rating before manufacture.
 
 R38 uses the 0.1 Ω, 1% shunt value. The [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) footprint provides 27.5 mm current-terminal spacing and two unused sense pads. The drawing measures at the current terminals. A 1 mΩ parasitic resistance in the measured path adds 1% of the nominal shunt resistance.
 

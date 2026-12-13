@@ -4,9 +4,11 @@ These are advisory estimates for 23 layout files, including both assemblies of o
 
 ## Routed copper
 
-[routed.csv](routed.csv) compares the article-based layouts to the estimates. Filter the result column for “below estimated width”, “thermal” or “drop”. A short narrow section can trigger the first warning even if the whole path meets the voltage budget. See [ADA-IO](../ADA-IO/README.md) and [both DIV assemblies](../DIV/README.md) for the flagged paths. No calculated width changes the board or the KiCad DRC settings.
+[routed.csv](routed.csv) compares the article-based layouts to the estimates. Filter the result column for “below estimated width”, “thermal” or “drop”. A short narrow section can trigger the first warning even if the whole path meets the voltage budget. See [ACV and Manual](../ACV/README.md#routing-review), [ADA-IO](../ADA-IO/README.md), [both DIV assemblies](../DIV/README.md) and the [DCP charging loop](../DCP/trace-current.md#routed-copper) for the flagged paths. No calculated width changes the board or the KiCad DRC settings.
 
 For each simulated branch and 100 mA comparison on a board with tracks, [routed.py](routed.py) follows the shortest connected segment path between the stated pad centers. It adds ρ × length / (width × thickness) for every segment and checks the narrowest section for heating. The layer can change at a plated pad. This approximation neglects pad and barrel resistance, current sharing and alternate paths. Open paths and nets with zones, vias, arcs or ambiguous pad choices are marked for separate review. Use KiCad DRC for connectivity. The 100 mA probe remains hypothetical.
+
+Across 23 files the report contains 1,858 cases. Of these, 1,233 fall within the estimates and 32 trigger width warnings. Of the 32 warnings, 26 also exceed 50 mV and seven exceed the temperature-rise estimate. The remaining 593 cases require separate review. Of those, 568 involve zones, vias or arcs and 25 have multiple pads for one pin. These counts include both DIV populations and multiple load cases for the same conductors.
 
 ## Read the results
 

@@ -14,8 +14,6 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
-ROUTED = {"AD16-8", "ADA-IO", "ADC192", "DA12-8", "DCG-FIX", "DIV", "DIV-LM399", "FPGA",
-          "IO8-32", "JTAG", "OUT8", "PM8", "SSR8", "TRMSC"}
 
 
 @lru_cache(maxsize=None)
@@ -512,7 +510,7 @@ def check_dcg_shield():
 
 
 def check_layouts(cli, work):
-    """Resolve models, check placement and require continuity on routed boards."""
+    """Resolve models, check placement and require continuity on every board."""
     check_dcg_shield()
     check_div_layout()
     share = Path(shutil.which(str(cli)) or cli).resolve().parent.parent / "share/kicad"
@@ -552,6 +550,21 @@ def check_layouts(cli, work):
                          re.search(r'\(layer "([^"]+)"', block)[1] == "B.Cu"}
             assert rear_caps == {f"FPGA.C{i}" for i in (4, 7, 8, 9, 10, 13, 14, 15)}
             assert '"Value" "22µ 16V Ta"' in placed["FPGA.C6"]
+        if project.stem in {"ADC192", "TRMSC"}:
+            # Follow Edge.Cuts from the top edge to the left edge across the physical notch.
+            corner = [(82.0675, 50)]
+            if project.stem == "ADC192":
+                corner.extend([(82.0675, 65.24), (81.4325, 65.875)])
+            else:
+                corner.append((82.0675, 65.875))
+            corner.append((50, 65.875))
+            edges = set()
+            for line in re.findall(r'^\t\(gr_line\n(.*?)^\t\)', source, re.M | re.S):
+                if '(layer "Edge.Cuts")' in line:
+                    edges.add(frozenset(tuple(map(float, xy.split())) for xy in
+                                        re.findall(r'\((?:start|end) ([^)]+)\)', line)))
+            for a, b in zip(corner, corner[1:]):
+                assert frozenset((a, b)) in edges, (board, a, b)
         if project.stem == "IO8-32":
             positions = {}
             for block in source.split("\n\t(footprint ")[1:]:
@@ -565,12 +578,12 @@ def check_layouts(cli, work):
             assert [x for x, y in ports] == [headers[i][0] + 2921 for i in (0, 1, 3, 4)]
         assert sorted(model_paths(source, project.parent, models)) == sorted(population), board
         out = work / (project.stem + ".drc.json")
-        subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--format", "json",
+        subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--all-track-errors",
+                        "--refill-zones", "--format", "json",
                         "-o", out, board], check=True, stdout=subprocess.DEVNULL)
         report = json.loads(out.read_text(encoding="utf-8"))
         print(project.stem, len(report["unconnected_items"]), "unrouted connections")
-        if project.stem in ROUTED:
-            assert not report["unconnected_items"], (project.stem, report["unconnected_items"][:3])
+        assert not report["unconnected_items"], (project.stem, report["unconnected_items"][:3])
         for section in ("schematic_parity", "violations"):
             assert not report[section], (project.stem, section, report[section][:3])
     print(count, "components,", len(used), "footprints with resolved models")
@@ -590,7 +603,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", default="kicad-cli")
     parser.add_argument("--layouts", action="store_true",
-                        help="Require installed 3D models and check placement DRC on populated boards")
+                        help="Require installed 3D models and check routing and schematic parity on every board")
     parser.add_argument("--strict", action="store_true", help="Fail on ERC errors or missing part links")
     args = parser.parse_args()
     boards = set()
