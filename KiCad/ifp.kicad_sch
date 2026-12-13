@@ -16668,4 +16668,12 @@
 			"fa8ba085-d82f-4d2c-96f0-5a74baa28c11" "ffdcd40b-cceb-4660-8526-aae6408cd563"
 		)
 	)
+	(hierarchical_label "OB_OUT_12" (shape passive) (at 78.74 336.55 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid "dd38a847-059b-5d64-80f5-2f23abf135f7"))
+	(wire (pts (xy 78.74 336.55) (xy 85.09 336.55)) (stroke (width 0) (type default)) (uuid "a46c840c-18e6-54cf-8450-bbd583cfcdfb"))
+	(hierarchical_label "OB_OUT_34" (shape passive) (at 78.74 341.63 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid "e87eae92-8533-557a-9af6-7c327fa39f5d"))
+	(wire (pts (xy 78.74 341.63) (xy 85.09 341.63)) (stroke (width 0) (type default)) (uuid "54daa917-2946-5231-957e-963f5176c57d"))
+	(hierarchical_label "OB_RET_78" (shape passive) (at 78.74 346.71 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid "1952ce69-8c1e-5726-adac-acfc006c820d"))
+	(wire (pts (xy 78.74 346.71) (xy 85.09 346.71)) (stroke (width 0) (type default)) (uuid "1ad0a36c-dc2f-513d-96e1-47f79e1495ff"))
+	(hierarchical_label "OB_RET_910" (shape passive) (at 78.74 351.79 180) (effects (font (size 0.95 0.95)) (justify right)) (uuid "44e3b982-0004-5de3-8189-045cbcb9a2ea"))
+	(wire (pts (xy 78.74 351.79) (xy 85.09 351.79)) (stroke (width 0) (type default)) (uuid "b074b9b7-d6c2-5ac9-aedf-825b7bbb0176"))
 )

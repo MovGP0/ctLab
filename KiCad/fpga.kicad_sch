@@ -1,0 +1,390 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "02eee72b-173d-5ea0-95ae-e9b397f38aab")
+	(paper "A2")
+	(title_block
+		(title "Spartan-3 development board")
+		(comment 1 "ct.08.16.186-191")
+	)
+	(lib_symbols)
+	(wire
+		(pts
+			(xy 40.64 83.82) (xy 55.88 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e2863a9-d11b-5ee4-a4f9-862a574356c8")
+	)
+	(wire
+		(pts
+			(xy 160.02 39.37) (xy 175.26 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31c94a2b-307c-5b91-8194-032ad498d43a")
+	)
+	(wire
+		(pts
+			(xy 160.02 115.57) (xy 175.26 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34f776d6-c3df-533e-b2f3-c9260ebad97b")
+	)
+	(wire
+		(pts
+			(xy 160.02 128.27) (xy 175.26 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41ccb45f-9ae9-5b46-9986-7451b157749d")
+	)
+	(wire
+		(pts
+			(xy 40.64 90.17) (xy 55.88 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48fac5e8-0efa-5862-9f3a-96729d12635a")
+	)
+	(wire
+		(pts
+			(xy 160.02 58.42) (xy 175.26 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d60a094-4709-523e-8945-4a513e31ac73")
+	)
+	(wire
+		(pts
+			(xy 160.02 109.22) (xy 175.26 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e9e6dfe-6ad6-5f97-acba-09636e3bda89")
+	)
+	(wire
+		(pts
+			(xy 160.02 52.07) (xy 175.26 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "783a218d-f603-5389-9665-217bc8e9b8c9")
+	)
+	(wire
+		(pts
+			(xy 40.64 33.02) (xy 55.88 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a186173-9380-5044-9da7-c70660cbf19b")
+	)
+	(wire
+		(pts
+			(xy 40.64 77.47) (xy 55.88 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93cb91d4-6747-522a-a179-9963e21ea4b6")
+	)
+	(wire
+		(pts
+			(xy 160.02 45.72) (xy 175.26 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9485f00c-1ba1-593e-958a-87df7b3b4417")
+	)
+	(wire
+		(pts
+			(xy 40.64 71.12) (xy 55.88 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97c73a37-f255-52a3-a68a-88979433d4eb")
+	)
+	(wire
+		(pts
+			(xy 40.64 26.67) (xy 55.88 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5a13544-d8f7-5051-af58-673fb0663fff")
+	)
+	(wire
+		(pts
+			(xy 160.02 102.87) (xy 175.26 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5c05e1d-c19d-5039-9eb6-c33a53c11502")
+	)
+	(wire
+		(pts
+			(xy 160.02 134.62) (xy 175.26 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d74f032c-4116-5dfd-974d-32f1cd382c2e")
+	)
+	(wire
+		(pts
+			(xy 40.64 96.52) (xy 55.88 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e39bba7f-561a-5f9d-a4e4-6d96c2574a18")
+	)
+	(wire
+		(pts
+			(xy 40.64 64.77) (xy 55.88 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebb8fe75-9b2d-544d-a943-764f3fb8b247")
+	)
+	(wire
+		(pts
+			(xy 160.02 121.92) (xy 175.26 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff4da534-6fe0-5e75-9d9e-2a649e1b0d47")
+	)
+	(hierarchical_label "PM_ENC_A"
+		(shape passive)
+		(at 160.02 102.87 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "02672af1-7b6b-5dec-8320-bd6b68cb3480")
+	)
+	(hierarchical_label "PM_SCL"
+		(shape passive)
+		(at 160.02 134.62 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "089dd045-9f60-5ee0-b23c-bb94ba53964b")
+	)
+	(hierarchical_label "PM_ENC_B"
+		(shape passive)
+		(at 160.02 109.22 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "0eb0fdc8-4a4f-5c0d-8ee3-6b1ef8b2fcb8")
+	)
+	(hierarchical_label "DVcc"
+		(shape passive)
+		(at 40.64 96.52 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "10c90015-6245-5087-b73f-ad965a269953")
+	)
+	(hierarchical_label "OB_RET_910"
+		(shape passive)
+		(at 160.02 58.42 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "1c90a77f-4921-5056-9b20-c9e0d55d5b53")
+	)
+	(hierarchical_label "OB_OUT_34"
+		(shape passive)
+		(at 160.02 45.72 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "1e0acfa7-f077-552e-a5e7-a801ece66466")
+	)
+	(hierarchical_label "PM_PD3"
+		(shape passive)
+		(at 160.02 121.92 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "35c65fb9-94f3-5418-b600-0644ebbd54e8")
+	)
+	(hierarchical_label "OB_IN_12"
+		(shape passive)
+		(at 40.64 26.67 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "467b26b0-a1ab-575a-9271-2451b7d26bb3")
+	)
+	(hierarchical_label "PM_SDA"
+		(shape passive)
+		(at 160.02 128.27 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "530a9626-4748-5fa2-95ca-fe941dcff6fe")
+	)
+	(hierarchical_label "OB_IN_34"
+		(shape passive)
+		(at 40.64 33.02 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "5d51176c-b85e-5b24-a2ab-64cf5644a990")
+	)
+	(hierarchical_label "OB_OUT_12"
+		(shape passive)
+		(at 160.02 39.37 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "6a11bcb1-fdbf-56a2-b4ec-1feae2dabd16")
+	)
+	(hierarchical_label "V++"
+		(shape passive)
+		(at 40.64 77.47 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "98237a62-d8c3-5aa4-a895-0d39c91d6559")
+	)
+	(hierarchical_label "OB_RET_78"
+		(shape passive)
+		(at 160.02 52.07 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "b15788e6-0dff-5b84-9c43-0fc12bb66fdb")
+	)
+	(hierarchical_label "DVgl+"
+		(shape passive)
+		(at 40.64 64.77 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "bb3eefd1-ece7-5c5d-9929-083ea44c59ef")
+	)
+	(hierarchical_label "DGnd"
+		(shape passive)
+		(at 40.64 71.12 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "e2e7e56a-3635-5e6f-9faf-aedba1eac58c")
+	)
+	(hierarchical_label "AGnd"
+		(shape passive)
+		(at 40.64 83.82 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "e880d2b2-db1d-5de5-b631-4df0aa067098")
+	)
+	(hierarchical_label "PM_PD2"
+		(shape passive)
+		(at 160.02 115.57 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "f37f067d-668b-5bb9-b3d8-a8e1863ade60")
+	)
+	(hierarchical_label "V--"
+		(shape passive)
+		(at 40.64 90.17 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "f3d61f12-5673-5d6a-a795-03a99a2e0cfd")
+	)
+)

@@ -3,10 +3,199 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "0cfd82a4-6d65-44a2-a63f-a159fd071087")
-	(paper "A4")
+	(paper "A2")
 	(title_block
-		(title "ADC192 Daugher Board")
+		(title "Digital audio output")
 		(comment 1 "ct.08.06.222-225")
 	)
 	(lib_symbols)
+	(wire
+		(pts
+			(xy 160.02 71.12) (xy 175.26 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02588c5c-4fc6-52e5-9835-0196e99e096d")
+	)
+	(wire
+		(pts
+			(xy 160.02 39.37) (xy 175.26 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04132eef-d73a-589c-a52e-7e95f23f35ba")
+	)
+	(wire
+		(pts
+			(xy 160.02 26.67) (xy 175.26 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07f8a621-1959-53f5-87df-31cb46b7b57d")
+	)
+	(wire
+		(pts
+			(xy 160.02 52.07) (xy 175.26 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b28f5bd-294a-5eac-b92a-4f652efe711f")
+	)
+	(wire
+		(pts
+			(xy 160.02 77.47) (xy 175.26 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4de924e1-369a-55cd-834a-9facd8b38304")
+	)
+	(wire
+		(pts
+			(xy 160.02 64.77) (xy 175.26 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f2e5ad2-f4e0-5955-a590-35e5ea251518")
+	)
+	(wire
+		(pts
+			(xy 160.02 33.02) (xy 175.26 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ff50720-6992-58b6-ab18-4bd8ae74f7c9")
+	)
+	(wire
+		(pts
+			(xy 160.02 58.42) (xy 175.26 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8288fd1d-ac68-5177-80f0-5edc1010a5bf")
+	)
+	(wire
+		(pts
+			(xy 160.02 45.72) (xy 175.26 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc881c5f-1f83-5131-acc0-01d0b951903f")
+	)
+	(hierarchical_label "ACV_DVcc"
+		(shape passive)
+		(at 160.02 64.77 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "5bc97f97-5dd3-58c7-ac5e-f56e15d65619")
+	)
+	(hierarchical_label "ACV_AGnd"
+		(shape passive)
+		(at 160.02 52.07 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "6bcba947-4025-5fe3-8e98-a46d42d0bab4")
+	)
+	(hierarchical_label "ACV_V++"
+		(shape passive)
+		(at 160.02 39.37 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "6efdbdb2-c45e-5a5f-b3ca-5539d96b7b15")
+	)
+	(hierarchical_label "ACV_OUT_R"
+		(shape passive)
+		(at 160.02 71.12 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "7ddf2e0e-6291-5ac7-8c78-8968dcd0a16b")
+	)
+	(hierarchical_label "ACV_V--"
+		(shape passive)
+		(at 160.02 45.72 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "93cfbc66-bfe1-52a9-9d83-4dec880e478f")
+	)
+	(hierarchical_label "ACV_SDA"
+		(shape passive)
+		(at 160.02 26.67 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "b142b2b0-deb2-5bbf-983c-a000cacd303c")
+	)
+	(hierarchical_label "ACV_OUT_L"
+		(shape passive)
+		(at 160.02 77.47 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "c558f35c-af9d-5a18-96f2-a1596c996d26")
+	)
+	(hierarchical_label "ACV_DGnd"
+		(shape passive)
+		(at 160.02 58.42 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "c6b4426c-0cf7-53b7-aa0b-1445bdbd173d")
+	)
+	(hierarchical_label "ACV_SCL"
+		(shape passive)
+		(at 160.02 33.02 180)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify right)
+		)
+		(uuid "e7cbc6f2-d1e7-5047-9d03-d02c148f0238")
+	)
 )

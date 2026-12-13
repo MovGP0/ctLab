@@ -1,0 +1,12 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "aca4b52e-a5c0-5e33-9473-3650e52d7539")
+	(paper "A2")
+	(title_block
+		(title "AC switches")
+		(comment 1 "ct.07.12.194-195")
+	)
+	(lib_symbols)
+)
