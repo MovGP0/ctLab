@@ -27,7 +27,7 @@ The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two refer
 
 [PS3-2](PS3-2/PS3-2.kicad_pro) uses the BLOCK FL 6 transformers by default. The `EI38` variant selects the HAHN BV EI 382 alternatives. Each primary and secondary winding pair uses the manufacturer's pad numbers, which differ from the article's generic symbols. Never populate both alternatives in the same position. JP1 and JP2 are for testing only.
 
-The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nominal) supplement the 100 nF outputs in the drawing. Verify at least 22 µF effective capacitance and the permitted ESR under load and across temperature against the [LM2940 data sheet, pp. 15–16](https://www.ti.com/lit/ds/symlink/lm2940c.pdf#page=15). Verify regulator headroom under ripple and at low line.
+The 6 V secondary option uses LM2940CT-5.0 regulators. C19 and C20 (47 µF nominal) supplement the 100 nF outputs in the drawing. See the [capacitor calculations and RSpice results](PS3-2/lm2940.md). **Check the [12 V relay pickup margin](PS3-2/relay-supply.md) before pairing this supply with DDS or DIV.** The raw rail is separate from the regulated 5 V output.
 
 These are schematic captures only. Mains protection, insulation, clearances, transformer polarity, panel fit and heat dissipation require independent review before construction. The IFP drawing assumes upstream protection.
 
