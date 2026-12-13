@@ -26,7 +26,7 @@ The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two refer
 - PM8 uses a vertical ALPS EC11E push encoder as an alternative to the Panasonic example in the article. Check the shaft, mounting holes and panel fit before layout.
 - The ADA-IO cards number their DIN 41612 type B contacts at the mating face. The card drawings show positions 32 through 1 opposite backplane positions 1 through 32. Both rows are populated. For example, ADC0 on the IO8-32 drawing at position 20 mates with a13 and b13.
 - IO8-32 PL6 uses the six contacts in the circuit drawing. The parts list describes all six headers as ten-pin.
-- DA12-8 uses the LTC1257 population. R11 follows the 220 Ω callout on the schematic. The parts list specifies 100 Ω.
+- DA12-8 uses the LTC1257 population. [R11](DA12-8/r11.md) follows the 220 Ω callout on the schematic. The parts list specifies 100 Ω.
 
 ## Libraries and naming
 
