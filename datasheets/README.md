@@ -1,6 +1,6 @@
 # ctLab datasheets
 
-The 23 KiCad board projects contain 1,699 component instances. Their fields point to 145 distinct source addresses after removing page anchors. The local archive has 140 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
+The 23 KiCad board projects contain 1,699 component instances. Their fields point to 146 distinct source addresses after removing page anchors. The local archive has 141 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
 
 Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. PDFs are tracked alongside their checksums. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs. Restore the user-supplied drawing from Git. Verification uses Python 3.11 or newer.
 
@@ -12,7 +12,7 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | 1N4001-4007 | [1N4001-4007.pdf](1N4001-4007.pdf) | [original](https://www.vishay.com/docs/88503/1n4001.pdf) | DCG, DCG-12, FPGA, IFP, OUT8 |
 | 1N4148 | [1N4148.pdf](1N4148.pdf) | [original](https://www.vishay.com/docs/81857/1n4148.pdf) | ACV, ACV-MANUAL, AD16-8, DA12-8, DCG, DCG-12, DCG-FIX, DCP, DDS, EDL, IFP, TRMSC |
 | 1N5400-5408 | [1N5400-5408.pdf](1N5400-5408.pdf) | [original](https://www.vishay.com/docs/88516/1n5400.pdf) | DCG, DCG-12, DIV, DIV-LM399, EDL |
-| 61201021621 | [61201021621.pdf](61201021621.pdf) | [alternate](https://eu.ariat-tech.com/datasheet/75/61201021621.pdf) | ACV, AD16-8, ADA-IO, DA12-8, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, IO8-32, OUT8, PM8, SSR8 |
+| 61201021621 | [61201021621.pdf](61201021621.pdf) | [alternate](https://eu.ariat-tech.com/datasheet/75/61201021621.pdf) | ACV, AD16-8, ADA-IO, DA12-8, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, OUT8, PM8, SSR8 |
 | 61201421621 | [61201421621.pdf](61201421621.pdf) | [alternate](https://al.ariat-tech.com/datasheet/67/61201421621.pdf) | ACV, ADA-IO, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, JTAG, PS3-2 |
 | 61201621621 | [61201621621.pdf](61201621621.pdf) | [alternate](https://pdf.icgoo.net/productinfo/allpdf/25dc6b57-b7c7-3f8e-a3ba-f1ea0c0a0f93.pdf) | ACV, ADC192, DDS, DIV, DIV-LM399, TRMSC |
 | 61300111121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | DCG-FIX |
@@ -20,7 +20,8 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | 61300311121 | [61300311121.pdf](61300311121.pdf) | [alternate](https://static.chipdip.ru/lib/557/DOC012557756.pdf) | ACV, ACV-MANUAL, DDS, TRMSC |
 | 61300411121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | ACV, ACV-MANUAL, ADC192 |
 | 61300511121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | EDL |
-| 61300611121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | IO8-32 |
+| 61300621121 | [Wurth-6130xx21121.pdf](Wurth-6130xx21121.pdf) | [family](https://datasheet.datasheetarchive.com/originals/dk/DKDS-9/165146.pdf) | IO8-32 |
+| 61301021121 | [Wurth-6130xx21121.pdf](Wurth-6130xx21121.pdf) | [family](https://datasheet.datasheetarchive.com/originals/dk/DKDS-9/165146.pdf) | IO8-32 |
 | 61300811121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | ACV-MANUAL |
 | 6N137 | [6N137.pdf](6N137.pdf) | [original](https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf) | ACV, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP |
 | Abracon-AB | [Abracon-AB.pdf](Abracon-AB.pdf) | [original](https://abracon.com/Resonators/ab.pdf) | ACV, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA |

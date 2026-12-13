@@ -1,6 +1,6 @@
 # Component models
 
-The board projects share `ctLab.pretty`, `ctLab.3dshapes` and `ctLab.kicad_sym`. Open a board project so that KiCad can resolve the project-relative STEP references. The other 67 footprint types use the standard KiCad 10 footprint and 3D packages.
+The board projects share `ctLab.pretty`, `ctLab.3dshapes` and `ctLab.kicad_sym`. Open a board project so that KiCad can resolve the project-relative STEP references. The other 68 footprint types use the standard KiCad 10 footprint and 3D packages.
 
 The STEP files below are simplified SolidCraft placement models. XY dimensions follow the fabrication outlines and pad coordinates, with the PCB Y axis reversed for STEP. The DIN B socket uses the [HARTING drawing](../ADA-IO/README.md). Treat other heights, connector faces, shaft lengths and lead shapes as estimates. These models are unsuitable for tooling, panel cutouts, contact design or final enclosure clearance approval.
 

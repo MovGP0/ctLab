@@ -422,6 +422,17 @@ def check_layouts(cli, work):
         source = board.read_text(encoding="utf-8")
         if "(footprint " not in source:
             continue
+        if project.stem == "IO8-32":
+            positions = {}
+            for block in source.split("\n\t(footprint ")[1:]:
+                ref = re.search(r'\(property "Reference" "IO8\.([^"]+)"', block)
+                at = re.search(r'\(at ([\d.]+) ([\d.]+)', block)
+                positions[ref[1]] = tuple(round(float(x) * 1000) for x in at.groups())
+            headers = [positions[f"PL{i}"] for i in range(1, 6)]
+            ports = [positions[f"U{i}"] for i in range(1, 5)]
+            assert len({y for x, y in headers}) == len({y for x, y in ports}) == 1
+            assert [x for x, y in headers] == [headers[0][0] + i * 20320 for i in range(5)]
+            assert [x for x, y in ports] == [headers[i][0] + 5080 for i in (0, 1, 3, 4)]
         assert sorted(model_paths(source, project.parent, models)) == sorted(population), board
         out = work / (project.stem + ".drc.json")
         subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--format", "json",

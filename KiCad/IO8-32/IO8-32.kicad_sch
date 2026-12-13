@@ -8667,7 +8667,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical"
 			(at 273.05 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8678,7 +8678,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61201021621.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61301021121.pdf"
 			(at 273.05 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -9345,7 +9345,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical"
 			(at 52.07 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -9356,7 +9356,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300611121.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300621121.pdf"
 			(at 52.07 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -10116,7 +10116,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical"
 			(at 417.83 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10127,7 +10127,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61201021621.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61301021121.pdf"
 			(at 417.83 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -10962,7 +10962,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical"
 			(at 208.28 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -10973,7 +10973,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61201021621.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61301021121.pdf"
 			(at 208.28 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -11190,7 +11190,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical"
 			(at 417.83 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -11201,7 +11201,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61201021621.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61301021121.pdf"
 			(at 417.83 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -12656,7 +12656,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical"
 			(at 273.05 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -12667,7 +12667,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61201021621.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61301021121.pdf"
 			(at 273.05 140.97 0)
 			(hide yes)
 			(show_name no)
