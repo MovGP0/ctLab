@@ -4,6 +4,12 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The PCB files are empty layout starting points. Several schematics are still in progress.
 
+## Shared modules
+
+The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ADA-IO and both DIV projects. The parent sheets connect the local rails and UART signals. The power input keeps AGnd and DGnd separate. Each board contains its own ground link and filtering.
+
+Open shared sheets through a board project so KiCad selects the correct instance references. For example, the transmitter resistor is `ADAIO.R1` on ADA-IO and `DIV.R2` on DIV. Check each affected project after changing common circuitry.
+
 ## DIV reference selection
 
 | Project | Reference | Test point |

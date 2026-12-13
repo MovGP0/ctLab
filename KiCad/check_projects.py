@@ -54,6 +54,28 @@ def check(project, cli, tmp):
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
+    if name in ("DIV", "DIV-LM399", "ADA-IO"):
+        prefix = "ADAIO" if name == "ADA-IO" else "DIV"
+        assert all(c.get("ref").startswith(prefix + ".") for c in parts)
+        signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+
+        def net(ref, pin):
+            return signals[(prefix + "." + ref, str(pin))]
+
+        tx, rx, pull = ("R1", "R2", "R8") if prefix == "ADAIO" else ("R2", "R3", "R24")
+        assert net("U1", 15) == net(tx, 2)
+        assert net(tx, 1) == net("PL2", 1) == net("PL2", 2) == net("JP1", 2)
+        assert net(rx, 1) == net("PL3", 1) == net("PL3", 2)
+        assert net(rx, 2) == net("U2", 3)
+        assert net("U2", 2) == net("PL3", 3) == net("PL3", 4)
+        assert net("U2", 6) == net("U1", 14) == net(pull, 1)
+        assert net("PL1", 13) == net("U2", 8) == net("PL2", 3) == net("JP2", 2)
+        assert net("PL1", 3) == net("PL1", 11) == net("U2", 5)
+        assert net("PL1", 3) != net("PL1", 7)
+        for pin in range(1, 15, 2):
+            assert net("PL1", pin) == net("PL1", pin + 1)
+        for pin in (7, 8, 9, 10):
+            assert net("PL2", pin) == net("PL3", pin)
     if name in ("DIV", "DIV-LM399"):
         assert nets["/Controller/DIV.U1:XTAL2"] == {
             ("DIV.U1", "12"), ("DIV.XTAL1", "2"), ("DIV.C2", "1")

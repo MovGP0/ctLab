@@ -1868,18 +1868,6 @@
 		)
 	)
 	(rectangle
-		(start 185.42 124.46)
-		(end 281.94 154.94)
-		(stroke
-			(width 0.22)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "a0507c82-e941-5291-9edb-cbdca56e9ff5")
-	)
-	(rectangle
 		(start 17.78 100.33)
 		(end 160.02 168.91)
 		(stroke
@@ -1890,6 +1878,18 @@
 			(type none)
 		)
 		(uuid "c9bf4c13-cf9e-57ca-bdcf-72bdd696411a")
+	)
+	(rectangle
+		(start 165.1 17.78)
+		(end 382.27 135.89)
+		(stroke
+			(width 0.22)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d4b1231b-2904-56c3-a7e3-dd599efbd46e")
 	)
 	(rectangle
 		(start 17.78 17.78)
@@ -1905,7 +1905,7 @@
 	)
 	(text "Fit R13 only when offset adjustment is required."
 		(exclude_from_sim no)
-		(at 186.69 166.37 0)
+		(at 186.69 123.19 0)
 		(effects
 			(font
 				(size 1.3 1.3)
@@ -1950,18 +1950,6 @@
 		)
 		(uuid "58daa7d6-6071-5478-9e4f-fe69af69ca08")
 	)
-	(text "DVcc-ADC bypass"
-		(exclude_from_sim no)
-		(at 297.18 127 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "79e4b382-7826-5e22-8684-d34e22f23b3e")
-	)
 	(text "LF411   /   ×1 and ×10"
 		(exclude_from_sim no)
 		(at 184.15 27.94 0)
@@ -1973,18 +1961,6 @@
 			(justify left)
 		)
 		(uuid "b9d51482-f8db-58a6-a33f-9f78ca16483a")
-	)
-	(text "Buffer decoupling"
-		(exclude_from_sim no)
-		(at 189.23 128.651 0)
-		(effects
-			(font
-				(size 1.45 1.45)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "e5d91b45-1de7-5484-924c-c5155e5c444a")
 	)
 	(junction
 		(at 264.16 104.14)
@@ -2132,7 +2108,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 146.05) (xy 256.54 149.86)
+			(xy 322.58 102.87) (xy 322.58 106.68)
 		)
 		(stroke
 			(width 0)
@@ -2432,7 +2408,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 138.43) (xy 256.54 134.62)
+			(xy 322.58 95.25) (xy 322.58 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2472,7 +2448,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 138.43) (xy 210.82 134.62)
+			(xy 298.45 95.25) (xy 298.45 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2642,7 +2618,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 146.05) (xy 210.82 149.86)
+			(xy 298.45 102.87) (xy 298.45 106.68)
 		)
 		(stroke
 			(width 0)
@@ -3070,16 +3046,6 @@
 		)
 		(uuid "1ee45b53-7030-5d7c-86ce-60f117a83d3a")
 	)
-	(label "AGnd"
-		(at 341.63 147.32 0)
-		(effects
-			(font
-				(size 0.95 0.95)
-			)
-			(justify left bottom)
-		)
-		(uuid "25271e2c-d53a-4315-b8bd-dd3fcd4b2f55")
-	)
 	(label "DIV.U4:VREF"
 		(at 43.18 73.66 0)
 		(effects
@@ -3101,7 +3067,7 @@
 		(uuid "286b3809-a78d-45f0-9250-f987b7350f81")
 	)
 	(label "V+"
-		(at 256.54 134.62 0)
+		(at 322.58 91.44 0)
 		(effects
 			(font
 				(size 1 1)
@@ -3129,16 +3095,6 @@
 			(justify left bottom)
 		)
 		(uuid "2b7bbcfd-0f9f-54a4-9c89-298c6dc93372")
-	)
-	(label "DVcc-ADC"
-		(at 317.5 139.7 0)
-		(effects
-			(font
-				(size 0.95 0.95)
-			)
-			(justify left bottom)
-		)
-		(uuid "2bbc69fa-0e52-46d8-a362-08ee44516330")
 	)
 	(label "DIV.U1:PA4"
 		(at 43.18 148.59 0)
@@ -3300,16 +3256,6 @@
 		)
 		(uuid "51a3211f-6751-5ffb-a85b-71949e934d52")
 	)
-	(label "DVcc-ADC"
-		(at 341.63 139.7 0)
-		(effects
-			(font
-				(size 0.95 0.95)
-			)
-			(justify left bottom)
-		)
-		(uuid "57c010a0-6981-41b1-90d5-0ae9d7d19085")
-	)
 	(label "AGnd"
 		(at 55.88 187.96 0)
 		(effects
@@ -3321,7 +3267,7 @@
 		(uuid "61e3925b-3229-5d9e-a1f5-8549a3bfae4e")
 	)
 	(label "AGnd"
-		(at 256.54 149.86 0)
+		(at 322.58 106.68 0)
 		(effects
 			(font
 				(size 1 1)
@@ -3341,7 +3287,7 @@
 		(uuid "6cffd914-7f4b-5098-85d6-29dd7bb39e3d")
 	)
 	(label "V+"
-		(at 210.82 134.62 0)
+		(at 298.45 91.44 0)
 		(effects
 			(font
 				(size 1 1)
@@ -3381,7 +3327,7 @@
 		(uuid "7c95d384-0e81-4f6b-9a79-0022fbb536fb")
 	)
 	(label "AGnd"
-		(at 210.82 149.86 0)
+		(at 298.45 106.68 0)
 		(effects
 			(font
 				(size 1 1)
@@ -3409,16 +3355,6 @@
 			(justify left bottom)
 		)
 		(uuid "9041ca67-5c4d-5d18-b46b-d275b644a7c5")
-	)
-	(label "AGnd"
-		(at 317.5 147.32 0)
-		(effects
-			(font
-				(size 0.95 0.95)
-			)
-			(justify left bottom)
-		)
-		(uuid "9307874e-e4e1-4351-acd9-7950ce7a2bb6")
 	)
 	(label "DIV.R15:Pin1"
 		(at 134.62 129.54 0)
@@ -4069,7 +4005,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 210.82 142.24 0)
+		(at 298.45 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4079,7 +4015,7 @@
 		(dnp no)
 		(uuid "2297e0e7-ef24-4716-890b-12cb390807bd")
 		(property "Reference" "DIV.C5"
-			(at 204.47 140.97 0)
+			(at 292.1 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4090,7 +4026,7 @@
 			)
 		)
 		(property "Value" "4µ7 50V"
-			(at 204.47 143.51 0)
+			(at 292.1 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4101,7 +4037,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 210.82 142.24 0)
+			(at 298.45 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4112,7 +4048,7 @@
 			)
 		)
 		(property "Datasheet" "https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf"
-			(at 210.82 142.24 0)
+			(at 298.45 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4123,7 +4059,7 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 210.82 142.24 0)
+			(at 298.45 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4134,7 +4070,7 @@
 			)
 		)
 		(property "DIN 40719-2" "C"
-			(at 210.82 142.24 0)
+			(at 298.45 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4145,7 +4081,7 @@
 			)
 		)
 		(property "EN IEC 81346-2:2019" "C"
-			(at 210.82 142.24 0)
+			(at 298.45 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5291,113 +5227,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 317.5 143.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "78382082-5c0f-4fe0-bf56-e6f76123ee50")
-		(property "Reference" "DIV.C8"
-			(at 302.514 141.986 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "47μ 10V Tantal"
-			(at 306.578 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_Tantal_D6.0mm_P2.50mm"
-			(at 317.5 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://content.kemet.com/datasheets/KEM_T2043_T35X.pdf"
-			(at 317.5 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Polarized capacitor"
-			(at 317.5 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DIN 40719-2" "C"
-			(at 317.5 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "EN IEC 81346-2:2019" "C"
-			(at 317.5 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4e083571-10f6-4401-b01d-409ff7bcb66c")
-		)
-		(pin "2"
-			(uuid "df02465f-e977-4cf5-ac01-9cda127efc6a")
-		)
-		(instances
-			(project "DIV"
-				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/20d6043e-b6e4-544c-a9ae-ab5de739b0a6"
-					(reference "DIV.C8")
-					(unit 1)
-				)
-			)
-			(project "DIV-LM399"
-				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/1380751f-71b3-547b-af8e-a3bd945c7850"
-					(reference "DIV.C8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 134.62 73.66 0)
 		(unit 1)
@@ -5508,7 +5337,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 256.54 142.24 0)
+		(at 322.58 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5518,7 +5347,7 @@
 		(dnp no)
 		(uuid "899c3170-026e-4c86-94c8-5bfe50527e69")
 		(property "Reference" "DIV.C9"
-			(at 250.19 140.97 0)
+			(at 316.23 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5529,7 +5358,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 250.19 143.51 0)
+			(at 316.23 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5540,7 +5369,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 256.54 142.24 0)
+			(at 322.58 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5551,7 +5380,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/45171/kseries.pdf"
-			(at 256.54 142.24 0)
+			(at 322.58 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5562,7 +5391,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 256.54 142.24 0)
+			(at 322.58 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5573,7 +5402,7 @@
 			)
 		)
 		(property "DIN 40719-2" "C"
-			(at 256.54 142.24 0)
+			(at 322.58 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5584,7 +5413,7 @@
 			)
 		)
 		(property "EN IEC 81346-2:2019" "C"
-			(at 256.54 142.24 0)
+			(at 322.58 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5610,113 +5439,6 @@
 			(project "DIV-LM399"
 				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/1380751f-71b3-547b-af8e-a3bd945c7850"
 					(reference "DIV.C9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 341.63 143.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "93f32a6c-31db-409b-a3d0-66739683b06a")
-		(property "Reference" "DIV.C12"
-			(at 328.422 142.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220n SMD 1206"
-			(at 331.724 145.034 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 341.63 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/45199/vjcommercialseries.pdf"
-			(at 341.63 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 341.63 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DIN 40719-2" "C"
-			(at 341.63 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(property "EN IEC 81346-2:2019" "C"
-			(at 341.63 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1e972e93-23ef-4761-ae3e-0455ea351ad0")
-		)
-		(pin "2"
-			(uuid "c8e1e80a-4a21-4686-92fb-90d932cb54c8")
-		)
-		(instances
-			(project "DIV"
-				(path "/487fb7a2-2d17-4c5f-ac74-1ad596893a4e/20d6043e-b6e4-544c-a9ae-ab5de739b0a6"
-					(reference "DIV.C12")
-					(unit 1)
-				)
-			)
-			(project "DIV-LM399"
-				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61/1380751f-71b3-547b-af8e-a3bd945c7850"
-					(reference "DIV.C12")
 					(unit 1)
 				)
 			)
@@ -6933,16 +6655,41 @@
 			)
 		)
 	)
+	(group "Sheet connections"
+		(uuid "27d7d75e-8eea-5486-9328-2ad0f3afc45a")
+		(members "060f65cd-c385-5610-aaef-d3d92123e063" "0eabb410-503d-55ce-9be1-592e6631e794"
+			"1182e7f2-8e1c-533a-a5fa-9d2cdfd2c939" "15a8e9d0-eb96-56a1-bd27-2624a59e3c8b"
+			"1ee170d4-2792-5e05-bcdc-1a548a7bb08a" "244e627b-9744-5f2c-a135-806427167e55"
+			"2a0cf489-708f-512f-97cd-bb7126efdbcb" "32d596cf-af77-5136-8da4-911335e15bc6"
+			"333f2ef7-417b-5b1d-9893-43a7888e3aae" "3cc34b67-c9da-5c87-88f9-4ac146afebde"
+			"42e04e5b-6d5c-5791-a4a8-e843e26812c1" "4367076c-51bb-5714-9a65-8390f834bc91"
+			"4bd237ec-d815-5148-9c8b-fa1142324657" "5f34e6e0-5bc0-510b-b321-aae1eefe1c8c"
+			"61e3925b-3229-5d9e-a1f5-8549a3bfae4e" "6aa4351d-d26a-5bcc-ac39-84bbad9725c3"
+			"6ca51c6b-2790-5666-9f7b-a2550e515eb4" "75b33963-49c8-513c-903f-572407d86523"
+			"794d78b1-61be-53f7-b3be-7c24984b805f" "7985295a-0ed3-5f2d-b0ce-bfabb5c47a5d"
+			"79bb5383-da27-5077-8550-fc205995884b" "804fee49-cc97-5158-a99f-438782cfef61"
+			"8b501735-e671-565d-bafc-4ae51b95580a" "8ff830ab-2f73-5efe-879b-d83fc6637a31"
+			"9041ca67-5c4d-5d18-b46b-d275b644a7c5" "907f208b-f81a-580b-b9ab-405587255e6e"
+			"9f4a464c-853c-57e1-a243-a9e47d2ffb61" "a3e970fc-fe5a-59d0-b236-8c71c20e4c37"
+			"ba2cba6d-9f6a-550b-bc2a-6ab8bfc4288a" "c8b2ff88-f125-519e-9060-3c6a259d6528"
+			"d4482ac5-ee2e-5810-8b9b-067b97d37bb9" "df632813-c2f0-54d4-8adb-0162af3748f4"
+			"e01007aa-5ba8-5592-99c5-a3a6e45afc98" "e825c6b0-ae17-5754-bb4d-8d04635d6aae"
+			"edd385d3-6d47-59a0-ab63-7a5f6c75fca2" "f20c538d-e0c8-5d56-bd2a-5fc7a6acf356"
+			"ff68d3ee-91a4-536b-ab91-19392c876089"
+		)
+	)
 	(group "Buffer"
 		(uuid "31b65715-9e64-47a7-8e60-0235ba4c504e")
 		(members "01ab0f8f-3079-44db-870f-661c5b80ffbe" "046c3a4d-ed16-42e3-8bdc-aabde515c600"
 			"050d7b66-40b9-4690-b4b8-939888e031d7" "0d2400cf-0220-4d3e-84f5-1b4a0e331404"
-			"0f335eb8-90d8-4b0a-be80-e33700d67922" "130f64bc-eb20-4846-a206-d59e91b7b2ee"
-			"1ffc738e-9298-44ac-b437-c30c55b94129" "20d31c5a-cdab-4490-bbec-fae0e680bfef"
-			"214580c5-711f-493d-a160-f005d2c05846" "2579d099-cfc9-404b-9c0a-f8f880916929"
+			"0f335eb8-90d8-4b0a-be80-e33700d67922" "116fe3cf-40b6-59a3-98e4-fe33884a5ac2"
+			"130f64bc-eb20-4846-a206-d59e91b7b2ee" "1ffc738e-9298-44ac-b437-c30c55b94129"
+			"20d31c5a-cdab-4490-bbec-fae0e680bfef" "214580c5-711f-493d-a160-f005d2c05846"
+			"2297e0e7-ef24-4716-890b-12cb390807bd" "2579d099-cfc9-404b-9c0a-f8f880916929"
 			"25b90d26-f28b-442a-939f-6fd3e853d5ea" "25de4891-919d-4f38-b330-504ceb68b98c"
 			"267b8c87-129a-40dd-ad98-013ec4b68af8" "286b3809-a78d-45f0-9250-f987b7350f81"
-			"31729801-c458-4361-a666-43a2e68e30ad" "3907bad2-9a32-4982-b8be-9032aedee444"
+			"28fc60c1-19b3-53f1-9697-4f34d6933ca9" "31729801-c458-4361-a666-43a2e68e30ad"
+			"332b4ba8-953d-5682-b055-30c0b499152a" "3907bad2-9a32-4982-b8be-9032aedee444"
 			"3c264dc6-48ee-4bfc-831e-009b6e366d6c" "3dd1a149-0052-4423-b5ae-4370a7649700"
 			"3fe297f3-94e1-486f-b37e-d9083fb87110" "42816c13-1ece-4e81-903e-2b2268bc2e59"
 			"45028a29-836c-4c72-9cc6-738c6576e051" "466c0910-592e-4105-adfd-3ca1828d1f12"
@@ -6950,31 +6697,36 @@
 			"490ab158-d18e-4b9b-af72-8f72c9a06868" "4aa612f9-400e-496e-bce5-953181545e05"
 			"4b095711-e5f9-4bd4-86d1-ef178dee0b51" "4e905e18-0943-4d54-9191-d957b18e47d5"
 			"50469376-3d4d-4442-bf80-0bf5f173778f" "55c3349b-9a21-4f06-9f54-b771d52cabb9"
-			"5c7667af-ad13-4c6e-a954-3b30f4ba6148" "646ad8b8-ef44-4aa2-9ffd-957d06983f3a"
-			"6726ba3c-6bb4-47d8-88d0-6c5355c9968e" "6fdd4c0e-3f1f-48b5-be95-2f25a6d3a4a6"
+			"5c7667af-ad13-4c6e-a954-3b30f4ba6148" "638c7572-eca2-5843-9abf-5240a8ae2448"
+			"646ad8b8-ef44-4aa2-9ffd-957d06983f3a" "654552b4-7339-5eb1-9157-53accc9f6f78"
+			"6726ba3c-6bb4-47d8-88d0-6c5355c9968e" "68df536e-cf34-546b-b704-2b0e9ba9561d"
+			"6e0ba861-2743-5bd8-bd5b-58cb050c2cca" "6fdd4c0e-3f1f-48b5-be95-2f25a6d3a4a6"
 			"741ffbde-75fd-4d6f-91ac-44e523793445" "76d795d0-9a0f-4f74-ad17-681202b84bfe"
 			"78933f3c-f6bf-4bee-b09c-88e56e6d8920" "7a69f917-1dc1-41b5-87f6-549555ee4ad6"
 			"7c95d384-0e81-4f6b-9a79-0022fbb536fb" "7f9dcdb8-7784-4c8d-9509-fa678c252a31"
-			"8692527e-fb37-44ef-9987-b6cd964d2350" "8711fb1a-943e-49d9-b2e4-a018d89d8e02"
-			"87f41606-3765-4b3b-b30e-edf8edb8e2cb" "8a194ac5-bdbd-4552-a3dd-d6aef3c059f1"
+			"8011605a-07e1-540a-8a02-cc04687e25c1" "8692527e-fb37-44ef-9987-b6cd964d2350"
+			"8711fb1a-943e-49d9-b2e4-a018d89d8e02" "87f41606-3765-4b3b-b30e-edf8edb8e2cb"
+			"899c3170-026e-4c86-94c8-5bfe50527e69" "8a194ac5-bdbd-4552-a3dd-d6aef3c059f1"
 			"904eddc2-3d66-40b3-b934-127b7ec3e721" "93c246b1-744f-4178-b3e2-39eff82f4014"
-			"97b37c72-fe73-420b-94b6-3b7855fa1255" "98bed0b9-96a9-4103-89d9-50fcd5ac2d41"
-			"99fb4d2d-12cb-46b8-9770-cf74de811fc3" "9e9f428c-cbdb-4d46-a550-d2bc05cf66ee"
-			"9f38563d-07e8-4132-942d-f68b1fc06503" "a15ddbbc-57f9-4a6d-ab4a-4ff97cff9072"
-			"a34be0f1-8ba9-4b44-b6c6-2162f6c54be5" "a635392c-d606-485d-a1ad-050457f00c2a"
-			"a7c6c962-1348-4f27-b3cc-4419b861d038" "a9760526-252d-4d4a-a0b9-1523a0adf983"
-			"adf0ae16-b1d3-4957-bd0b-a6c774052710" "b4f44e5c-38f8-419a-88ac-57e2ac8385e4"
-			"b5fcbd2e-34a0-4204-90b6-1fb9d7590d1f" "b98ad808-a5cb-405d-9b2f-e49e6c03889e"
+			"96444b75-cecb-50d6-952b-d33581efe4f4" "97b37c72-fe73-420b-94b6-3b7855fa1255"
+			"98bed0b9-96a9-4103-89d9-50fcd5ac2d41" "99fb4d2d-12cb-46b8-9770-cf74de811fc3"
+			"9e9f428c-cbdb-4d46-a550-d2bc05cf66ee" "9f38563d-07e8-4132-942d-f68b1fc06503"
+			"a15ddbbc-57f9-4a6d-ab4a-4ff97cff9072" "a34be0f1-8ba9-4b44-b6c6-2162f6c54be5"
+			"a635392c-d606-485d-a1ad-050457f00c2a" "a7c6c962-1348-4f27-b3cc-4419b861d038"
+			"a9760526-252d-4d4a-a0b9-1523a0adf983" "adf0ae16-b1d3-4957-bd0b-a6c774052710"
+			"b4f44e5c-38f8-419a-88ac-57e2ac8385e4" "b5fcbd2e-34a0-4204-90b6-1fb9d7590d1f"
+			"b98ad808-a5cb-405d-9b2f-e49e6c03889e" "b9d51482-f8db-58a6-a33f-9f78ca16483a"
 			"baf3d7ef-19c2-465f-abd9-faadf99074e8" "bd1ed538-fcdf-4670-b866-337394f5e486"
 			"c109f512-fabf-479a-b488-ff100c7deafd" "c857f43a-2b9e-4368-acae-561df464af96"
-			"d80b2720-624e-4910-b9f5-be55bf719146" "d94a1dd9-fc03-4960-8438-fb12f9eea099"
-			"d97f1fd2-2e98-46f9-8a06-350490830f76" "e6a963f7-529b-4591-8593-ab5c4823ecc9"
-			"e6d79d3e-48b8-4cad-bc3d-f6b5224d2b4d" "e9bc6179-e28b-498a-a505-0f48a6838a70"
-			"eb3bc8be-7a25-458d-8e49-a76ebed7f08c" "efaabe12-9809-4a83-bf2c-b3a64f0167f4"
-			"f0a37e6c-fdfc-4389-8ffa-111a322c516f" "f0e0b4aa-0abe-47db-8213-92cdc519366f"
-			"f1078016-b01f-4864-a2d8-4b8532d295c5" "f1dfae3f-cf06-45c4-82b1-f57ad9718d8a"
-			"f2433e88-77cc-4703-a71a-44769d1a198d" "f52087ab-c714-483d-b8cd-1063ce0d5380"
-			"f75417cc-3eff-4670-a63a-b37cabcbeb63" "ffc684a9-230a-4962-a199-dbe5dbc8b692"
+			"d4b1231b-2904-56c3-a7e3-dd599efbd46e" "d80b2720-624e-4910-b9f5-be55bf719146"
+			"d94a1dd9-fc03-4960-8438-fb12f9eea099" "d97f1fd2-2e98-46f9-8a06-350490830f76"
+			"e6a963f7-529b-4591-8593-ab5c4823ecc9" "e6d79d3e-48b8-4cad-bc3d-f6b5224d2b4d"
+			"e9bc6179-e28b-498a-a505-0f48a6838a70" "eb3bc8be-7a25-458d-8e49-a76ebed7f08c"
+			"efaabe12-9809-4a83-bf2c-b3a64f0167f4" "f0a37e6c-fdfc-4389-8ffa-111a322c516f"
+			"f0e0b4aa-0abe-47db-8213-92cdc519366f" "f1078016-b01f-4864-a2d8-4b8532d295c5"
+			"f1dfae3f-cf06-45c4-82b1-f57ad9718d8a" "f2433e88-77cc-4703-a71a-44769d1a198d"
+			"f52087ab-c714-483d-b8cd-1063ce0d5380" "f75417cc-3eff-4670-a63a-b37cabcbeb63"
+			"ffc684a9-230a-4962-a199-dbe5dbc8b692"
 		)
 	)
 	(group "LTC2400   /   24-bit conversion"
@@ -7004,23 +6756,6 @@
 			"ee77baf3-8ee5-5133-9ed2-ad74534a8a45" "f0a56c2e-8d0d-5f35-986b-9982771d5fa3"
 			"f6f73bb6-71a4-5e3b-a7fc-f5b6d3081b5d" "fe9029c3-e9ac-4c01-9d2f-26d69032eea8"
 			"fe9bda53-fdd8-5a2a-99d4-6ab8fbd9202f"
-		)
-	)
-	(group "Buffer decoupling"
-		(uuid "859ea104-d921-5674-abb5-042c92d0e333")
-		(members "116fe3cf-40b6-59a3-98e4-fe33884a5ac2" "2297e0e7-ef24-4716-890b-12cb390807bd"
-			"28fc60c1-19b3-53f1-9697-4f34d6933ca9" "638c7572-eca2-5843-9abf-5240a8ae2448"
-			"654552b4-7339-5eb1-9157-53accc9f6f78" "68df536e-cf34-546b-b704-2b0e9ba9561d"
-			"6e0ba861-2743-5bd8-bd5b-58cb050c2cca" "8011605a-07e1-540a-8a02-cc04687e25c1"
-			"899c3170-026e-4c86-94c8-5bfe50527e69" "96444b75-cecb-50d6-952b-d33581efe4f4"
-			"a0507c82-e941-5291-9edb-cbdca56e9ff5" "e5d91b45-1de7-5484-924c-c5155e5c444a"
-		)
-	)
-	(group "DIV.C8 + DIV.C12"
-		(uuid "8c4f871d-12c5-41ee-87b9-a49cf637cfd8")
-		(members "25271e2c-d53a-4315-b8bd-dd3fcd4b2f55" "2bbc69fa-0e52-46d8-a362-08ee44516330"
-			"57c010a0-6981-41b1-90d5-0ae9d7d19085" "78382082-5c0f-4fe0-bf56-e6f76123ee50"
-			"9307874e-e4e1-4351-acd9-7950ce7a2bb6" "93f32a6c-31db-409b-a3d0-66739683b06a"
 		)
 	)
 	(group "Bipolar input and monitor"
