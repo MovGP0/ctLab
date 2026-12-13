@@ -4,7 +4,7 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md) and [JTAG](JTAG/README.md) have complete connections. [DIV and DIV-LM399](DIV/README.md) have partial input and relay routing. The remaining 19 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
+The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md) and [JTAG](JTAG/README.md) have complete connections. [DIV and DIV-LM399](DIV/README.md) share partial input and relay routing. The remaining 19 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |
@@ -18,7 +18,7 @@ The routing drafts follow the article images and corresponding copper plots. [AD
 
 ## Placement and assembly
 
-The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. The layouts use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,698 board footprints. The additional ACV-MANUAL selector is wired off-board.
+The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. The layouts use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,708 board footprints. The additional ACV-MANUAL selector is wired off-board.
 
 | Outline in mm | Boards |
 | --- | --- |
@@ -47,7 +47,7 @@ Open shared sheets through a board project so KiCad selects the correct instance
 | [DIV](DIV/DIV.kicad_pro) | U3, LT1019-2.5 | U3 pin 6 |
 | [DIV-LM399](DIV-LM399/DIV-LM399.kicad_pro) | U8, LM399 with U5, OP27 | U5 pin 6 |
 
-Both projects use the same `DIV.` designators and connectors. Edit [range selection](shared/DIV/Range.kicad_sch), [acquisition](shared/DIV/Acquisition.kicad_sch) and [controller](shared/DIV/Controller.kicad_sch) through either project's hierarchy. Changes to these files affect both variants. Close the other project before editing a shared sheet to avoid saving an older copy over the changes.
+These are two assemblies of **one PCB**. Both projects include all pads and use the same `DIV.` designators and connectors. Edit [range selection](shared/DIV/Range.kicad_sch), [acquisition](shared/DIV/Acquisition.kicad_sch) and [controller](shared/DIV/Controller.kicad_sch) through either project's hierarchy. Changes to these files affect both variants. Close the other project before editing a shared sheet to avoid saving an older copy over the changes.
 
 The [DIV article](../ctLab/0802%20messwerkeln-291398.md) describes the two reference circuits and adjustment of R17. R13 is optional for LF411 offset adjustment. The article lists R23 as 0806. The schematic assumes 0805 pending a package check. R38 uses the 27.5 mm current terminals of the [A-H2](https://www.isabellenhuette.com/hubfs/143808517/files/Data%20sheets/A-H.pdf) option. The two inner sense pads are unused. Check package fit and thermal limits before layout.
 

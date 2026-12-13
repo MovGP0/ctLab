@@ -68,8 +68,8 @@ DIV,/Controller/V--,Raux,R6.1,PL1.9,0.2,,,,,no tracks
 DIV,/DGnd,Rlogic,U9.9,PL1.3,0.6,,,,,no tracks
 DIV,/DVcc,Rlogic,SW7.2,PL1.13,0.65,,,,,no complete segment path
 DIV,/DVgl+,Rlogic,U9.10,PL1.1,0.65,,,,,no complete segment path
-DIV,/V+,Raux,U7.4,R5.2,0.2,,,,,no tracks
-DIV,/V-,Raux,R6.2,Q1.3,0.2,,,,,no tracks
+DIV,/V+,Raux,U8.3,M1.9,0.2,,,,,no tracks
+DIV,/V-,Raux,U8.4,M1.10,0.2,,,,,no tracks
 DIV,/AGnd,probe100mA,R35.2,M1.12,0.3,,,,,no complete segment path
 DIV,/Acquisition/DIV.R15:Pin1,probe100mA,R32.2,R15.1,0.2,,,,,no tracks
 DIV,/Acquisition/DIV.R23:Pin1,probe100mA,R30.2,R23.1,0.2,,,,,no tracks
@@ -101,6 +101,7 @@ DIV,/Controller/DIV.U1:XTAL2,probe100mA,XTAL1.2,U1.12,0.2,,,,,no tracks
 DIV,/Controller/V++,probe100mA,R5.1,PL1.5,0.2,,,,,no tracks
 DIV,/Controller/V--,probe100mA,R6.1,PL1.9,0.2,,,,,no tracks
 DIV,/DGnd,probe100mA,U9.9,PL1.3,0.25,,,,,no tracks
+DIV,/DIV.R18:Pin1,probe100mA,R18.1,R17.1,0.2,,,,,no tracks
 DIV,/DIV.U1:PA2,probe100mA,SW5.9,M1.7,0.25,,,,,no tracks
 DIV,/DIV.U1:PA4,probe100mA,U1.36,R15.2,0.2,,,,,no tracks
 DIV,/DIV.U1:PA5,probe100mA,U9.4,U1.35,0.2,,,,,no tracks
@@ -115,7 +116,10 @@ DIV,/DIV.U1:PC6,probe100mA,U9.6,U1.28,0.2,,,,,no tracks
 DIV,/DIV.U1:PC7,probe100mA,U9.5,U1.29,0.2,,,,,no tracks
 DIV,/DIV.U1:PD4,probe100mA,U7.6,U1.18,0.2,,,,,no tracks
 DIV,/DIV.U4:VREF,probe100mA,U1.32,R31.1,0.2,,,,,no tracks
+DIV,/DIV.U5:Pin2,probe100mA,R21.1,R17.3,0.2,,,,,no tracks
+DIV,/DIV.U5:Pin3,probe100mA,R26.2,R22.1,0.2,,,,,no tracks
 DIV,/DIV.U6:In+,probe100mA,U6.3,SW7.14,0.2,,,,,no complete segment path
+DIV,/DIV.U8:Pin1,probe100mA,U8.1,R26.1,0.2,,,,,no tracks
 DIV,/DVcc,probe100mA,SW7.2,PL1.13,0.25,,,,,no complete segment path
 DIV,/DVcc-ADC,probe100mA,L1.2,C13.1,0.2,,,,,no tracks
 DIV,/DVgl+,probe100mA,U9.10,PL1.1,0.25,,,,,no complete segment path
@@ -132,8 +136,8 @@ DIV,/Range/DIV.U9:OUT5,probe100mA,U9.14,SW4.16,0.2,55.569,0.375,8.15969,0.815969
 DIV,/Range/DIV.U9:OUT6,probe100mA,U9.13,SW5.16,0.2,47.0908,0.375,6.91476,0.691476,within screen
 DIV,/Range/DIV.U9:OUT7,probe100mA,U9.12,SW1.6,0.2,19.0951,0.375,2.80391,0.280391,within screen
 DIV,/Range/DIV.U9:OUT8,probe100mA,U9.11,SW7.6,0.2,36.5445,0.375,5.36616,0.536616,within screen
-DIV,/V+,probe100mA,U7.4,R5.2,0.2,,,,,no tracks
-DIV,/V-,probe100mA,R6.2,Q1.3,0.2,,,,,no tracks
+DIV,/V+,probe100mA,U8.3,M1.9,0.2,,,,,no tracks
+DIV,/V-,probe100mA,U8.4,M1.10,0.2,,,,,no tracks
 DIV,Net-(DIV.D1-A),probe100mA,D3.1,D1.2,0.2,17.8703,0.375,2.62405,0.262405,within screen
 DIV,Net-(DIV.D2-K),probe100mA,D4.2,D2.1,0.2,14.9493,0.375,2.19513,0.219513,within screen
 DIV,Net-(DIV.JP1-A),probe100mA,PL3.8,PL2.7,0.2,,,,,no tracks

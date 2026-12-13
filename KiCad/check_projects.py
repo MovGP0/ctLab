@@ -423,12 +423,15 @@ def compare_references(tmp):
 
     standard, fixed = read("DIV")
     precision, adjustable = read("DIV-LM399")
-    assert standard.keys() - precision.keys() == {"DIV.U3"}
-    assert precision.keys() - standard.keys() == {
-        "DIV." + ref for ref in "U5 U8 R17 R18 R21 R22 R26 R27 C14".split()
-    }
-    common = standard.keys() & precision.keys()
-    assert all(standard[r] == precision[r] for r in common)
+    assert standard == precision
+    common = standard.keys()
+    fixed_only = {"DIV.U3"}
+    adjustable_only = {"DIV." + ref for ref in "U5 U8 R17 R18 R21 R22 R26 R27 C14".split()}
+    for name, unused in [("DIV", adjustable_only), ("DIV-LM399", fixed_only)]:
+        components = ET.parse(tmp / (name + ".xml")).findall("./components/comp")
+        omitted = {c.get("ref") for c in components if c.find("property[@name='dnp']") is not None}
+        assert fixed_only | adjustable_only <= common
+        assert omitted & (fixed_only | adjustable_only) == unused, (name, omitted)
 
     def connections(nets):
         return {frozenset((p.get("ref"), p.get("pin")) for p in net
@@ -458,6 +461,16 @@ def compare_references(tmp):
     assert {r for r in common if full[r] != reduced[r]} == {
         "DCG.U7", "DCG.R17", "DCG.R18", "DCG.R33"}
     assert connections(external_adc) == connections(internal_adc)
+
+
+def check_div_layout():
+    """Both DIV assembly projects must produce the same physical PCB."""
+    def geometry(name):
+        board = (ROOT / name / (name + ".kicad_pcb")).read_text(encoding="utf-8")
+        board = re.sub(r'\s*\((?:uuid|path|sheetfile|sheetname) "[^"]*"\)', '', board)
+        return sorted(re.split(r'\n(?=\t\()', board.replace(" dnp)", ")")))
+
+    assert geometry("DIV") == geometry("DIV-LM399"), "DIV assembly layouts differ"
 
 
 def check_dcg_shield():
@@ -493,6 +506,7 @@ def check_dcg_shield():
 def check_layouts(cli, work):
     """Resolve models, check placement and require continuity on routed boards."""
     check_dcg_shield()
+    check_div_layout()
     share = Path(shutil.which(str(cli)) or cli).resolve().parent.parent / "share/kicad"
     stock = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", share / "footprints"))
     models = Path(os.environ.get("KICAD10_3DMODEL_DIR", share / "3dmodels"))

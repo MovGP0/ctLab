@@ -1,16 +1,16 @@
 # Trace current and copper loss
 
-These are advisory estimates for 23 boards. They use **35 µm finished outer copper**, **10 °C permitted rise** and **50 mV peak drop per conductor**. The assumed local air temperature is 40 °C. Both supply and return consume part of a circuit's voltage budget. A 50 mV allowance on each can cost 100 mV around the loop. The KiCad width rules remain unchanged.
+These are advisory estimates for 23 layout files, including both assemblies of one DIV board. They use **35 µm finished outer copper**, **10 °C permitted rise** and **50 mV peak drop per conductor**. The assumed local air temperature is 40 °C. Both supply and return consume part of a circuit's voltage budget. A 50 mV allowance on each can cost 100 mV around the loop. The KiCad width rules remain unchanged.
 
 ## Routed copper
 
-[routed.csv](routed.csv) compares the article-based layouts to the estimates. Filter the result column for “below estimated width”, “thermal” or “drop”. A short narrow section can trigger the first warning even if the whole path meets the voltage budget. See [ADA-IO](../ADA-IO/README.md) and [both DIV boards](../DIV/README.md) for the flagged paths. No calculated width changes the board or the KiCad DRC settings.
+[routed.csv](routed.csv) compares the article-based layouts to the estimates. Filter the result column for “below estimated width”, “thermal” or “drop”. A short narrow section can trigger the first warning even if the whole path meets the voltage budget. See [ADA-IO](../ADA-IO/README.md) and [both DIV assemblies](../DIV/README.md) for the flagged paths. No calculated width changes the board or the KiCad DRC settings.
 
 For each simulated branch and 100 mA comparison on a board with tracks, [routed.py](routed.py) follows the shortest connected segment path between the stated pad centers. It adds ρ × length / (width × thickness) for every segment and checks the narrowest section for heating. The layer can change at a plated pad. This approximation neglects pad and barrel resistance, current sharing and alternate paths. Open paths and nets with zones, vias, arcs or ambiguous pad choices are marked for separate review. Use KiCad DRC for connectivity. The 100 mA probe remains hypothetical.
 
 ## Read the results
 
-- [nets.csv](nets.csv) lists every named PCB net and its pads. For each of the 1,500 nets with at least two pads, RSpice solves a separate 100 mA DC test on a copper resistor at the project minimum of 0.20 mm. The probe columns describe that comparison current only. The 472 single-pad nets have no inter-pad conductor. These include the intentional open RMS taps on ACV-MANUAL.
+- [nets.csv](nets.csv) lists every named PCB net and its pads. For each of the 1,504 nets with at least two pads, RSpice solves a separate 100 mA DC test on a copper resistor at the project minimum of 0.20 mm. The probe columns describe that comparison current only. The 480 single-pad nets have no inter-pad conductor. These include the intentional open RMS taps on ACV-MANUAL.
 - [branches.csv](branches.csv) lists 359 cases with explicit endpoints. Filter by board, net and fixture. The pin names omit the common board prefix. Each row gives the selected current waveform, width needed for heating and drop separately, the larger rounded width, and the resulting peak millivolts and average copper loss in milliwatts. Each case considers one segment. Different taps, shunts and assembly options are alternatives.
 - [bridges.csv](bridges.csv) records the source sweep, steady RMS and peak currents, capacitor ripple and first-cycle peak. See the [DCP layout implications](../DCP/trace-current.md) before choosing a width.
 - The [FPGA slot restrictions](../FPGA/README.md) still require card-specific review. Physical supply numbering agrees with [ADA-IO](../ADA-IO/README.md), but positions 10 and 11 differ and only CONN3 pairs the N signals.

@@ -819,6 +819,254 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Reference_Voltage:LT1019xN8"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LT1019xN8"
+				(at 7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/1019fd.pdf"
+				(at -10.16 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Precision Reference, Ultra Low Drift, DIP-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "voltage reference vref"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "DIP*W7.62mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LT1019xN8_0_1"
+				(rectangle
+					(start 7.62 5.08)
+					(end -5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LT1019xN8_1_0"
+				(pin no_connect line
+					(at -5.08 2.54 0)
+					(length 2.54)
+					(hide yes)
+					(name "DNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "TEMP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "TRIM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 7.62 0 180)
+					(length 2.54)
+					(hide yes)
+					(name "DNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -5.08 -2.54 0)
+					(length 2.54)
+					(hide yes)
+					(name "DNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "ctLab:OP27"
 			(pin_names
 				(offset 0.762)
@@ -1061,6 +1309,17 @@
 		)
 		(uuid "fcc4c8e8-0a3d-566d-bb28-67147504d8db")
 	)
+	(text "Fit only one reference circuit. U3 and U5 share the same 2.5 V output."
+		(exclude_from_sim no)
+		(at 243.84 199.39 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "07cb7165-17fb-55ca-bfc5-30fdc75bed23")
+	)
 	(text "TP1    •    U5 pin 6"
 		(exclude_from_sim no)
 		(at 243.84 163.83 0)
@@ -1084,6 +1343,28 @@
 		)
 		(uuid "16ecbcec-7b6b-58c9-94c2-05a73fc63c66")
 	)
+	(text "+2,50000V"
+		(exclude_from_sim no)
+		(at 103.886 248.158 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2f2fa153-f1a1-4a74-b2b8-759e07bcfd96")
+	)
+	(text "TP1    •    U3 pin 6    •    2.5 V"
+		(exclude_from_sim no)
+		(at 138.43 251.46 0)
+		(effects
+			(font
+				(size 1.55 1.55)
+			)
+			(justify left)
+		)
+		(uuid "3cd614ca-8f6e-5863-8522-e123a742e667")
+	)
 	(text "Reference output    /    DIV.U4:VREF"
 		(exclude_from_sim no)
 		(at 243.84 149.86 0)
@@ -1096,7 +1377,7 @@
 		)
 		(uuid "6370d9df-a89f-5cca-914c-30a7971da5d3")
 	)
-	(text "LM399 and OP27   /   adjustable reference"
+	(text "LM399 and OP27   /   adjustable reference    /    fit U5 and U8 with reference network"
 		(exclude_from_sim no)
 		(at 33.02 148.971 0)
 		(effects
@@ -1131,6 +1412,18 @@
 		)
 		(uuid "a35244ea-ee57-50c3-9b7b-40cf050c29d3")
 	)
+	(text "LT1019-2.5   /   fixed reference    /    DNP"
+		(exclude_from_sim no)
+		(at 33.02 229.87 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "b3004322-8356-5577-a7fe-a51bc69d0cf3")
+	)
 	(text "If needed, select 750 Ω or 910 Ω for R18."
 		(exclude_from_sim no)
 		(at 243.84 182.88 0)
@@ -1153,6 +1446,14 @@
 	(no_connect
 		(at 49.53 165.1)
 		(uuid "5bd89d89-38d8-54af-a8fe-67ea905be1f5")
+	)
+	(no_connect
+		(at 92.71 255.27)
+		(uuid "6f523418-dc64-40d2-88e6-5ee93ce3815e")
+	)
+	(no_connect
+		(at 74.93 252.73)
+		(uuid "ea3f1763-7fb9-4664-8d2f-7a910dbc6ce8")
 	)
 	(wire
 		(pts
@@ -1183,6 +1484,16 @@
 			(type default)
 		)
 		(uuid "1034d9df-4844-55bf-b917-1e13b7762937")
+	)
+	(wire
+		(pts
+			(xy 92.71 250.19) (xy 99.06 250.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "110c807c-8366-4fc7-8005-c47a420ce527")
 	)
 	(wire
 		(pts
@@ -2254,6 +2565,16 @@
 		)
 		(uuid "8d097a68-b072-5236-ae1e-2d708b358df8")
 	)
+	(label "AGnd"
+		(at 82.55 260.35 0)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d17b17f-5ed8-4bcf-9e11-752211b0c5ea")
+	)
 	(label "DVgl+"
 		(at 104.14 76.2 0)
 		(effects
@@ -2353,6 +2674,26 @@
 			(justify left bottom)
 		)
 		(uuid "b22a902a-c291-5e4f-8776-fa6c9d3b4ea5")
+	)
+	(label "DVcc-ADC"
+		(at 82.55 245.11 0)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify left bottom)
+		)
+		(uuid "b626d0db-b66b-4102-9486-f747de476a2f")
+	)
+	(label "DIV.U4:VREF"
+		(at 99.06 250.19 0)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify left bottom)
+		)
+		(uuid "c177d909-870c-4b7e-842c-ef48540da53f")
 	)
 	(label "DIV.U1:PB7"
 		(at 227.33 101.6 0)
@@ -2553,6 +2894,125 @@
 			(justify left bottom)
 		)
 		(uuid "ff3ea6a5-33ec-5280-8b01-902d25e2bb5f")
+	)
+	(symbol
+		(lib_id "Reference_Voltage:LT1019xN8")
+		(at 82.55 252.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "4925a5d3-5f33-4163-a961-9a4240d9ee88")
+		(property "Reference" "DIV.U3"
+			(at 67.056 243.078 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LT1019-2.5"
+			(at 67.056 245.364 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+			(at 82.55 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/1019fd.pdf"
+			(at 82.55 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LT1019 or REF-43, DIL"
+			(at 82.55 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DIN 40719-2" "N"
+			(at 82.55 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "EN IEC 81346-2:2019" "K"
+			(at 82.55 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "11233437-9333-4c8d-9c56-a85c3912443e")
+		)
+		(pin "2"
+			(uuid "043a5b66-e0a1-4935-806d-c37cde13b666")
+		)
+		(pin "3"
+			(uuid "3b152efa-c675-4186-ad0f-abff39da4b9b")
+		)
+		(pin "4"
+			(uuid "5d542536-5687-445b-b339-eb3d54fd6799")
+		)
+		(pin "5"
+			(uuid "f092170d-cec1-49ac-b1ed-840dc5b4edb2")
+		)
+		(pin "6"
+			(uuid "37681782-b1e5-4cf8-9d86-1e61d2dfd259")
+		)
+		(pin "7"
+			(uuid "2f081d29-12d8-461d-a3c0-80c47ef424b4")
+		)
+		(pin "8"
+			(uuid "1c4e2eef-8536-406b-9a59-a4251bd29d2c")
+		)
+		(instances
+			(project "DIV-LM399"
+				(path "/a672ded4-0289-557c-9c4e-06f4c7505d61"
+					(reference "DIV.U3")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3537,6 +3997,14 @@
 			"ef8aa7e8-c4e8-5a1a-9dd6-7eec3364243b" "f3fb99eb-c6f5-537e-b6ec-738e8eea1073"
 			"fac1003b-7966-51e2-83e4-eda5262c5389" "fcc4c8e8-0a3d-566d-bb28-67147504d8db"
 			"fd54d07e-66f5-5a38-aa67-f56707527de4" "fe71c87e-ef85-580e-98db-791427c00ff5"
+		)
+	)
+	(group "DIV.U3"
+		(uuid "8c4f871d-12c5-41ee-87b9-a49cf637cfd8")
+		(members "110c807c-8366-4fc7-8005-c47a420ce527" "2f2fa153-f1a1-4a74-b2b8-759e07bcfd96"
+			"4925a5d3-5f33-4163-a961-9a4240d9ee88" "6f523418-dc64-40d2-88e6-5ee93ce3815e"
+			"8d17b17f-5ed8-4bcf-9e11-752211b0c5ea" "b626d0db-b66b-4102-9486-f747de476a2f"
+			"c177d909-870c-4b7e-842c-ef48540da53f" "ea3f1763-7fb9-4664-8d2f-7a910dbc6ce8"
 		)
 	)
 	(sheet
