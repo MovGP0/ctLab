@@ -364,7 +364,11 @@ def check(project, cli, tmp):
         assert net(opto, 6) == net(mcu, rxpin) == net(pull, 2 if name == "FPGA" else 1)
         assert net("PL1", 13) == net(opto, 8) == net(out_port, 3) == net(j2, 2)
         assert net("PL1", 3) == net("PL1", 11) == net(opto, 5)
-        assert net("PL1", 3) != net("PL1", 7)
+        # c’t 16/2008 p. 188 and FPGA 1.3 copper tie all six return pins.
+        if name == "FPGA":
+            assert net("PL1", 3) == net("PL1", 7) == net("U7", 9)
+        else:
+            assert net("PL1", 3) != net("PL1", 7)
         for pin in range(1, 15, 2):
             assert net("PL1", pin) == net("PL1", pin + 1)
         for pin in (7, 8, 9, 10):
@@ -538,6 +542,12 @@ def check_layouts(cli, work):
             header = placed[ref]
             assert header.startswith('"ctLab:Molex_Mini-Fit_Jr_5566-08A_')
             assert re.search(r'\(at [\d.]+ [\d.]+ -90\)', header.split('(property')[0]), ref
+        if project.stem == "FPGA":
+            rear_caps = {ref for ref, block in placed.items()
+                         if re.fullmatch(r"FPGA\.C\d+", ref) and
+                         re.search(r'\(layer "([^"]+)"', block)[1] == "B.Cu"}
+            assert rear_caps == {f"FPGA.C{i}" for i in (4, 7, 8, 9, 10, 13, 14, 15)}
+            assert '"Value" "22µ 16V Ta"' in placed["FPGA.C6"]
         if project.stem == "IO8-32":
             positions = {}
             for block in source.split("\n\t(footprint ")[1:]:
@@ -555,7 +565,7 @@ def check_layouts(cli, work):
                         "-o", out, board], check=True, stdout=subprocess.DEVNULL)
         report = json.loads(out.read_text(encoding="utf-8"))
         print(project.stem, len(report["unconnected_items"]), "unrouted connections")
-        if project.stem in {"ADA-IO", "JTAG", "DIV", "DIV-LM399"}:
+        if project.stem in {"ADA-IO", "JTAG", "DIV", "DIV-LM399", "FPGA"}:
             assert not report["unconnected_items"], (project.stem, report["unconnected_items"][:3])
         for section in ("schematic_parity", "violations"):
             assert not report[section], (project.stem, section, report[section][:3])

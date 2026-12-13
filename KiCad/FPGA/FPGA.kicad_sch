@@ -3516,10 +3516,6 @@
 		(uuid "18d636cc-2d0f-5c8c-a0e4-8c9ef5aeff75")
 	)
 	(no_connect
-		(at 450.85 194.31)
-		(uuid "241345a8-ab78-5185-9a77-85eecac1e515")
-	)
-	(no_connect
 		(at 64.77 101.6)
 		(uuid "5a334d71-0fb3-5573-8bc0-2a73ae7bda3d")
 	)
@@ -4538,6 +4534,16 @@
 			(type default)
 		)
 		(uuid "87d0d910-6737-57b4-8b55-3a953d088407")
+	)
+	(wire
+		(pts
+			(xy 450.85 194.31) (xy 457.2 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9392d729-faa3-57a7-9e75-034fcb9f1465")
 	)
 	(wire
 		(pts
@@ -6358,6 +6364,16 @@
 			(justify left bottom)
 		)
 		(uuid "560ecfc9-af7a-5d6e-af9f-c3473e038b2f")
+	)
+	(label "DGnd"
+		(at 457.2 194.31 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left bottom)
+		)
+		(uuid "bcbf8064-172a-595b-8ff6-7cab37939376")
 	)
 	(label "DVcc"
 		(at 106.68 91.44 0)

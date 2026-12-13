@@ -273,6 +273,140 @@ DIV-LM399,Net-(DIV.U6-B1),probe100mA,U6.1,R13.1,0.2,12.1935,0.375,1.79049,0.1790
 DIV-LM399,Net-(DIV.U6-B2),probe100mA,U6.5,R13.3,0.2,30.4613,0.375,4.4729,0.44729,within screen
 DIV-LM399,Net-(DIV.U6-In-),probe100mA,U7.1,U6.2,0.2,14.2601,0.375,2.09394,0.209394,within screen
 DIV-LM399,Net-(DIV.U7-S2),probe100mA,R19.1,C11.2,0.2,26.9168,0.375,3.95244,0.395244,within screen
+FPGA,/DGnd,Rslot,PL1.3,CONN4.SH,1.5,,,,,"review zone, via or arc"
+FPGA,/DVcc,Rslot,R4.1,LED3.2,1.25,,,,,"review zone, via or arc"
+FPGA,/PowerInput/DVgl+,Rslot,PL1.2,PL1.1,0.2,2.54,0.375,1.86485,0.932427,within screen
+FPGA,/V++,Rslot,PL1.5,CONN3.a1,1.35,,,,,"review zone, via or arc"
+FPGA,/V--,Rslot,PL1.9,CONN3.a4,1.25,,,,,"review zone, via or arc"
+FPGA,/VccInt,Rcore,U7.133,U5.2,0.45,,,,,"review zone, via or arc"
+FPGA,/VccoF,Rslot,C20.1,C12.1,1.3,,,,,"review zone, via or arc"
+FPGA,/DGnd,probe100mA,PL1.3,CONN4.SH,0.3,,,,,"review zone, via or arc"
+FPGA,/DVcc,probe100mA,R4.1,LED3.2,0.25,,,,,"review zone, via or arc"
+FPGA,/FPGA.LED1:Pin2,probe100mA,R2.2,LED1.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.LED3:Pin1,probe100mA,R30.2,LED3.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.PL8:Pin1,probe100mA,R37.1,R31.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.PL8:Pin2,probe100mA,R33.2,PL8.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.PL8:Pin5,probe100mA,R35.1,PL8.5,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.PL8:Pin7,probe100mA,R38.1,R32.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PA0,probe100mA,U1.37,PL6.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PA1,probe100mA,U1.36,PL6.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB0,probe100mA,R22.1,PL5.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB1,probe100mA,U1.41,PL5.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB2,probe100mA,R21.1,PL5.3,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB3,probe100mA,U1.43,PL5.4,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB4,probe100mA,U1.44,R30.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB5,probe100mA,U1.1,R33.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB6,probe100mA,R7.2,R32.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PB7,probe100mA,U1.3,R36.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PC0,probe100mA,U1.19,R3.2,0.2,36.0908,0.3,6.62441,0.662441,within screen
+FPGA,/FPGA.U1:PC1,probe100mA,U1.20,R4.2,0.2,38.4787,0.3,7.06271,0.706271,within screen
+FPGA,/FPGA.U1:PC3,probe100mA,U1.22,PL8.CP,0.2,124.73,0.3,22.894,2.2894,within screen
+FPGA,/FPGA.U1:PC4,probe100mA,U1.23,R25.1,0.2,5.85992,0.3,1.07558,0.107558,within screen
+FPGA,/FPGA.U1:PC5,probe100mA,U1.24,R24.1,0.2,5.4184,0.3,0.994539,0.0994539,within screen
+FPGA,/FPGA.U1:PC6,probe100mA,U1.25,R23.1,0.2,5.99694,0.3,1.10073,0.110073,within screen
+FPGA,/FPGA.U1:PC7,probe100mA,U1.26,R13.1,0.2,24.8231,0.3,4.55624,0.455624,within screen
+FPGA,/FPGA.U1:PD0,probe100mA,U4.6,U1.9,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PD1,probe100mA,U1.10,R6.2,0.2,11.6607,0.3,2.1403,0.21403,within screen
+FPGA,/FPGA.U1:PD2,probe100mA,U1.11,LED1.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:PD3,probe100mA,U1.12,PL6.4,0.2,14.2091,0.3,2.60807,0.260807,within screen
+FPGA,/FPGA.U1:PD5,probe100mA,U1.14,JP3.2,0.2,9.84141,0.3,1.80638,0.180638,within screen
+FPGA,/FPGA.U1:PD6,probe100mA,U1.15,JP4.2,0.2,9.01231,0.3,1.6542,0.16542,within screen
+FPGA,/FPGA.U1:PD7,probe100mA,U1.16,JP5.2,0.2,9.26061,0.3,1.69977,0.169977,within screen
+FPGA,/FPGA.U1:RESET,probe100mA,U1.4,R1.2,0.2,58.6292,0.3,10.7613,1.07613,within screen
+FPGA,/FPGA.U1:XTAL1,probe100mA,U1.8,C1.1,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U1:XTAL2,probe100mA,U1.7,C2.1,0.2,14.3533,0.3,2.63454,0.263454,within screen
+FPGA,/FPGA.U7:CCLK,probe100mA,U7.72,R24.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:DONE,probe100mA,U7.71,R13.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:PROG_B,probe100mA,U7.143,R23.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:Pin63,probe100mA,U7.63,R9.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:Pin65,probe100mA,U7.65,R25.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:Pin68,probe100mA,U7.68,R10.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:Pin69,probe100mA,U7.69,R11.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:Pin70,probe100mA,U7.70,R12.2,0.2,,,,,"review zone, via or arc"
+FPGA,/FPGA.U7:Pin73,probe100mA,U7.73,R20.2,0.2,3.90938,0.25,0.861073,0.0861073,within screen
+FPGA,/FPGA.U7:Pin74,probe100mA,U7.74,R21.2,0.2,3.34305,0.25,0.736335,0.0736335,within screen
+FPGA,/FPGA.U7:Pin77,probe100mA,U7.77,R22.2,0.2,3.60301,0.25,0.793594,0.0793594,within screen
+FPGA,/OptoBus0805/FPGA.PL2:Pin1,probe100mA,R6.1,PL2.1,0.2,,,,,"review zone, via or arc"
+FPGA,/OptoBus0805/FPGA.PL2:Pin10,probe100mA,PL3.9,PL2.10,0.2,,,,,"review zone, via or arc"
+FPGA,/OptoBus0805/FPGA.PL2:Pin7,probe100mA,PL3.8,PL2.7,0.2,,,,,"review zone, via or arc"
+FPGA,/OptoBus0805/FPGA.PL3:Pin1,probe100mA,R5.1,PL3.1,0.2,,,,,"review zone, via or arc"
+FPGA,/OptoBus0805/FPGA.U4:A,probe100mA,U4.2,PL3.3,0.2,35.6371,0.375,5.23291,0.523291,within screen
+FPGA,/OptoBus0805/FPGA.U4:C,probe100mA,U4.3,R5.2,0.2,,,,,"review zone, via or arc"
+FPGA,/PowerInput/DVgl+,probe100mA,PL1.2,PL1.1,0.2,2.54,0.375,0.372971,0.0372971,within screen
+FPGA,/Spartan/FPGA.CONN4:Pin1,probe100mA,R40.2,CONN4.1,0.2,11.9727,0.375,1.75806,0.175806,within screen
+FPGA,/Spartan/FPGA.CONN4:Pin13,probe100mA,R49.2,CONN4.13,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.CONN4:Pin14,probe100mA,R50.2,CONN4.14,0.2,16.4731,0.375,2.41889,0.241889,within screen
+FPGA,/Spartan/FPGA.CONN4:Pin2,probe100mA,R45.2,CONN4.2,0.2,10.4231,0.375,1.53051,0.153051,within screen
+FPGA,/Spartan/FPGA.CONN4:Pin3,probe100mA,R48.2,CONN4.3,0.2,12.7926,0.375,1.87844,0.187844,within screen
+FPGA,/Spartan/FPGA.LED2:Pin1,probe100mA,R19.2,LED2.1,0.2,10.4272,0.375,1.53111,0.153111,within screen
+FPGA,/Spartan/FPGA.PL7:Pin10,probe100mA,R29.2,PL7.10,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.PL7:Pin4,probe100mA,R28.2,PL7.4,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.PL7:Pin6,probe100mA,R27.2,PL7.6,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.PL7:Pin8,probe100mA,R26.2,PL7.8,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U2:OUT,probe100mA,U7.56,U2.8,0.2,38.7542,0.25,8.53592,0.853592,within screen
+FPGA,/Spartan/FPGA.U3:OUT,probe100mA,U7.55,U3.8,0.2,23.9132,0.25,5.26708,0.526708,within screen
+FPGA,/Spartan/FPGA.U7:M0,probe100mA,U7.38,R17.2,0.2,5.61154,0.25,1.23599,0.123599,within screen
+FPGA,/Spartan/FPGA.U7:M1,probe100mA,U7.37,R16.2,0.2,6.31805,0.25,1.3916,0.13916,within screen
+FPGA,/Spartan/FPGA.U7:M2,probe100mA,U7.39,R18.2,0.2,6.21577,0.25,1.36907,0.136907,within screen
+FPGA,/Spartan/FPGA.U7:Pin10,probe100mA,U7.10,CONN2.b28,0.2,50.4515,0.25,10.2346,1.02346,within screen
+FPGA,/Spartan/FPGA.U7:Pin100,probe100mA,U7.100,CONN3.a12,0.2,76.2792,0.25,14.245,1.4245,within screen
+FPGA,/Spartan/FPGA.U7:Pin102,probe100mA,U7.102,CONN2.b13,0.2,48.6635,0.25,9.84072,0.984072,within screen
+FPGA,/Spartan/FPGA.U7:Pin103,probe100mA,U7.103,CONN3.a13,0.2,73.3998,0.25,13.6107,1.36107,within screen
+FPGA,/Spartan/FPGA.U7:Pin104,probe100mA,U7.104,CONN2.b14,0.2,46.284,0.25,9.31663,0.931663,within screen
+FPGA,/Spartan/FPGA.U7:Pin105,probe100mA,U7.105,CONN3.a14,0.2,71.0204,0.25,13.0866,1.30866,within screen
+FPGA,/Spartan/FPGA.U7:Pin107,probe100mA,U7.107,CONN2.b15,0.2,43.4046,0.25,8.68241,0.868241,within screen
+FPGA,/Spartan/FPGA.U7:Pin108,probe100mA,U7.108,CONN3.a15,0.2,68.7722,0.25,12.5915,1.25915,within screen
+FPGA,/Spartan/FPGA.U7:Pin11,probe100mA,U7.11,CONN3.a28,0.2,78.0434,0.25,14.6335,1.46335,within screen
+FPGA,/Spartan/FPGA.U7:Pin112,probe100mA,U7.112,CONN2.b16,0.2,40.2195,0.25,7.98086,0.798086,within screen
+FPGA,/Spartan/FPGA.U7:Pin113,probe100mA,U7.113,CONN3.a16,0.2,65.8266,0.25,11.9427,1.19427,within screen
+FPGA,/Spartan/FPGA.U7:Pin118,probe100mA,U7.118,CONN2.b17,0.2,40.41,0.25,8.02283,0.802283,within screen
+FPGA,/Spartan/FPGA.U7:Pin119,probe100mA,U7.119,CONN3.a17,0.2,66.0171,0.25,11.9846,1.19846,within screen
+FPGA,/Spartan/FPGA.U7:Pin12,probe100mA,U7.12,CONN2.b29,0.2,53.7832,0.25,10.9684,1.09684,within screen
+FPGA,/Spartan/FPGA.U7:Pin122,probe100mA,U7.122,CONN2.b18,0.2,40.1863,0.25,7.97356,0.797356,within screen
+FPGA,/Spartan/FPGA.U7:Pin123,probe100mA,U7.123,CONN3.a18,0.2,65.7934,0.25,11.9354,1.19354,within screen
+FPGA,/Spartan/FPGA.U7:Pin124,probe100mA,U7.124,CONN2.b19,0.2,39.5484,0.25,7.83306,0.783306,within screen
+FPGA,/Spartan/FPGA.U7:Pin125,probe100mA,U7.125,CONN3.a19,0.2,65.1555,0.25,11.7949,1.17949,within screen
+FPGA,/Spartan/FPGA.U7:Pin127,probe100mA,U7.127,CONN2.b20,0.2,39.1177,0.25,7.73818,0.773818,within screen
+FPGA,/Spartan/FPGA.U7:Pin128,probe100mA,U7.128,CONN3.a20,0.2,64.7248,0.25,11.7,1.17,within screen
+FPGA,/Spartan/FPGA.U7:Pin129,probe100mA,U7.129,CONN2.b21,0.2,38.4798,0.25,7.59768,0.759768,within screen
+FPGA,/Spartan/FPGA.U7:Pin13,probe100mA,U7.13,CONN3.a29,0.2,81.3751,0.25,15.3674,1.53674,within screen
+FPGA,/Spartan/FPGA.U7:Pin130,probe100mA,U7.130,CONN3.a21,0.2,64.0869,0.25,11.5595,1.15595,within screen
+FPGA,/Spartan/FPGA.U7:Pin131,probe100mA,U7.131,CONN2.b22,0.2,38.1873,0.25,7.53327,0.753327,within screen
+FPGA,/Spartan/FPGA.U7:Pin132,probe100mA,U7.132,CONN3.a22,0.2,64.4323,0.25,11.6356,1.16356,within screen
+FPGA,/Spartan/FPGA.U7:Pin14,probe100mA,U7.14,CONN2.b30,0.2,57.1149,0.25,11.7022,1.17022,within screen
+FPGA,/Spartan/FPGA.U7:Pin140,probe100mA,U7.140,CONN2.b25,0.2,39.4797,0.25,7.81792,0.781792,within screen
+FPGA,/Spartan/FPGA.U7:Pin141,probe100mA,U7.141,CONN3.a25,0.2,65.7247,0.25,11.9202,1.19202,within screen
+FPGA,/Spartan/FPGA.U7:Pin15,probe100mA,U7.15,CONN3.a30,0.2,84.7068,0.25,16.1012,1.61012,within screen
+FPGA,/Spartan/FPGA.U7:Pin17,probe100mA,U7.17,CONN2.b31,0.2,60.9466,0.25,12.5462,1.25462,within screen
+FPGA,/Spartan/FPGA.U7:Pin18,probe100mA,U7.18,CONN3.a31,0.2,88.5385,0.25,16.9452,1.69452,within screen
+FPGA,/Spartan/FPGA.U7:Pin20,probe100mA,U7.20,CONN2.b32,0.2,64.7783,0.25,13.3901,1.33901,within screen
+FPGA,/Spartan/FPGA.U7:Pin21,probe100mA,U7.21,CONN3.a32,0.2,92.3702,0.25,17.7891,1.77891,within screen
+FPGA,/Spartan/FPGA.U7:Pin44,probe100mA,U7.44,R19.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin5,probe100mA,U7.5,CONN2.b26,0.2,46.5062,0.25,9.36556,0.936556,within screen
+FPGA,/Spartan/FPGA.U7:Pin6,probe100mA,U7.6,CONN3.a26,0.2,73.3945,0.25,13.6096,1.36096,within screen
+FPGA,/Spartan/FPGA.U7:Pin7,probe100mA,U7.7,CONN2.b27,0.2,48.2363,0.25,9.74663,0.974663,within screen
+FPGA,/Spartan/FPGA.U7:Pin8,probe100mA,U7.8,CONN3.a27,0.2,75.1098,0.25,13.9874,1.39874,within screen
+FPGA,/Spartan/FPGA.U7:Pin85,probe100mA,U7.85,R50.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin86,probe100mA,U7.86,R48.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin87,probe100mA,U7.87,R49.1,0.2,107.52,0.25,19.99,1.999,within screen
+FPGA,/Spartan/FPGA.U7:Pin89,probe100mA,U7.89,R46.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin90,probe100mA,U7.90,R47.1,0.2,103.86,0.25,19.2369,1.92369,within screen
+FPGA,/Spartan/FPGA.U7:Pin92,probe100mA,U7.92,R44.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin93,probe100mA,U7.93,R45.1,0.2,100.184,0.25,18.4814,1.84814,within screen
+FPGA,/Spartan/FPGA.U7:Pin95,probe100mA,U7.95,R42.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin96,probe100mA,U7.96,R43.1,0.2,96.5286,0.25,17.7288,1.77288,within screen
+FPGA,/Spartan/FPGA.U7:Pin97,probe100mA,U7.97,R40.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:Pin98,probe100mA,U7.98,R41.1,0.2,93.8744,0.25,17.16,1.716,within screen
+FPGA,/Spartan/FPGA.U7:Pin99,probe100mA,U7.99,CONN2.b12,0.2,51.5429,0.25,10.4749,1.04749,within screen
+FPGA,/Spartan/FPGA.U7:TCK,probe100mA,U7.110,R27.1,0.2,4.31584,0.25,0.950598,0.0950598,within screen
+FPGA,/Spartan/FPGA.U7:TDI,probe100mA,U7.144,R29.1,0.2,,,,,"review zone, via or arc"
+FPGA,/Spartan/FPGA.U7:TDO,probe100mA,U7.109,R26.1,0.2,2.09924,0.25,0.462375,0.0462375,within screen
+FPGA,/Spartan/FPGA.U7:TMS,probe100mA,U7.111,R28.1,0.2,6.5785,0.25,1.44897,0.144897,within screen
+FPGA,/V++,probe100mA,PL1.5,CONN3.a1,0.3,,,,,"review zone, via or arc"
+FPGA,/V--,probe100mA,PL1.9,CONN3.a4,0.25,,,,,"review zone, via or arc"
+FPGA,/VccAux,probe100mA,U7.48,C17.1,0.2,,,,,"review zone, via or arc"
+FPGA,/VccInt,probe100mA,U7.133,U5.2,0.2,,,,,"review zone, via or arc"
+FPGA,/VccoF,probe100mA,C20.1,C12.1,0.3,,,,,"review zone, via or arc"
 JTAG,/DGnd,Rcard,PL9.13,CONN5.25,0.2,,,,,"review zone, via or arc"
 JTAG,/DVcc,Rcard,U9.14,C22.1,0.2,36.274,0.625,1.59793,0.0798966,within screen
 JTAG,/DGnd,probe100mA,PL9.13,CONN5.25,0.2,,,,,"review zone, via or arc"

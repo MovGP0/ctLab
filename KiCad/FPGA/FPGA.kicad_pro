@@ -260,7 +260,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_to_pin|825500|863600|9b5ce718-387e-5852-aa96-4977e1f02a4d|d93a00e5-d8e2-5fca-ae5c-7b71aa70eb5f|/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db|/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db|/02eee72b-173d-5ea0-95ae-e9b397f38aab/00d86e53-c801-52fa-9e6f-df9b478d59db",
+        "FPGA PL1 pins 7 and 8 join DGnd per c’t 16/2008 p. 188. Both flags mark the same input return on this board."
+      ]
+    ],
     "meta": {
       "version": 0
     },

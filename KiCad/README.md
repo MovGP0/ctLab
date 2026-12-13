@@ -4,7 +4,7 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md), [JTAG](JTAG/README.md) and the [shared DIV board](DIV/README.md) have complete connections. The remaining 19 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
+The routing drafts follow the article images and corresponding copper plots. [ADA-IO](ADA-IO/README.md), [JTAG](JTAG/README.md) the [shared DIV board](DIV/README.md) and [FPGA](FPGA/README.md) have complete connections. The remaining 18 boards are placement drafts. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |
@@ -36,7 +36,7 @@ Keep the local rules with [DDS](DDS/README.md) and [PS3-2](PS3-2/README.md). The
 
 ## Shared modules
 
-The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ACV, ADA-IO, DDS, EDL, both DCG hosts and both DIV projects. FPGA shares the supply input and uses an [0805 Opto-Bus](FPGA/OptoBus0805.kicad_sch). The parent sheets connect the local rails and UART signals. The power sheet keeps AGnd and DGnd separate.
+The [14-pin supply input](shared/PowerInput.kicad_sch) and [Opto-Bus receiver, transmitter and return jumpers](shared/OptoBus.kicad_sch) are shared by ACV, ADA-IO, DDS, EDL, both DCG hosts and both DIV projects. FPGA shares the supply input and uses an [0805 Opto-Bus](FPGA/OptoBus0805.kicad_sch). The parent sheets connect the local rails and UART signals. The power sheet exposes AGnd and DGnd separately. FPGA joins them at PL1 per the article.
 
 Open shared sheets through a board project so KiCad selects the correct instance references. For example, the transmitter resistor is `ADAIO.R1` on ADA-IO and `DIV.R2` on DIV. Check each affected project after changing common circuitry.
 
