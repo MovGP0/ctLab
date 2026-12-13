@@ -4,6 +4,8 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. All 23 board projects have **unrouted placement drafts**. The connector overview has no physical board. Check the project notes and mechanical drawings before routing or ordering parts.
 
+Before routing, consult the [RSpice current, loss and width estimates](trace-widths/README.md) and the [FPGA expansion connector warning](FPGA/README.md).
+
 | Function | Projects |
 | --- | --- |
 | Host and power | [IFP](IFP/IFP.kicad_pro), [PS3-2](PS3-2/PS3-2.kicad_pro) |

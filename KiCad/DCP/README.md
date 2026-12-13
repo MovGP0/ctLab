@@ -2,6 +2,8 @@
 
 Source: c’t 20/2007 pp. 199–200, circuit and parts list. PL1 carries the regulated rails to DCG. PL6 carries collector, base, emitter, power return, SCL, SDA, PB2 and PB3 in that order. The pass transistor's return stays separate from AGnd on DCP. The unused C12 location is DNP.
 
+See the [charging current and layout review](trace-current.md) for the transformer, FS2, RB3 and reservoir loop at 2 A output.
+
 ## Voltage limits
 
 For a reservoir charged at the crest of a sinusoidal secondary, use Vpeak ≈ √2 × Vrms as a first check. Ignoring diode drops gives an upper estimate at a specified RMS voltage. The +10% column assumes proportional voltage scaling. Transformer regulation and transients require additional checking.
