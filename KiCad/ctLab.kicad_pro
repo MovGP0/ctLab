@@ -469,6 +469,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -516,8 +517,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -649,53 +650,13 @@
         "uuid": "207e0f0e-27e8-440d-b34e-edbac4dab547"
       }
     ],
-    "used_designators": "IO8.R1,IO8.R10-11,IO8.R13-20,JP1-2,R1-4,R6-14,IC1-5,IFP.C14-15,IFP.C19,TRMSC.U2,TRMSC.U4,TRMSC.U6,J1-6,DIV.Q1-2,RV1-2,EDL.LQ4-7,DIV.C1-4,DIV.C6,DIV.C8,DIV.C10-12,DIV.C17,#PWR10,#PWR15,#PWR163,#PWR176-401,EDL.LED1,TRMSC.C1-2,TRMSC.C12,IFP.U6,IFP.U8,DIV.HV1,TRMSC.JP1,TRMSC.JP3,EDL.R1-51,EDL.R53-69,TRMSC.PL5,TRMSC.R5,TRMSC.R7,TRMSC.R11-12,TRMSC.R16-17,TRMSC.D4,EDL.D1-4,EDL.PL1-7,EDL.PL9-11,EDL.C1-24,EDL.XTAL1,U2-6,EDL.U2a1,EDL.U1,EDL.U4,EDL.U6-10,EDL.U12-13,EDL.JP1-5,EDL.Z1-3,EDL.L1-2,EDL.Q1-7,L1-2,IFP.JP4,IO8.JB1,C1-3,IO8.C7-13,DIV.PL1-3,DIV.PL6-9,DIV.U2-3,DIV.U6-7,DIV.U9,DIV.SW1-6,DIV.SW8,DIV.R1-3,DIV.R5-7,DIV.R13-14,DIV.R16,DIV.R19-20,DIV.R24,DIV.R28,DIV.R33-39,DIV.D1-4,DIV.FS1,DIV.M1,DIV.L1,DIV.XTAL1,DIV.JP1-5",
+    "used_designators": "ACV.PL3,ACV.PL4,ACV.PL6,ACV.PL9,AD16.CONN1,ADAIO.CONN1,ADAIO.CONN2,ADAIO.CONN3,ADAIO.PL1,ADAIO.PL2,ADAIO.PL3,ADAIO.PL5,ADC192.PL1,ADC192.PL2,DA12.CONN1,DCG.PL1,DCG.PL2,DCG.PL3,DCG.PL6,DCP.PL1,DCP.PL6,DDS.PL1,DDS.PL2,DDS.PL3,DIV.M1,DIV.PL1,DIV.PL2,DIV.PL3,DIV.PL7,EDL.PL2,EDL.PL3,FPGA.PL3,FPGA.PL7,IFP.PL1,IFP.PL2,IO8.CONN1,IO8.PL1,IO8.PL2,JTAG.PL9,OUT8.PL9,PM8.PL1,PS3.PL1,PS3.PL2,SSR8.PL9,TRMSC.PL1,TRMSC.PL2",
     "variants": []
   },
   "sheets": [
     [
       "207e0f0e-27e8-440d-b34e-edbac4dab547",
       "ctLab"
-    ],
-    [
-      "b26a7a65-419a-400a-bfe0-54512c656443",
-      "IFP (Interface and Power Supply)"
-    ],
-    [
-      "74cd5943-633e-4121-8061-803d69c0160f",
-      "DCG (Direct Current Generator)"
-    ],
-    [
-      "7860bb0e-85fa-4be5-a246-ac3340316da3",
-      "ADA-IO (Analog Digital Analog IO)"
-    ],
-    [
-      "0e02d684-fc57-4fd8-a14c-3c96e9a11916",
-      "PM8"
-    ],
-    [
-      "58de1d65-1343-42b9-9c66-a65c14315b87",
-      "DDS (Digital Signal-Generator)"
-    ],
-    [
-      "2e98da57-78c6-425d-95a4-616e4b2363c1",
-      "TRMSC (True Root-Mean-Square Converter)"
-    ],
-    [
-      "d86b406a-f2c4-4ea0-9f6b-c2be17bd6747",
-      "EDL (Elektronische Last)"
-    ],
-    [
-      "8189cb1f-2262-42b2-9394-86a52ce00fd0",
-      "IO8-32"
-    ],
-    [
-      "f23380ff-f64d-42a7-8850-02f89699e91e",
-      "DIV (Digital Voltmeter)"
-    ],
-    [
-      "3848333b-38a1-4fa9-b820-082fe91b36ee",
-      "ADC192"
     ]
   ],
   "text_variables": {},

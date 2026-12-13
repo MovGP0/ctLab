@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ctLab") (type "KiCad") (uri "${KIPRJMOD}/ctLab.kicad_sym") (options "") (descr "ctLab project library"))
+)

@@ -1,0 +1,130 @@
+(footprint "ISA-A-H2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Isabellenhuette A-H2 F1-K2, 27.5 mm current terminals. Unused inner voltage terminals S1/S2.")
+	(property "Reference" "REF**"
+		(at 13.75 -4.65 0)
+		(layer "F.SilkS")
+		(uuid "10910115-f5f3-4198-8134-991f640f80d8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ISA-A-H2"
+		(at 13.75 3.55 0)
+		(layer "F.Fab")
+		(uuid "6ac6fb55-d49b-4573-ac96-e4d7f01f25d3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "50f77a8a-857d-49e1-9d22-aaab7c3d7e29")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "85ba3b0d-eb22-481b-a72e-1b2eeedf2a8b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -5.55 -3.35)
+		(end 33.05 2.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "1c99d18a-b7e1-4351-ba38-44583d3250ce")
+	)
+	(fp_circle
+		(center 0 -3.37)
+		(end 0.2 -3.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "65ea0fa5-c6fa-44a6-bcc5-a917ef75f6d0")
+	)
+	(fp_rect
+		(start -5.85 -3.65)
+		(end 33.35 2.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "52c53486-67e7-4bd1-9cfc-bf1f48576b59")
+	)
+	(fp_rect
+		(start -5.25 -3.05)
+		(end 32.75 1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a3548c48-5b9e-468c-b678-fd4be7cee891")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 3.1 3.1)
+		(drill 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1cab09f7-584e-407e-a558-71378b19f5ef")
+	)
+	(pad "2" thru_hole circle
+		(at 27.5 0)
+		(size 3.1 3.1)
+		(drill 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "baba7908-3c40-43c7-9b51-5f1bb0b1fdbf")
+	)
+	(pad "S1" thru_hole circle
+		(at 5 0)
+		(size 3.1 3.1)
+		(drill 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "712428c2-4833-4493-aa67-9907d16fb1b5")
+	)
+	(pad "S2" thru_hole circle
+		(at 22.5 0)
+		(size 3.1 3.1)
+		(drill 1.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "709d56c5-5062-45bb-adb6-fa27f023941c")
+	)
+	(embedded_fonts no)
+)

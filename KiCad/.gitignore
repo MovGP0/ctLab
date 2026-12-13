@@ -4,3 +4,6 @@
 
 # backup folder
 **/*-backups/
+
+# Per-user KiCad view and session settings
+*.kicad_prl
