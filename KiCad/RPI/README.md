@@ -105,6 +105,8 @@ The 22 traces run directly from J8 to PL4 with no signal vias or buffers. They a
 
 ## Module revisions
 
+See the [comparison of isolated modules with integrated filters](Supply-options.md) before committing to a PCB batch. The current board and BOM use the original Hi-Link circuit.
+
 The design uses the solder-in [Hi-Link HLK-30M05](https://www.hlktech.com/en/Goods-332.html), 5 V, 6 A, 30 W. The [manufacturer V1.6 PDF](../../datasheets/HLK-30M05.pdf) describes the GaN series on printed page 1. The filter follows pages 6–7. The footprint uses the page 9 drawing, translated from bottom view and checked against the top view.
 
 **Confirm the exact module with the supplier before ordering.** The [older distributor V1.0 PDF](../../datasheets/HLK-30M05-legacy.pdf) gives inconsistent case dimensions and calls the positive pin 4 in its table. V1.6 calls it 6. The PCB uses **3 negative, 6 positive**. With pin 1 as origin, top view, the other holes are 2 at (0, 5.08), 3 at (51, −17.78) and 6 at (51, −10.16) mm. The assumed case is 57.5 × 33.5 × 23.8 mm. Check a physical sample against the drill pattern and polarity. Manufacturer tolerances exceed the spare drill clearance. Do not substitute by model string alone.

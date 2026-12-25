@@ -1,0 +1,5 @@
+﻿Supplier,Part or drawing,Qty,Unit,Description,Unit EUR net,Line EUR net,Basis,Source URL,Assembly,Reference,Group,Notes
+Fischer Elektronik,84 HP,2,pc,Threaded strips M2.5,7.00,14.00,RFQ,https://www.fischerelektronik.de/fileadmin/fischertemplates/download/Katalog/cases.pdf#page=148,3U rack,Rail inserts,3U rack,Omit if included in kit.
+Fischer Elektronik,EGTO 384 240 ML reference,1,kit,84 HP 160 mm Eurocard subrack,195.00,195.00,RFQ,https://www.fischerelektronik.de/fileadmin/fischertemplates/download/Katalog/cases.pdf#page=148,3U rack,3U chassis,3U rack,Assumes supplied as kit. Request exact panel and guide drawings.
+Fischer Elektronik,Match subrack,2,pc,160 mm guides for 1.6 mm card,3.80,7.60,RFQ,https://www.fischerelektronik.de/fileadmin/fischertemplates/download/Katalog/cases.pdf#page=148,3U rack,Guide pair,3U rack,One top and one bottom.
+Reichelt,M6 mounting kit,4,set,M6 x 16 screw washer and cage nut,1.20,4.80,Allowance,https://www.reichelt.de/de/de/shop/produkt/19_rack_montage_set_20_stueck-179715,3U rack,Cabinet mounting,3U rack,Four sets consumed. Check pack size and length.

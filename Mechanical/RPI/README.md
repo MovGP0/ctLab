@@ -34,6 +34,8 @@ Fit each insert from behind the metal **before** fitting the PCB. The two tabs s
 
 ## Files for the shop
 
+See the [shopping list and supplier comparison](Ordering/README.md) for a Pi 5 with the flat Waveshare panel, the [laser cutting inquiry](Ordering/Panels-quote.zip) and separate bare PCB quote files for all three projects.
+
 | Module | Laser cut | Mark only, **do not cut** | Other parts |
 | --- | --- | --- | --- |
 | RPI | [RPI-Panel.dxf](RPI-Panel.dxf) | Leave blank | Machine and tap two [aluminium blocks](Block.step) |

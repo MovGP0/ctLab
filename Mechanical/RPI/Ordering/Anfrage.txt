@@ -1,0 +1,42 @@
+Angebotsanfrage für zwei Frontplatten · 3 HE, je 10 TE
+
+Guten Tag,
+
+bitte bieten Sie mir einen Prototypensatz aus zwei flachen Frontplatten an.
+Es handelt sich um eine Anfrage zur Machbarkeit und zum Preis. Eine
+Fertigungsfreigabe erfolgt gesondert.
+
+Je 1 Stück RPI-Panel.dxf und EFP-Panel.dxf aus dem Ordner CUT
+Aluminium EN AW-5754 (AlMg3), vorzugsweise H22, 2,50 mm dick
+Fertigmaß je Platte 50,50 × 128,40 mm
+
+Bitte laserschneiden und beidseitig schonend entgraten. Die Vorderseite
+ist Sichtfläche. Bitte naturfarbenes Eloxieren beider Platten als eigene
+Position ausweisen. Eventuelle Kontaktflächen stimmen wir vor Freigabe ab.
+
+Die DXF-Dateien zeigen die Vorderseite in mm, Maßstab 1:1, Nullpunkt links
+unten. Die Konturen geben das Fertigmaß an. Bitte die Schnittfuge selbst
+kompensieren. RPI hat 10 und EFP 13 geschlossene Schnittkonturen einschließlich
+der Außenkontur.
+
+Die RPI-Platte bleibt komplett unbeschriftet. Bitte für EFP optional eine
+dunkle Markierung PUSH / SET anbieten. Die Datei in MARK_ONLY enthält
+ausschließlich die Markierung. Auf keinen Fall durchschneiden oder separat
+zentrieren. Den Nullpunkt der EFP-Platte beibehalten.
+
+Bitte prüfen Sie besonders die folgenden Stege.
+– Beide Platten haben je vier Langlöcher 5,90 × 3,30 mm mit 1,35 mm
+  Reststeg zur oberen bzw. unteren Außenkante.
+– Bei EFP verbleiben links und rechts zwischen Fenster und den oberen
+  Ø3,40-mm-Bohrungen bei Y = 109,12 mm je 1,23 mm Material.
+
+Können Sie diese Stellen ohne Verzug oder Einbrand fertigen? Welches
+Toleranzfeld erreichen Sie nach dem Entgraten und Eloxieren für Breite,
+Fenster und Lochpositionen? Sind ±0,10 mm möglich? Die Platten haben
+nominal 0,30 mm Abstand, die Einsätze umlaufend 0,25 mm Spiel pro Seite.
+Bitte Änderungen vorab abstimmen und keine Konturen verschieben.
+
+Bitte nennen Sie Mindestauftragswert, Rüstkosten, Einzelpreise, Lieferzeit
+und Versandkosten sowie eventuelle Zuschläge für die schmalen Stege.
+
+Vielen Dank und freundliche Grüße
