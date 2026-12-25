@@ -1,0 +1,21 @@
+﻿Assembly,Group,Reference,Description,Part or drawing,Qty,Unit,Supplier,Source URL,Unit EUR net,Line EUR net,Basis,Notes
+EFP-C6,EFP,EFPC6.C1,10µ 10V,1206ZC106KAT2A,1,pc,DigiKey DE,https://www.digikey.de/en/products/detail/kyocera-avx/1206ZC106KAT2A/2345265,0.46,0.46,Listing,Kyocera AVX alternative. X7R 1206.
+EFP-C6,EFP,EFPC6.D1,SS34,SS34-E3/57T,1,pc,DigiKey DE,https://www.digikey.de/en/products/detail/vishay-general-semiconductor-diodes-division/SS34-E3-57T/1091684,0.87,0.87,Listing,SMC
+EFP-C6,EFP,EFPC6.PL1,EFP / UART,B4B-XH-A,1,pc,DigiKey DE,https://www.digikey.de/de/products/detail/jst-sales-america-inc/B4B-XH-A/1651047,0.15,0.15,Listing,Mount on rear.
+EFP-C6,EFP,EFPC6.R1-EFPC6.R3,10k,CRCW120610K0FKEA,3,pc,DigiKey DE,https://www.digikey.de/de/products/detail/vishay-dale/CRCW120610K0FKEA/1181874,0.10,0.30,Allowance,1% 1206
+EFP-C6,EFP,EFPC6.SW1,EC11E push,EC11E15244G1,1,pc,DigiKey DE,https://www.digikey.de/de/products/detail/alps-alpine/EC11E15244G1/21721550,4.21,4.21,Listing,20 mm flat shaft. Push travel 0.5 mm.
+EFP-C6,EFP,EFPC6.U1,ESP32-C6-LCD-1.47-M,ESP32-C6-LCD-1.47-M,1,pc,Waveshare,https://www.waveshare.com/product/esp32-c6-lcd-1.47.htm,11.69,11.69,Listing,Header version. USD 12.99 at 0.90 EUR/USD. Confirm header height.
+EFP-C6,EFP,EFPC6.U1 socket,Female socket,SSW-109-01-G-S,2,pc,DigiKey DE,https://www.digikey.de/en/products/result?keywords=SSW-109-01-G-S,2.50,5.00,Allowance,Measure mated height before cutting sleeves.
+EFP-C6,EFP,EFPC6.PCB,Bare PCB 2 layers 35 um 1.6 mm FR4,EFP-C6.kicad_pcb,1,pc,Eurocircuits,https://www.eurocircuits.com/,9.00,9.00,RFQ,Single-board allocation. Safety review required before quote.
+EFP-C6,Metalwork,EFP Faceplate,AlMg3 EN AW-5754 2.5 mm laser cut,EFP-Panel.dxf,1,pc,Laserteile4you,https://www.laserteile4you.de/materialien/aluminium/,17.50,17.50,RFQ,Half of a joint batch allowance. Confirm separate pricing if ordered alone. Deburr both sides. No kerf offset in file.
+EFP-C6,Metalwork,EFP Legend,Finish and mark after cutting,EFP-Marking-only.dxf,1,lot,Panel shop,https://www.schaeffer-ag.de/,10.00,10.00,RFQ,Half of a joint batch allowance. Confirm separate pricing if ordered alone. Clear anodize and dark print or laser marking. Ask fabricator.
+EFP-C6,Metalwork,Knob,Recessed push knob black PA12,Knob-C6.step,1,pc,Protolabs Network,https://www.hubs.com/3d-printing/,12.00,12.00,RFQ,Finish bore for bonded fit. Allow for adhesive.
+EFP-C6,Hardware,TFT spacer 1-4,Turned female-female spacer,M3 x 13.6 mm,4,pc,Protolabs Network,https://www.hubs.com/cnc-machining/,2.00,8.00,RFQ,Adjust for measured stack. Check thread depths.
+EFP-C6,Hardware,TFT front,Cross recess pan head,M3 x 8,4,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws/265965-SIP-M3-8-A4-R360,0.22,0.88,Allowance,Size reference. Finish may vary.
+EFP-C6,Hardware,TFT rear,Cross recess pan head,M3 x 6,4,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws/174832-SIP-M3-6-A2-BL,0.20,0.80,Allowance,Size reference. Finish may vary.
+EFP-C6,Hardware,EFP rail screws,Cross recess pan head,M2.5 x 8,4,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws/265803-SIP-M2-5-8-A2-R360,0.25,1.00,Allowance,Match rail thread and depth before order.
+EFP-C6,Hardware,EFP insert,Black PA12 SLS printed surround,Insert-EFP-C6.stl,1,pc,Protolabs Network,https://www.hubs.com/3d-printing/,12.00,12.00,RFQ,Print one insert for the selected module. Check final dimensions.
+EFP-C6,Hardware,EFP insert screws,Cross recess pan head,M2.5 x 8,2,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws/265803-SIP-M2-5-8-A2-R360,0.25,0.50,Allowance,Retain the rear tabs.
+EFP-C6,Hardware,EFP insert nuts,Insulating hardware,M2.5 nylon nut,2,pc,Essentra Components,https://www.essentracomponents.com/en-gb/s/fasteners,0.12,0.24,Allowance,Check 2 mm nut thickness and thread engagement.
+EFP-C6,Hardware,LCD fixing,Cross recess pan head,M2 x 12,4,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws,0.25,1.00,Allowance,Check boss depth before tightening.
+EFP-C6,Hardware,LCD sleeve,Insulating sleeve,OD 3.2 ID 2.2 x 8.5 mm,4,pc,Essentra Components,https://www.essentracomponents.com/en-gb/s/fasteners,0.40,1.60,Allowance,Cut to suit mated socket height less 2.5 mm.

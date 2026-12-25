@@ -1,0 +1,7 @@
+"References","Value","Qty","Part or series","Additional sockets","Footprint","Datasheet"
+"EFPC6.C1","10µ 10V","1","","","Capacitor_SMD:C_1206_3216Metric","https://www.vishay.com/docs/45199/vjcommercialseries.pdf"
+"EFPC6.D1","SS34","1","SS34","","Diode_SMD:D_SMC","https://www.vishay.com/docs/88751/ss32.pdf"
+"EFPC6.PL1","EFP / UART","1","B4B-XH-A","","Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf"
+"EFPC6.R1-EFPC6.R3","10k","3","","","Resistor_SMD:R_1206_3216Metric","https://www.vishay.com/docs/20008/dcrcw.pdf"
+"EFPC6.SW1","EC11E push","1","","","ctLab:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm","https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf"
+"EFPC6.U1","ESP32-C6-LCD-1.47-M","1","ESP32-C6-LCD-1.47-M","2 x SSW-109-01-G-S","ctLab:Waveshare_ESP32_C6_LCD_147","https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf"

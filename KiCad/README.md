@@ -4,10 +4,11 @@ Open [ctLab.kicad_pro](ctLab.kicad_pro) for the example harness. Each group show
 
 Open the project inside the corresponding board directory for its schematic, BOM and PCB. For example, [DIV/DIV.kicad_pro](DIV/DIV.kicad_pro) opens the voltmeter. The connector overview has no physical board. Check the project notes and mechanical drawings before ordering parts.
 
-All 23 layout files have routed copper. DIV and DIV-LM399 are two assemblies of the same layout. The article drawings and Heise copper plots guide the placement, layer choices and trace paths. Where footprints or pin positions differ, the routing uses new paths and vias. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
+All 26 layout files have routed copper. DIV and DIV-LM399 are two assemblies of the same layout. The new [Pi 3B / 3B+ / 4B / 5 carrier](RPI/README.md) and two ESP32 panels ([Feather](EFP/README.md) and [Waveshare](EFP-C6/README.md)) are original designs. For the historical boards, article drawings and Heise copper plots guide the placement, layer choices and trace paths. Where footprints or pin positions differ, the routing uses new paths and vias. None has fabrication approval. See the [advisory width warnings](trace-widths/README.md) and [FPGA expansion connector warning](FPGA/README.md).
 
 | Function | Projects |
 | --- | --- |
+| Pi host and optional panel | [RPI](RPI/RPI.kicad_pro), [EFP](EFP/EFP.kicad_pro) or [EFP-C6](EFP-C6/EFP-C6.kicad_pro). Use PS3-2 for card supplies. The example harness retains IFP. |
 | Host and power | [IFP](IFP/IFP.kicad_pro), [PS3-2](PS3-2/PS3-2.kicad_pro) |
 | Panel and backplane | [PM8](PM8/PM8.kicad_pro), [ADA-IO](ADA-IO/ADA-IO.kicad_pro) |
 | Expansion cards | [IO8-32](IO8-32/IO8-32.kicad_pro), [AD16-8](AD16-8/AD16-8.kicad_pro), [DA12-8](DA12-8/DA12-8.kicad_pro), [OUT8](OUT8/OUT8.kicad_pro), [SSR8](SSR8/SSR8.kicad_pro) |
@@ -18,21 +19,21 @@ All 23 layout files have routed copper. DIV and DIV-LM399 are two assemblies of 
 
 ## Placement and assembly
 
-The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. Most footprint placements use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,708 board footprints. The additional ACV-MANUAL selector is wired off-board.
+The [Heise archive](https://ftp.heise.de/ct/projekte/ctlabsvn.zip) supplies the assembly drawings and copper plots. Most footprint placements use a 5 mil (0.127 mm) grid relative to the upper left of each outline. Metric pad positions follow the footprint drawings. Larger replacement parts, terminal pitch and courtyards required changes from the original illustrations. These files contain 1,741 board footprints. The additional ACV-MANUAL selector is wired off-board.
 
 | Outline in mm | Boards |
 | --- | --- |
-| 160 × 100 | ACV, ACV-MANUAL, ADA-IO, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, PS3-2 |
+| 160 × 100 | ACV, ACV-MANUAL, ADA-IO, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, PS3-2, RPI (notched) |
 | 100 × 64.9 | AD16-8, DA12-8, IO8-32 |
 | 100 × 79.7 | OUT8, SSR8 |
 | 73 × 100 | [ADC192](ADC192/README.md) and [TRMSC](TRMSC/README.md) both have an upper left corner cutout |
-| 43.18 × 100 | PM8 |
+| 43.18 × 100 | EFP, EFP-C6, PM8 |
 | 30.48 × 33.02 | DCG-FIX |
 | 58.3 × 64 | JTAG |
 
 The 3D viewer can leave a footprint empty when the selected assembly marks it DNP. Examples include the [optional DIV.R13 offset adjustment](DIV/README.md) and [DCG.Q12 when using DCP](DCG/README.md). [DCG-FIX](DCG-FIX/README.md) has two underside headers and needs a wire to host U6 pin 2. See [PM8](PM8/README.md) for the separate Enter button position and [ADA-IO](ADA-IO/README.md) for the DIN connector profiles.
 
-Keep the local rules with [DDS](DDS/README.md) and [PS3-2](PS3-2/README.md). They cover the pad spacing within DDS.U7 and three mutually exclusive transformer pairs, respectively. Placement checks do not establish panel or heatsink fit, electrical isolation, thermal performance or suitability for fabrication. IFP, PS3-2, SSR8 and DCP need separate mains and protection review.
+Keep the local rules with [DDS](DDS/README.md) and [PS3-2](PS3-2/README.md). They cover the pad spacing within DDS.U7 and three mutually exclusive transformer pairs, respectively. Placement checks do not establish panel or heatsink fit, electrical isolation, thermal performance or suitability for fabrication. RPI, IFP, PS3-2, SSR8 and DCP need separate mains and protection review.
 
 ## Shared modules
 

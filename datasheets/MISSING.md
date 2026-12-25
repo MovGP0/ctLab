@@ -1,6 +1,6 @@
 # Manual retrieval
 
-All 146 source addresses have a local part, series or drawing reference. Two original documents would still help with qualification.
+All 159 source addresses have a local part, series or drawing reference. Two original documents would still help with qualification.
 
 ## HARTING 09022646825222 electrical data
 

@@ -1287,6 +1287,32 @@ EDL,Net-(EDL.JP2-A),probe100mA,PL3.9,PL2.10,0.2,30.6755,0.375,4.50435,0.450435,w
 EDL,Net-(EDL.PL3-Pin_1),probe100mA,R3.1,PL3.1,0.2,8.29484,0.375,1.218,0.1218,within screen
 EDL,Net-(EDL.PL3-Pin_3),probe100mA,U1.2,PL3.3,0.2,32.3153,0.375,4.74513,0.474513,within screen
 EDL,Net-(EDL.U1-C),probe100mA,U1.3,R3.2,0.2,21.9162,0.375,3.21815,0.321815,within screen
+EFP,/EFP.PL1:Pin1,Refp,PL1.1,D1.2,0.35,24.9089,0.625,16.4592,12.3444,within screen
+EFP,/EFP.U1:VBUS,Refp,D1.1,U1.19,0.4,33.2499,0.625,21.9707,16.478,within screen
+EFP,/DGnd,Refp,U1.4,PL1.2,0.55,,,,,"review zone, via or arc"
+EFP,/DGnd,Rlogic,U1.4,SW1.S2,0.3,,,,,"review zone, via or arc"
+EFP,/3V3,probe100mA,U1.2,R3.1,0.2,89.7383,0.375,13.1771,1.31771,within screen
+EFP,/DGnd,probe100mA,U1.4,SW1.S2,0.2,,,,,"review zone, via or arc"
+EFP,/EFP.PL1:Pin1,probe100mA,PL1.1,D1.2,0.2,24.9089,0.625,2.19456,0.219456,within screen
+EFP,/EFP.U1:D10,probe100mA,U1.23,SW1.B,0.2,52.8432,0.375,7.75943,0.775943,within screen
+EFP,/EFP.U1:D11,probe100mA,U1.22,SW1.S1,0.2,48.1242,0.375,7.0665,0.70665,within screen
+EFP,/EFP.U1:D9,probe100mA,U1.24,SW1.A,0.2,,,,,"review zone, via or arc"
+EFP,/EFP.U1:RX,probe100mA,U1.14,PL1.3,0.2,22.981,0.375,3.3745,0.33745,within screen
+EFP,/EFP.U1:TX,probe100mA,U1.15,PL1.4,0.2,19.3622,0.375,2.84313,0.284313,within screen
+EFP,/EFP.U1:VBUS,probe100mA,U1.19,D1.1,0.2,33.2499,0.625,2.92942,0.292942,within screen
+EFP-C6,/EFPC6.PL1:Pin1,Refp,PL1.1,D1.2,0.25,12.917,1.25,4.2676,3.2007,within screen
+EFP-C6,/EFPC6.U1:5V,Refp,D1.1,U1.10,0.25,15.5102,1.25,5.12438,3.84329,within screen
+EFP-C6,/DGnd,Refp,U1.11,PL1.2,0.35,,,,,"review zone, via or arc"
+EFP-C6,/DGnd,Rlogic,U1.11,SW1.S2,0.2,,,,,"review zone, via or arc"
+EFP-C6,/3V3,probe100mA,U1.12,R3.1,0.2,54.3774,0.4,7.48567,0.748567,within screen
+EFP-C6,/DGnd,probe100mA,U1.11,SW1.S2,0.2,,,,,"review zone, via or arc"
+EFP-C6,/EFPC6.PL1:Pin1,probe100mA,PL1.1,D1.2,0.2,12.917,1.25,0.569013,0.0569013,within screen
+EFP-C6,/EFPC6.U1:5V,probe100mA,U1.10,D1.1,0.2,15.5102,1.25,0.683251,0.0683251,within screen
+EFP-C6,/EFPC6.U1:IO0,probe100mA,U1.13,SW1.A,0.2,51.806,0.3,9.50891,0.950891,within screen
+EFP-C6,/EFPC6.U1:IO1,probe100mA,U1.14,SW1.B,0.2,61.5886,0.3,11.3045,1.13045,within screen
+EFP-C6,/EFPC6.U1:IO2,probe100mA,U1.15,SW1.S1,0.2,91.9926,0.3,16.8851,1.68851,within screen
+EFP-C6,/EFPC6.U1:RXD,probe100mA,U1.8,PL1.3,0.2,29.4827,0.3,5.41151,0.541151,within screen
+EFP-C6,/EFPC6.U1:TXD,probe100mA,U1.9,PL1.4,0.2,25.6377,0.3,4.70577,0.470577,within screen
 FPGA,/DGnd,Rslot,PL1.3,CONN4.SH,1.5,,,,,"review zone, via or arc"
 FPGA,/DVcc,Rslot,R4.1,LED3.2,1.25,,,,,"review zone, via or arc"
 FPGA,/PowerInput/DVgl+,Rslot,PL1.2,PL1.1,0.2,2.54,0.375,1.86485,0.932427,within screen
@@ -1737,6 +1763,64 @@ PS3-2,/PS3.U5:VI,probe100mA,RB4.3,C14.2,0.2,28.7689,1.25,1.26732,0.126732,within
 PS3-2,/PS3.U5:VO,probe100mA,U5.3,PL1.9,0.2,130.268,0.625,10.7504,1.07504,within screen
 PS3-2,/PS3.U6:IN,probe100mA,U6.1,RB4.1,0.2,43.7039,1.25,1.92523,0.192523,within screen
 PS3-2,/PS3.U6:OUT,probe100mA,PL1.5,C18.1,0.25,,,,,"review zone, via or arc"
+RPI,/DVcc,Rpi,PS1.6,U1.2,1.4,27.3168,1.95,15.9195,47.7586,within screen
+RPI,/DVcc,Rpi,PS1.6,U1.4,1.4,29.8568,1.95,18.0713,54.2139,within screen
+RPI,/DGnd,Rpi,U1.6,PS1.3,1.4,,,,,"review zone, via or arc"
+RPI,/DVcc,Refp,PS1.6,FS2.1,1.25,133.061,1.6,28.5104,21.3828,within screen
+RPI,/RPI.PL1:Pin1,Refp,FS2.2,PL1.1,0.25,21.3342,1.5,5.8738,4.40535,within screen
+RPI,/DGnd,Refp,PL1.2,PS1.3,1.65,,,,,"review zone, via or arc"
+RPI,/RPI.AC:L,Rprimary,PL3.1,FS1.1,0.2,9.12132,1,3.51583,2.46108,within screen
+RPI,/RPI.AC:Fused,Rprimary,FS1.2,RT1.1,0.2,7.92,1,3.05278,2.13695,within screen
+RPI,/RPI.AC:Limit,Rprimary,RT1.2,L1.1,0.4,33.3995,1,12.8739,9.01173,within screen
+RPI,/RPI.AC:ACL,Rprimary,L1.2,PS1.1,0.2,20.943,1,8.07254,5.65078,within screen
+RPI,/RPI.AC:N,Rprimary,PL3.2,L1.3,0.35,41.3971,1,15.9566,11.1696,within screen
+RPI,/RPI.AC:ACN,Rprimary,L1.4,PS1.2,0.25,19.7986,1,7.63141,5.34199,within screen
+RPI,/DGnd,Rlogic,PS1.3,PL1.2,0.55,,,,,"review zone, via or arc"
+RPI,/DVcc,Rlogic,PS1.6,FS2.1,0.45,133.061,1.6,9.50348,2.37587,within screen
+RPI,/3V3,probe100mA,U1.1,R6.2,0.2,86.5409,0.375,12.7076,1.27076,within screen
+RPI,/DGnd,probe100mA,PS1.3,PL1.2,0.25,,,,,"review zone, via or arc"
+RPI,/DVcc,probe100mA,PS1.6,FS2.1,0.2,133.061,1.6,3.80139,0.380139,within screen
+RPI,/RPI.AC:ACL,probe100mA,PS1.1,L1.2,0.2,20.943,1,1.15322,0.115322,within screen
+RPI,/RPI.AC:ACN,probe100mA,PS1.2,L1.4,0.2,19.7986,1,1.0902,0.10902,within screen
+RPI,/RPI.AC:Fused,probe100mA,RT1.1,FS1.2,0.2,7.92,1,0.436111,0.0436111,within screen
+RPI,/RPI.AC:L,probe100mA,PL3.1,FS1.1,0.2,9.12132,1,0.502261,0.0502261,within screen
+RPI,/RPI.AC:Limit,probe100mA,R1.1,L1.1,0.2,46.9706,1,2.58641,0.258641,within screen
+RPI,/RPI.AC:Mid,probe100mA,R2.1,R1.2,0.2,3.84,1,0.211448,0.0211448,within screen
+RPI,/RPI.AC:N,probe100mA,R2.2,PL3.2,0.2,66.2771,1,3.64952,0.364952,within screen
+RPI,/RPI.PL1:Pin1,probe100mA,PL1.1,FS2.2,0.2,21.3342,1.5,0.783173,0.0783173,within screen
+RPI,/RPI.PL1:Pin3,probe100mA,R7.2,PL1.3,0.2,9.72495,0.375,1.428,0.1428,within screen
+RPI,/RPI.PL1:Pin4,probe100mA,R8.2,PL1.4,0.2,7.40994,0.375,1.08807,0.108807,within screen
+RPI,/RPI.PL2:Pin1,probe100mA,R4.2,PL2.1,0.2,19.467,0.375,2.85851,0.285851,within screen
+RPI,/RPI.PL2:Pin7,probe100mA,U3.3,PL2.7,0.2,18.0511,0.375,2.6506,0.26506,within screen
+RPI,/RPI.PL2:Pin9,probe100mA,R5.1,PL2.9,0.2,11.7255,0.375,1.72176,0.172176,within screen
+RPI,/RPI.U1:GPIO10,probe100mA,U1.19,PL4.14,0.2,11.9921,0.2,3.3017,0.33017,within screen
+RPI,/RPI.U1:GPIO11,probe100mA,U1.23,PL4.18,0.2,11.9921,0.2,3.3017,0.33017,within screen
+RPI,/RPI.U1:GPIO12,probe100mA,U1.32,PL4.25,0.2,5.86,0.2,1.61339,0.161339,within screen
+RPI,/RPI.U1:GPIO13,probe100mA,U1.33,PL4.26,0.2,11.9921,0.2,3.3017,0.33017,within screen
+RPI,/RPI.U1:GPIO14,probe100mA,U1.8,R3.2,0.2,107.773,0.375,15.8252,1.58252,within screen
+RPI,/RPI.U1:GPIO15,probe100mA,U1.10,R6.1,0.2,136.988,0.375,20.1152,2.01152,within screen
+RPI,/RPI.U1:GPIO16,probe100mA,U1.36,PL4.29,0.2,5.86,0.2,1.61339,0.161339,within screen
+RPI,/RPI.U1:GPIO17,probe100mA,U1.11,PL4.5,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO18,probe100mA,U1.12,PL4.6,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO19,probe100mA,U1.35,PL4.28,0.2,11.9921,0.2,3.3017,0.33017,within screen
+RPI,/RPI.U1:GPIO2,probe100mA,U1.3,PL4.1,0.2,10.5042,0.2,2.89205,0.289205,within screen
+RPI,/RPI.U1:GPIO20,probe100mA,U1.38,PL4.32,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO21,probe100mA,U1.40,PL4.34,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO22,probe100mA,U1.15,PL4.9,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO23,probe100mA,U1.16,PL4.11,0.2,6.9121,0.2,1.90306,0.190306,within screen
+RPI,/RPI.U1:GPIO24,probe100mA,U1.18,PL4.12,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO25,probe100mA,U1.22,PL4.17,0.2,6.9121,0.2,1.90306,0.190306,within screen
+RPI,/RPI.U1:GPIO26,probe100mA,U1.37,PL4.31,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO27,probe100mA,U1.13,PL4.8,0.2,11.9921,0.2,3.3017,0.33017,within screen
+RPI,/RPI.U1:GPIO3,probe100mA,U1.5,PL4.3,0.2,10.5042,0.2,2.89205,0.289205,within screen
+RPI,/RPI.U1:GPIO4,probe100mA,U1.7,R7.1,0.2,,,,,"review zone, via or arc"
+RPI,/RPI.U1:GPIO5,probe100mA,U1.29,R8.1,0.2,,,,,"review zone, via or arc"
+RPI,/RPI.U1:GPIO6,probe100mA,U1.31,PL4.23,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO7,probe100mA,U1.26,PL4.21,0.2,6.9121,0.2,1.90306,0.190306,within screen
+RPI,/RPI.U1:GPIO8,probe100mA,U1.24,PL4.20,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U1:GPIO9,probe100mA,U1.21,PL4.15,0.2,9.4521,0.2,2.60238,0.260238,within screen
+RPI,/RPI.U2:Y,probe100mA,U2.4,R4.1,0.2,2.39029,0.375,0.350988,0.0350988,within screen
+RPI,/RPI.U3:A,probe100mA,U3.2,R5.2,0.2,7.2192,0.375,1.06006,0.106006,within screen
 SSR8,/SSR8.U1:Pin1,Rssr,PL1.1,U1.1,0.9,14.4269,1.25,19.5386,30.0342,within screen
 SSR8,/SSR8.U1:Pin2,Rssr,PL1.2,U1.2,0.9,23.1322,1.25,31.3283,48.1568,within screen
 SSR8,/SSR8.U2:Pin1,Rssr,PL2.1,U2.1,0.9,14.0061,1.25,18.9687,29.1581,within screen

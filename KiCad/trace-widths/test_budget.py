@@ -8,6 +8,79 @@ import routed
 
 
 class TraceTest(unittest.TestCase):
+    def test_rpi_supply_loop(self):
+        for project in ("RPI", "EFP-C6"):
+            with self.subTest(project=project):
+                self.check_supply_loop(budget.KICAD / project / "power")
+
+    def check_supply_loop(self, folder):
+
+        def table(name):
+            with (folder / name).open(encoding="utf-8") as file:
+                return list(csv.DictReader(file))
+
+        cases = {r["case"]: r for r in table("supply.csv")}
+        self.assertIn("pin4_only", cases)
+        self.assertEqual(float(cases["pi3_host"]["panel_A"]), 0)
+        self.assertAlmostEqual(float(cases["pi3_host"]["source_W"]), 12.60)
+        self.assertAlmostEqual(float(cases["allocation"]["source_W"]), 19.25)
+        for name, row in cases.items():
+            self.assertEqual(row["result"], "OK", name)
+            self.assertAlmostEqual(float(row["J8_2_A"]) + float(row["J8_4_A"]),
+                                   float(row["pi_A"]), places=4)
+            if not float(row["panel_A"]):
+                continue
+            mv = sum(float(row[key]) for key in ("carrier_panel_mV", "carrier_return_mV",
+                     "efp_mV", "efp_return_mV", "FS2_mV", "XH_total_mV"))
+            mv += 2 * float(row["wire_each_mV"])
+            self.assertAlmostEqual(5 - mv/1000 - .4, float(row["VBUS_V"]), delta=1e-5)
+        for row in table("segments.csv"):
+            self.assertLessEqual(float(row["heat_mm"]), float(row["width_mm"]))
+            self.assertAlmostEqual(float(row["drop_mV"]) * float(row["A"]),
+                                   float(row["loss_mW"]), delta=.0001)
+        signals = table("signals.csv")
+        self.assertEqual(sum(row["to_pin"].startswith("PL4.") for row in signals), 44)
+        for row in signals:
+            self.assertEqual(row["result"], "OK", row)
+
+    def test_waveshare_panel(self):
+        board = budget.Board(budget.KICAD / "EFP-C6/EFP-C6.kicad_pcb")
+        # USB down, looking at the screen. The vendor pin map shows the rear.
+        for pin in range(1, 19):
+            (_, (x, y)), = board.pads[f"U1.{pin}"]
+            self.assertAlmostEqual(x-50, 30.48 if pin<=9 else 12.70)
+            self.assertAlmostEqual(y-50, 16.545 + 2.54 * min(pin-1, 18-pin))
+        for pin, endpoint in [(8,"PL1.3"), (9,"PL1.4"), (10,"D1.1"), (11,"PL1.2"),
+                              (12,"R1.1"), (13,"SW1.A"), (14,"SW1.B"), (15,"SW1.S1")]:
+            board.branch(f"U1.{pin}", endpoint)
+        board.branch("PL1.1", "D1.2")
+
+    def test_rpi_expansion_pinout(self):
+        folder = budget.KICAD / "RPI"
+        board = budget.Board(folder / "RPI.kicad_pcb")
+        with (folder / "PL4.csv").open(encoding="utf-8") as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual([int(row["PL4"]) for row in rows], list(range(1, 35)))
+        # J8 physical pins in GPIO order, starting at GPIO2. Exclude both UARTs.
+        j8 = [3, 5, 7, 29, 31, 26, 24, 21, 19, 23, 32, 33, 8, 10,
+              36, 11, 12, 35, 38, 40, 15, 16, 18, 22, 37, 13]
+        available = set(range(2, 28)) - {4, 5, 14, 15}
+        for row in rows:
+            pin = row["PL4"]
+            net = "/" + row["Carrier net"]
+            self.assertEqual([n for n, _ in board.pads["PL4." + pin]], [net])
+            if net == "/DGnd":
+                self.assertEqual((row["GPIO"], row["J8"]), ("", ""))
+                continue
+            gpio = int(row["GPIO"])
+            self.assertIn(gpio, available)
+            available.remove(gpio)
+            self.assertEqual(net, f"/RPI.U1:GPIO{gpio}")
+            self.assertEqual(row["J8"], str(j8[gpio - 2]))
+            self.assertCountEqual([pad for pad, _ in board.nets[net]],
+                                  ["RPI.PL4:" + pin, "RPI.U1:" + row["J8"]])
+        self.assertFalse(available)
+
     def test_series_widths(self):
         a, b, c = (0, 0), (10, 0), (10, 5)
         graph = {(a, "F.Cu"): [((b, "F.Cu"), 10, .5)],

@@ -25,6 +25,12 @@ Rpanel logic 0 2700
 Rlogic logic 0 20
 Rbase logic 0 50
 Rslot logic 0 10
+* Pi and panel independent design allowances. Direct GPIO feed, no PD override.
+Rpi logic 0 1.666666667
+Refp logic 0 6.666666667
+* Upper operating current from HLK-30M05 input table, excludes inrush.
+Vprimary primary 0 0.7
+Rprimary primary 0 1
 Vaux aux 0 15
 Raux aux 0 150
 Rcard aux 0 300

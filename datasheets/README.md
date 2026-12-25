@@ -1,8 +1,8 @@
 # ctLab datasheets
 
-The 23 KiCad board projects contain 1,699 component instances. Their fields point to 146 distinct source addresses after removing page anchors. The local archive has 141 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
+The 26 KiCad board projects contain 1,751 component instances. Their fields point to 165 distinct source addresses after removing page anchors. The local archive has 160 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
 
-Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. PDFs are tracked alongside their checksums. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs. Restore the user-supplied drawing from Git. Verification uses Python 3.11 or newer.
+Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. PDFs are tracked alongside their checksums. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs. Restore the user-supplied drawing and Hi-Link V1.6 PDF from Git. Restore ESP32-C6-LCD-1.47-mechanical.pdf from Git or extract it from the linked manufacturer archive. Hi-Link uses temporary download links. See the [module revision warning](../KiCad/RPI/README.md#module-revisions) before ordering. Verification uses Python 3.11 or newer.
 
 An alternate may be an earlier edition or a catalogue covering the part. The Würth 6130xx11121 drawing gives the dimensions as a function of pin count. The SIBA catalogue covers the 5 × 20 mm FF 2.5 A part on page 26 and the Fair-Rite catalogue lists 2743005112 on page 42. A series reference does not certify the selected value, package, rating or suitability. Check the board notes before procurement.
 
@@ -12,9 +12,10 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | 1N4001-4007 | [1N4001-4007.pdf](1N4001-4007.pdf) | [original](https://www.vishay.com/docs/88503/1n4001.pdf) | DCG, DCG-12, FPGA, IFP, OUT8 |
 | 1N4148 | [1N4148.pdf](1N4148.pdf) | [original](https://www.vishay.com/docs/81857/1n4148.pdf) | ACV, ACV-MANUAL, AD16-8, DA12-8, DCG, DCG-12, DCG-FIX, DCP, DDS, EDL, IFP, TRMSC |
 | 1N5400-5408 | [1N5400-5408.pdf](1N5400-5408.pdf) | [original](https://www.vishay.com/docs/88516/1n5400.pdf) | DCG, DCG-12, DIV, DIV-LM399, EDL |
-| 61201021621 | [61201021621.pdf](61201021621.pdf) | [alternate](https://eu.ariat-tech.com/datasheet/75/61201021621.pdf) | ACV, AD16-8, ADA-IO, DA12-8, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, OUT8, PM8, SSR8 |
+| 61201021621 | [61201021621.pdf](61201021621.pdf) | [alternate](https://eu.ariat-tech.com/datasheet/75/61201021621.pdf) | ACV, AD16-8, ADA-IO, DA12-8, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, OUT8, PM8, RPI, SSR8 |
 | 61201421621 | [61201421621.pdf](61201421621.pdf) | [alternate](https://al.ariat-tech.com/datasheet/67/61201421621.pdf) | ACV, ADA-IO, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, JTAG, PS3-2 |
 | 61201621621 | [61201621621.pdf](61201621621.pdf) | [alternate](https://pdf.icgoo.net/productinfo/allpdf/25dc6b57-b7c7-3f8e-a3ba-f1ea0c0a0f93.pdf) | ACV, ADC192, DDS, DIV, DIV-LM399, TRMSC |
+| 61203421621 | [61203421621.pdf](61203421621.pdf) | [alternate](https://www.ariat-tech.de/datasheet/5e/61203421621.pdf) | RPI |
 | 61300111121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | DCG-FIX |
 | 61300211121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | ACV, ACV-MANUAL, AD16-8, ADA-IO, ADC192, DA12-8, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, IO8-32, JTAG, PS3-2, TRMSC |
 | 61300311121 | [61300311121.pdf](61300311121.pdf) | [alternate](https://static.chipdip.ru/lib/557/DOC012557756.pdf) | ACV, ACV-MANUAL, DDS, TRMSC |
@@ -23,13 +24,13 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | 61300621121 | [Wurth-6130xx21121.pdf](Wurth-6130xx21121.pdf) | [family](https://datasheet.datasheetarchive.com/originals/dk/DKDS-9/165146.pdf) | IO8-32 |
 | 61301021121 | [Wurth-6130xx21121.pdf](Wurth-6130xx21121.pdf) | [family](https://datasheet.datasheetarchive.com/originals/dk/DKDS-9/165146.pdf) | IO8-32 |
 | 61300811121 | [Wurth-6130xx11121.pdf](Wurth-6130xx11121.pdf) | [family](https://www.allelcoelec.pt/datasheets.8f/61300411121.pdf) | ACV-MANUAL |
-| 6N137 | [6N137.pdf](6N137.pdf) | [original](https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf) | ACV, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP |
+| 6N137 | [6N137.pdf](6N137.pdf) | [original](https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf) | ACV, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, IFP, RPI |
 | Abracon-AB | [Abracon-AB.pdf](Abracon-AB.pdf) | [original](https://abracon.com/Resonators/ab.pdf) | ACV, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA |
 | Abracon-ACO | [Abracon-ACO.pdf](Abracon-ACO.pdf) | [original](https://abracon.com/Oscillators/ACO.pdf) | ADC192, DDS |
 | Abracon-ACOL | [Abracon-ACOL.pdf](Abracon-ACOL.pdf) | [original](https://abracon.com/Oscillators/ACOL.pdf) | FPGA |
 | AD7541A | [AD7541A.pdf](AD7541A.pdf) | [alternate](https://www.silicon-ark.co.uk/datasheets/ad7541a-datasheet-analog-devices.pdf) | DDS |
 | AD9833 | [AD9833.pdf](AD9833.pdf) | [alternate](https://cdn.sparkfun.com/assets/7/7/0/e/b/AD9833_Datasheet.pdf) | DDS |
-| ALPS-EC11E | [ALPS-EC11E.pdf](ALPS-EC11E.pdf) | [original](https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf) | PM8 |
+| ALPS-EC11E | [ALPS-EC11E.pdf](ALPS-EC11E.pdf) | [original](https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf) | EFP, EFP-C6, PM8 |
 | Altech-AK100 | [Altech-AK100.pdf](Altech-AK100.pdf#page=3) | [alternate](https://atta.szlcsc.com/upload/public/pdf/source/20240726/88C12729B409E9A31F52184953DC4B47.pdf) | DCG, DCG-12, DCP, EDL, OUT8, SSR8 |
 | Aries-12032 | [Aries-12032.pdf](Aries-12032.pdf) | [alternate](https://www.ocean-components.kr/datasheet/3d-14-600-10.pdf) | DCG-FIX |
 | ATmega168 | [ATmega168.pdf](ATmega168.pdf) | [original](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2545-8-bit-AVR-Microcontroller-ATmega48-88-168_Summary.pdf) | ACV |
@@ -55,7 +56,7 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | CNY17 | [CNY17.pdf](CNY17.pdf) | [original](https://www.vishay.com/docs/83606/cny17.pdf) | DCG, DCG-12 |
 | CS5381 | [CS5381.pdf](CS5381.pdf) | [original](https://statics.cirrus.com/pubs/proDatasheet/CS5381_F3.pdf) | ADC192 |
 | CS8406 | [CS8406.pdf](CS8406.pdf) | [original](https://static.qobuz.com/info/IMG/pdf/CS8406_F5.pdf) | ADC192 |
-| D-CRCW | [D-CRCW.pdf](D-CRCW.pdf) | [original](https://www.vishay.com/docs/20008/dcrcw.pdf) | ACV, AD16-8, ADC192, DCG, DCP, DIV, DIV-LM399, FPGA, TRMSC |
+| D-CRCW | [D-CRCW.pdf](D-CRCW.pdf) | [original](https://www.vishay.com/docs/20008/dcrcw.pdf) | ACV, AD16-8, ADC192, DCG, DCP, DIV, DIV-LM399, EFP, EFP-C6, FPGA, RPI, TRMSC |
 | D6C | [D6C.pdf](D6C.pdf) | [original](https://docs.rs-online.com/9eaa/0900766b81403991.pdf) | PM8 |
 | DA100 | [DA100.pdf](DA100.pdf) | [alternate](https://atta.szlcsc.com/upload/public/pdf/source/20230811/53AEE0692FB4E501A91F814CF55B43D1.pdf) | ADC192 |
 | DG411-413 | [DG411-413.pdf](DG411-413.pdf) | [original](https://www.vishay.com/docs/61564/dg411.pdf) | DCG, DCG-12 |
@@ -93,14 +94,14 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | LF412 | [LF412.pdf](LF412.pdf) | [original](https://www.ti.com/lit/ds/symlink/lf412-n.pdf) | ACV, ACV-MANUAL, DCG, DCG-12 |
 | Littelfuse-111 | [Littelfuse-111.pdf](Littelfuse-111.pdf) | [alternate](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20%28converters%29/01110505Z_Fuse_%28Littelfuse%29.pdf) | DCP |
 | Littelfuse-215 | [Littelfuse-215.pdf](Littelfuse-215.pdf) | [alternate](https://storage.googleapis.com/mauser-public-images/prod_description_document%2F2023%2F233%2Fe0442efa7565106a6a5dce8e0320d148_littelfuse_fuse_215_series.pdf) | DCP |
-| Littelfuse-372 | [Littelfuse-372.pdf](Littelfuse-372.pdf) | [alternate](https://media.digikey.com/pdf/Data%20Sheets/Littelfuse%20PDFs/372_Series.pdf) | PS3-2 |
+| Littelfuse-372 | [Littelfuse-372.pdf](Littelfuse-372.pdf) | [alternate](https://media.digikey.com/pdf/Data%20Sheets/Littelfuse%20PDFs/372_Series.pdf) | PS3-2, RPI |
 | LM2940 | [LM2940.pdf](LM2940.pdf) | [original](https://www.ti.com/lit/ds/symlink/lm2940c.pdf) | PS3-2 |
 | LM317 | [LM317.pdf](LM317.pdf) | [original](https://www.ti.com/lit/ds/symlink/lm317.pdf) | FPGA |
 | LM358 | [LM358.pdf](LM358.pdf) | [original](https://www.ti.com/lit/ds/symlink/lm358.pdf) | TRMSC |
-| LM399 | [LM399.pdf](LM399.pdf) | [alternate](https://atta.szlcsc.com/upload/public/pdf/source/20211213/0A0C2582CEBA135D310FDF94621CB233.pdf) | DIV-LM399 |
+| LM399 | [LM399.pdf](LM399.pdf) | [alternate](https://atta.szlcsc.com/upload/public/pdf/source/20211213/0A0C2582CEBA135D310FDF94621CB233.pdf) | DIV, DIV-LM399 |
 | LM75B | [LM75B.pdf](LM75B.pdf) | [original](https://www.ti.com/lit/ds/symlink/lm75b.pdf) | DCP, EDL |
 | Lorlin-CK | [Lorlin-CK.pdf](Lorlin-CK.pdf) | [original](https://www.mantech.co.za/Datasheets/Products/CK-SERIES_LORLIN.pdf) | ACV-MANUAL |
-| LT1019 | [LT1019.pdf](LT1019.pdf) | [alternate](https://atta.szlcsc.com/upload/public/pdf/source/20200628/C661964_379B65305943895FE666C2EC4965DC3C.pdf) | AD16-8, DCG, DIV, EDL |
+| LT1019 | [LT1019.pdf](LT1019.pdf) | [alternate](https://atta.szlcsc.com/upload/public/pdf/source/20200628/C661964_379B65305943895FE666C2EC4965DC3C.pdf) | AD16-8, DCG, DIV, DIV-LM399, EDL |
 | LTC1257 | [LTC1257.pdf](LTC1257.pdf) | [alternate](https://cdn.promelec.ru/upload/datasheet/0/c/LTC1257.pdf) | DA12-8, DCG-12, DDS |
 | LTC1655 | [LTC1655.pdf](LTC1655.pdf) | [alternate](https://datasheet.octopart.com/LTC1655LIS8%23PBF-Linear-Technology-datasheet-8565081.pdf) | DCG |
 | LTC1864-1865 | [LTC1864-1865.pdf](LTC1864-1865.pdf) | [alternate](https://datasheet.lcsc.com/datasheet/pdf/808a4d96e715d07ed6ab6cabad4ad6a3.pdf) | AD16-8, DCG, EDL |
@@ -110,19 +111,19 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | Lumberg-2411-02 | [Lumberg-2411-02.pdf](Lumberg-2411-02.pdf) | [original](https://downloads.lumberg.com/datenblaetter/en/2411_02.pdf) | IFP |
 | MAX232 | [MAX232.pdf](MAX232.pdf) | [original](https://www.ti.com/lit/ds/symlink/max232.pdf) | IFP |
 | MBS-Precision | [MBS-Precision.pdf](MBS-Precision.pdf) | [original](https://www.vishay.com/docs/28767/mbsmapre.pdf) | AD16-8, DA12-8, DIV, DIV-LM399 |
-| Metz-863710 | [Metz-863710.pdf](Metz-863710.pdf) | [original](https://www.metz-connect.com/externalfiles/311751/863710.PDF) | DCP, IFP, PS3-2 |
+| Metz-863710 | [Metz-863710.pdf](Metz-863710.pdf) | [original](https://www.metz-connect.com/externalfiles/311751/863710.PDF) | DCP, IFP, PS3-2, RPI |
 | Molex-0039281083 | [Molex-0039281083.pdf](Molex-0039281083.pdf) | [alternate](https://static.chipdip.ru/lib/209/DOC036209262.pdf) | DCG, DCG-12, DCP |
-| MRS16-MRS25 | [MRS16-MRS25.pdf](MRS16-MRS25.pdf) | [original](https://www.vishay.com/docs/28724/mrs16m25.pdf) | ACV, ACV-MANUAL, AD16-8, ADA-IO, ADC192, DA12-8, DCG, DCG-12, DCG-FIX, DCP, DDS, DIV, DIV-LM399, EDL, IFP, IO8-32, JTAG, OUT8, PM8, SSR8, TRMSC |
+| MRS16-MRS25 | [MRS16-MRS25.pdf](MRS16-MRS25.pdf) | [original](https://www.vishay.com/docs/28724/mrs16m25.pdf) | ACV, ACV-MANUAL, AD16-8, ADA-IO, ADC192, DA12-8, DCG, DCG-12, DCG-FIX, DCP, DDS, DIV, DIV-LM399, EDL, IFP, IO8-32, JTAG, OUT8, PM8, RPI, SSR8, TRMSC |
 | NE5532 | [NE5532.pdf](NE5532.pdf) | [original](https://www.ti.com/lit/ds/symlink/ne5532.pdf) | ACV, ACV-MANUAL, ADC192, DCG, DCG-12, DDS |
 | NE5534 | [NE5534.pdf](NE5534.pdf) | [original](https://www.ti.com/lit/ds/symlink/ne5534.pdf) | DDS, TRMSC |
 | Omron-G5V1 | [Omron-G5V1.pdf](Omron-G5V1.pdf) | [original](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf) | DDS |
 | Omron-G5V2 | [Omron-G5V2.pdf](Omron-G5V2.pdf) | [original](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_2.pdf) | DDS, DIV, DIV-LM399 |
 | OP07 | [OP07.pdf](OP07.pdf) | [alternate](https://media.digikey.com/pdf/Data%20Sheets/Analog%20Devices%20PDFs/OP07.pdf) | DCG, DCG-12, TRMSC |
-| OP27 | [OP27.pdf](OP27.pdf) | [alternate](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/01/4021493.pdf) | DDS, DIV-LM399, EDL |
+| OP27 | [OP27.pdf](OP27.pdf) | [alternate](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2025/01/4021493.pdf) | DDS, DIV, DIV-LM399, EDL |
 | OPA2107 | [OPA2107.pdf](OPA2107.pdf) | [original](https://www.ti.com/lit/ds/symlink/opa2107.pdf) | AD16-8 |
 | OPA2277 | [OPA2277.pdf](OPA2277.pdf) | [original](https://www.ti.com/lit/ds/symlink/opa2277.pdf) | EDL |
 | Panasonic-AAB8000COL87 | [Panasonic-AAB8000COL87.pdf](Panasonic-AAB8000COL87.pdf) | [original](https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000COL87.pdf) | ACV-MANUAL |
-| Panasonic-Aluminum-Catalog | [Panasonic-Aluminum-Catalog.pdf](Panasonic-Aluminum-Catalog.pdf) | [original](https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf) | ACV, ACV-MANUAL, ADC192, DA12-8, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, IFP, PS3-2, TRMSC |
+| Panasonic-Aluminum-Catalog | [Panasonic-Aluminum-Catalog.pdf](Panasonic-Aluminum-Catalog.pdf) | [original](https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf) | ACV, ACV-MANUAL, ADC192, DA12-8, DCG, DCG-12, DCP, DDS, DIV, DIV-LM399, EDL, IFP, PS3-2, RPI, TRMSC |
 | PCA9554 | [PCA9554.pdf](PCA9554.pdf) | [original](https://www.nxp.com/docs/en/data-sheet/PCA9554_9554A.pdf) | ADC192, IO8-32 |
 | PCA9555 | [PCA9555.pdf](PCA9555.pdf) | [original](https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf) | PM8 |
 | Piher-PC16 | [Piher-PC16.pdf](Piher-PC16.pdf) | [alternate](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2022/04/Datasheet-1163773.pdf) | ACV, ACV-MANUAL |
@@ -146,12 +147,30 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | Vishay-D | [Vishay-D.pdf](Vishay-D.pdf) | [original](https://www.vishay.com/docs/28549/dseries.pdf) | ACV, ACV-MANUAL, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, TRMSC |
 | Vishay-K | [Vishay-K.pdf](Vishay-K.pdf) | [original](https://www.vishay.com/docs/45171/kseries.pdf) | ACV, ACV-MANUAL, AD16-8, ADA-IO, ADC192, DA12-8, DCG, DCG-12, DCG-FIX, DCP, DDS, DIV, DIV-LM399, EDL, IFP, IO8-32, JTAG, PM8, PS3-2, TRMSC |
 | Vishay-VY1 | [Vishay-VY1.pdf](Vishay-VY1.pdf) | [original](https://www.vishay.com/docs/28537/vy1series.pdf) | DCP |
-| VJ-Commercial | [VJ-Commercial.pdf](VJ-Commercial.pdf) | [original](https://www.vishay.com/docs/45199/vjcommercialseries.pdf) | ACV, AD16-8, ADC192, DCG, DCP, DDS, DIV, DIV-LM399, EDL, FPGA, TRMSC |
+| VJ-Commercial | [VJ-Commercial.pdf](VJ-Commercial.pdf) | [original](https://www.vishay.com/docs/45199/vjcommercialseries.pdf) | ACV, AD16-8, ADC192, DCG, DCP, DDS, DIV, DIV-LM399, EDL, EFP, EFP-C6, FPGA, RPI, TRMSC |
 | WAGO-236-102 | [WAGO-236-102.pdf](WAGO-236-102.pdf) | [alternate](https://datasheet.octopart.com/236-102-WAGO-datasheet-164887760.pdf) | DIV, DIV-LM399 |
 | WIMA-FKP2 | [WIMA-FKP2.pdf](WIMA-FKP2.pdf) | [original](https://www.wima.de/wp-content/uploads/media/e_WIMA_FKP_2.pdf) | DIV, DIV-LM399 |
-| WIMA-MKS2 | [WIMA-MKS2.pdf](WIMA-MKS2.pdf) | [original](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf) | ACV, ACV-MANUAL, AD16-8, ADC192, DA12-8, DCG, DCG-12, DDS, DIV-LM399, IO8-32, TRMSC |
+| WIMA-MKS2 | [WIMA-MKS2.pdf](WIMA-MKS2.pdf) | [original](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf) | ACV, ACV-MANUAL, AD16-8, ADC192, DA12-8, DCG, DCG-12, DDS, DIV, DIV-LM399, IO8-32, TRMSC |
 | WIMA-MKS4 | [WIMA-MKS4.pdf](WIMA-MKS4.pdf) | [original](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_4.pdf) | ACV, ACV-MANUAL, TRMSC |
 | WP710A10GD | [WP710A10GD.pdf](WP710A10GD.pdf) | [original](https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10GD.pdf) | DCG, DCG-12, PM8, TRMSC |
 | WP710A10ID | [WP710A10ID.pdf](WP710A10ID.pdf) | [original](https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10ID.pdf) | ACV, ADA-IO, DCG, DCG-12, DDS, DIV, DIV-LM399, EDL, FPGA, OUT8, PM8, SSR8, TRMSC |
 | WP710A10YD | [WP710A10YD.pdf](WP710A10YD.pdf) | [original](https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10YD.pdf) | DCG, DCG-12 |
 | ZPD | [ZPD.pdf](ZPD.pdf) | [original](https://diotec.com/request/datasheet/zpd1.pdf) | ADC192, DCG, DCG-12, EDL |
+| Adafruit-5483 | [Adafruit-5483.pdf](Adafruit-5483.pdf) | [original](https://cdn-learn.adafruit.com/downloads/pdf/adafruit-esp32-s3-tft-feather.pdf) | EFP |
+| B82722A | [B82722A.pdf](B82722A.pdf) | [original](https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82722a_j.pdf) | RPI |
+| HLK-30M05 | [HLK-30M05.pdf](HLK-30M05.pdf) | [original](https://www.hlktech.com/en/Goods-332.html) | RPI |
+| HLK-30M05-legacy | [HLK-30M05-legacy.pdf](HLK-30M05-legacy.pdf) | [alternate](https://datasheet.lcsc.com/datasheet/pdf/b472483c01a570ba1643b9c343910a38.pdf?productCode=C2761168) | RPI |
+| JST-XH | [JST-XH.pdf](JST-XH.pdf) | [original](https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf) | EFP, EFP-C6, RPI |
+| Kemet-R463I333000N0M | [Kemet-R463I333000N0M.pdf](Kemet-R463I333000N0M.pdf) | [original](https://search.kemet.com/component-documentation/download/specsheet/R463I333000N0M) | RPI |
+| MF72 | [MF72.pdf](MF72.pdf) | [original](https://www.cantherm.com/wp-content/uploads/2018/08/MF72_AUG_2018.pdf) | RPI |
+| MOV10D | [MOV10D.pdf](MOV10D.pdf) | [original](https://www.bourns.com/docs/Product-Datasheets/MOV10D.pdf) | RPI |
+| RPi3B-mechanical | [RPi3B-mechanical.pdf](RPi3B-mechanical.pdf) | [original](https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf) | RPI |
+| RPi3Bplus-mechanical | [RPi3Bplus-mechanical.pdf](RPi3Bplus-mechanical.pdf) | [original](https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf) | RPI |
+| RPi4B-mechanical | [RPi4B-mechanical.pdf](RPi4B-mechanical.pdf) | [original](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf) | RPI |
+| RPi5-mechanical | [RPi5-mechanical.pdf](RPi5-mechanical.pdf) | [original](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf) | RPI |
+| RPi5-power | [RPi5-power.pdf](RPi5-power.pdf) | [original](https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf) | RPI |
+| SN74LVC1G07 | [SN74LVC1G07.pdf](SN74LVC1G07.pdf) | [original](https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf) | RPI |
+| SS34 | [SS34.pdf](SS34.pdf) | [original](https://www.vishay.com/docs/88751/ss32.pdf) | EFP, EFP-C6 |
+| Samtec-SSW | [Samtec-SSW.pdf](Samtec-SSW.pdf) | [original](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | EFP, EFP-C6, RPI |
+| ESP32-C6-LCD-1.47 | [ESP32-C6-LCD-1.47.pdf](ESP32-C6-LCD-1.47.pdf) | [manufacturer](https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf) | EFP-C6 |
+| ESP32-C6-LCD-1.47-mechanical | [ESP32-C6-LCD-1.47-mechanical.pdf](ESP32-C6-LCD-1.47-mechanical.pdf) | [manufacturer archive](https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47-3D_Drawing.rar) | EFP-C6 |

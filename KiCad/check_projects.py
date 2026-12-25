@@ -28,7 +28,8 @@ def check_footprints(cli, netlist, parts):
     stock = Path(os.environ.get("KICAD10_FOOTPRINT_DIR", exe.parent.parent / "share/kicad/footprints"))
     symbols = {(part.get("lib"), part.get("part")): {p.get("num") for p in part.findall("pins/pin")}
                for part in netlist.findall("./libparts/libpart")}
-    mechanical = {"DIV.R38": {"S1", "S2"}, "IFP.RS1": {"SH"}, "PM8.SW4": {"MP"}}
+    mechanical = {"DIV.R38": {"S1", "S2"}, "IFP.RS1": {"SH"}, "PM8.SW4": {"MP"},
+                  "EFP.SW1": {"MP"}}
     for component in parts:
         footprint = component.findtext("footprint")
         if not footprint:
@@ -180,6 +181,42 @@ def check(project, cli, tmp):
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
+    if name in ("RPI", "EFP"):
+        signals = {pin: signal for signal, pins in nets.items() for pin in pins}
+
+        def line(ref, pin):
+            return signals[(name + "." + ref, str(pin))]
+
+        assert len({line("PL1", p) for p in range(1, 5)}) == 4
+        assert line("PL1", 2) == "/DGnd"
+        if name == "RPI":
+            assert line("PS1", 6) == line("U1", 2) == line("U1", 4) == "/DVcc"
+            assert all(line("U1", p) == line("PS1", 3) == "/DGnd"
+                       for p in (6, 9, 14, 20, 25, 30, 34, 39))
+            assert line("PL3", 1) == line("FS1", 1)
+            assert line("FS1", 2) == line("RT1", 1)
+            assert line("RT1", 2) == line("L1", 1) == line("RV1", 1) == line("C1", 1)
+            assert line("PL3", 2) == line("L1", 3) == line("RV1", 2) == line("C1", 2)
+            assert line("L1", 2) == line("PS1", 1) != line("PS1", 2) == line("L1", 4)
+            assert line("U1", 8) == line("U2", 2) and line("U2", 4) == line("R4", 1)
+            assert line("U1", 10) == line("U3", 6) == line("R6", 1)
+            assert line("U1", 1) == line("U2", 5) == line("R6", 2) == "/3V3"
+            for pin, net in [(1, line("R4", 2)), (3, "/DVcc"),
+                             (7, line("U3", 3)), (9, line("R5", 1))]:
+                assert line("PL2", pin) == line("PL2", pin + 1) == net
+            assert line("U3", 2) == line("R5", 2)
+            assert all(line("PL2", pin).startswith("unconnected-") for pin in (5, 6))
+            assert line("PL1", 1) == line("FS2", 2) and line("FS2", 1) == "/DVcc"
+            for pin, resistor, gpio in [(3, "R7", 7), (4, "R8", 29)]:
+                assert line("PL1", pin) == line(resistor, 2)
+                assert line(resistor, 1) == line("U1", gpio)
+        else:
+            assert line("D1", 2) == line("PL1", 1)
+            assert line("D1", 1) == line("U1", 19)
+            assert line("PL1", 3) == line("U1", 14)
+            assert line("PL1", 4) == line("U1", 15)
+            for i, contact in enumerate(("A", "B", "S1")):
+                assert line("SW1", contact) == line("U1", 24-i) == line(f"R{i+1}", 2)
     if name in ("IFP", "PS3-2"):
         prefix = name.split("-")[0]
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
