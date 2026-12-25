@@ -1,5 +1,7 @@
 # ctLab · 3U Raspberry Pi 3B, 3B+, 4B and 5 host and optional ESP32 controls
 
+For the **8 HP host** use the separate [compact build](../../KiCad/RPI8/README.md), [8 HP plate](RPI8/RPI8-Panel.dxf) and [matching inserts](RPI8/). The 10 HP display is unchanged.
+
 The [Raspberry Pi host](../../KiCad/RPI/README.md) occupies 10 HP. Its USB and Ethernet ports face forward. The optional [ESP32 display and encoder](../../KiCad/EFP/README.md) occupy another 10 HP to its right. Each module has a separate plate, four rail screws and its own board mountings. Only the detachable four-wire cable joins them.
 
 Open [Rack.sc](Rack.sc) in SolidCraft to see both units installed in the 19-inch, 3U, 84 HP reference subrack. This leaves 64 HP for other cards, or 74 HP with the host alone. For a host-only build, omit the EFP module and cable and cover unused bays.

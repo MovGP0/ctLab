@@ -1,5 +1,7 @@
 # Ordering a Pi 5 host and flat ESP32 panel
 
+For the [8 HP rectangular host](../../../KiCad/RPI8/README.md), choose the [RECOM](Pi5-C6-RPI8-R.csv) or [Mean Well](Pi5-C6-RPI8-M.csv) shopping list and the matching [PCB](RPI8-quote.zip) and [panel pair](Panels-RPI8-quote.zip) quote files. These prototypes use a tall socket, 19 mm nominal spacers and the inserts in [RPI8](../RPI8/). Confirm the mechanical stack and mains safety before ordering.
+
 Use the [52-line shopping list](Pi5-C6.csv) for **one** Pi 5 and Waveshare assembly in an existing rack. It combines matching parts by supplier. Quantities are per build. The [four optional rack lines](Optional-rack.csv) cover the reference chassis and attachments. Check the contents of the chassis kit before buying strips or guides separately.
 
 **Prototype quotation files only.** Complete the [independent mains safety review](../../../KiCad/RPI/README.md#power-and-safety-review) before releasing the carrier for manufacture or applying power. Confirm the power module, connector fit, front-panel protection and enclosure with real samples. KiCad checks do not certify the rack.

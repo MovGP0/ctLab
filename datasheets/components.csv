@@ -1872,3 +1872,31 @@ RPIC,RPIC.U1,PowerNote,ctLab:RaspberryPi_Underside,RPi5-power,original,RPi5-powe
 RPIC,RPIC.U1,Raspberry Pi 3 Model B,ctLab:RaspberryPi_Underside,RPi3B-mechanical,original,RPi3B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf
 RPIC,RPIC.U1,Raspberry Pi 3 Model B+,ctLab:RaspberryPi_Underside,RPi3Bplus-mechanical,original,RPi3Bplus-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf
 RPIC,RPIC.U1,Raspberry Pi 4 Model B,ctLab:RaspberryPi_Underside,RPi4B-mechanical,original,RPi4B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf
+RPI8,RPI8.PS1,RACM30-05SK/277,ctLab:ACDC_RACM30_or_IRM30,RACM30-K_277,alternate,RACM30-K_277.pdf,,https://recom-power.com/pdf/Powerline_AC-DC/RACM30-K_277.pdf
+RPI8,RPI8.PS1,IRM-30-5,ctLab:ACDC_RACM30_or_IRM30,IRM-30,alternate,IRM-30.pdf,,https://www.meanwell.com/Upload/PDF/IRM-30/IRM-30-SPEC.PDF
+RPI8,RPI8.PL3,230 V AC   L / N,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+RPI8,RPI8.PL4,GPIO / IDC34,ctLab:WR-BHD_61203421621_2x17_P2.54mm,61203421621,alternate,61203421621.pdf,,https://www.we-online.com/components/products/datasheet/61203421621.pdf
+RPI8,RPI8.FS1,T2A 250V,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPI8,RPI8.RT1,5R / 5D-9,ctLab:MF72-005D9,MF72,original,MF72.pdf,,https://www.cantherm.com/wp-content/uploads/2018/08/MF72_AUG_2018.pdf
+RPI8,RPI8.RV1,10D471K,Varistor:RV_Disc_D12mm_W5.4mm_P7.5mm,MOV10D,original,MOV10D.pdf,,https://www.bourns.com/docs/Product-Datasheets/MOV10D.pdf
+RPI8,RPI8.C2,1µ 100V,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPI8,RPI8.C3,220µ 25V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Panasonic-Aluminum-Catalog,original,Panasonic-Aluminum-Catalog.pdf,,https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf
+RPI8,RPI8.U1,Raspberry Pi 5,ctLab:RaspberryPi_Tall,RPi5-mechanical,original,RPi5-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+RPI8,RPI8.U2,74LVC1G07,Package_TO_SOT_SMD:SOT-23-5,SN74LVC1G07,original,SN74LVC1G07.pdf,,https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf
+RPI8,RPI8.R3,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPI8,RPI8.R4,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPI8,RPI8.C4,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPI8,RPI8.PL2,Opto-Bus,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
+RPI8,RPI8.U3,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
+RPI8,RPI8.R5,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPI8,RPI8.R6,2k2,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPI8,RPI8.C5,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPI8,RPI8.FS2,T1A,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPI8,RPI8.PL1,EFP / UART,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,JST-XH,original,JST-XH.pdf,,https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf
+RPI8,RPI8.R7,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPI8,RPI8.R8,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPI8,RPI8.U1,SocketDrawing,ctLab:RaspberryPi_Tall,Adafruit-1992,web only,,,https://www.adafruit.com/product/1992
+RPI8,RPI8.U1,PowerNote,ctLab:RaspberryPi_Tall,RPi5-power,original,RPi5-power.pdf,,https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf
+RPI8,RPI8.U1,Raspberry Pi 3 Model B,ctLab:RaspberryPi_Tall,RPi3B-mechanical,original,RPi3B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf
+RPI8,RPI8.U1,Raspberry Pi 3 Model B+,ctLab:RaspberryPi_Tall,RPi3Bplus-mechanical,original,RPi3Bplus-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf
+RPI8,RPI8.U1,Raspberry Pi 4 Model B,ctLab:RaspberryPi_Tall,RPi4B-mechanical,original,RPi4B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf

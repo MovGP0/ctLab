@@ -1,5 +1,7 @@
 # RPI power module options
 
+For an **8 HP rectangular host** use [RPI8](../RPI8/README.md). It shares the RPIF supply choice and has its own PCB, tall socket, plate and inserts.
+
 **First choice to evaluate for fewer parts is RECOM RACM30-05SK/277.** Its solder-in version includes the input filter and fuse. If GaN is essential, retain the present design pending supplier confirmation of the Hi-Link C series. Neither RECOM nor Mean Well identifies the switching technology as GaN in the linked specifications.
 
 The [current PCB](RPI.kicad_pcb), [parts list](../../Mechanical/RPI/Ordering/Pi5-C6.csv) and [quote archive](../../Mechanical/RPI/Ordering/RPI-quote.zip) are for the original HLK-30M05 only. None of these alternatives fits that footprint. Hold fabrication and mains operation for [independent review](README.md#power-and-safety-review).

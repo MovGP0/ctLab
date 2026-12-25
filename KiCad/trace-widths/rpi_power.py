@@ -203,7 +203,7 @@ def analyze(exe, out, carrier, display_name="EFP", pattern=None):
     rpi, efp = Layout(carrier), Layout(KICAD / display_name / (display_name + ".kicad_pcb"))
     key = rpi.board.name, pattern
     if key not in SUPPLIES:
-        raise ValueError(f"Unknown carrier/pattern {key}. Select --pattern R or M for RPIF only.")
+        raise ValueError(f"Unknown carrier/pattern {key}. Select --pattern R or M for RPIF and RPI8.")
     module, *pins = SUPPLIES[key]
     rpi.line, rpi.neutral, rpi.negative, rpi.positive = ["PS1." + pin for pin in pins]
     rpi.board.branch(rpi.negative, "U1.6")
@@ -276,7 +276,7 @@ if __name__ == "__main__":
     parser.add_argument("--carrier", type=Path, default=KICAD / "RPI/RPI.kicad_pcb")
     parser.add_argument("--panel", choices=PANEL_PINS, default="EFP")
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--pattern", choices=("R", "M"), help="RPIF only, R for RECOM, M for Mean Well")
+    parser.add_argument("--pattern", choices=("R", "M"), help="RPIF and RPI8, R for RECOM, M for Mean Well")
     args = parser.parse_args()
     output = args.out or KICAD / ("RPI" if args.panel == "EFP" else args.panel) / "power"
     if args.carrier.stem != "RPI" and args.out is None:

@@ -209,11 +209,11 @@ def hood(body,x,y,z):
     bevel(body,[[x+a,y+LCD-16.1,z+2] for a in (15.85,34.65)],.6,"Glass corners")
 
 
-def insert_file(work, model):
+def insert_file(work, model, draw=insert):
     if model in ("EFP","EFP-C6"):
         bezel(True,model=="EFP-C6")
     else:
-        insert(model,True)
+        draw(model,True)
     name = "Insert-"+model
     path = OUT/(name+".stl")
     bodies = make(name,work,["--out",path,"--quality","fine"],step=True)
@@ -232,14 +232,14 @@ def insert_file(work, model):
     return bodies["Port insert"]["volume_mm3"]
 
 
-def earlier_pi(model):
+def earlier_pi(model, gap=11):
     # Simplified mating envelopes for the older boards in the same J8 fixture.
     seat = 41.405
     box(model,seat,45.2,-85.4,1.6,56,85,"#108849")
     for i,(u,v) in enumerate((u,v) for u in (78.5,136.5) for v in (16.5,65.5)):
         cyl(f"Pi fixing {i}",[seat-1,TOP-v,FRONT+u],2.7,4,axis=X,cut=model)
-        sleeve(f"Spacer {i}",[seat-11,TOP-v,FRONT+u],X,5.2,2.7,11,NYLON)
-    box("J8 stack",seat-11,95.16,-78.30,11,5.08,50.8,BLACK)
+        sleeve(f"Spacer {i}",[seat-gap,TOP-v,FRONT+u],X,5.2,2.7,gap,NYLON)
+    box("J8 stack",seat-gap,95.16,-78.30,gap,5.08,50.8,BLACK)
     tip = 1.8 if model=="Pi3" else 2.6
     for i,(kind,offset) in enumerate(PORTS[model]):
         lan = kind=="LAN"
@@ -344,14 +344,14 @@ def cable(shift=0):
     colors.setdefault(BLUE,[]).append("Panel loom")
 
 
-def frame():
+def frame(host_pitch=PITCH):
     # 3U, 84 HP. Coordinates of the rack ears are symmetric about the subrack.
     for i, y in enumerate((-.8,119.2)):
         for j,z in enumerate((-12,-172,-234)):
             name = f"Cross rail {i+1}-{j+1}"
             box(name,RACK_X,y,z,SPAN,10,12,DARK)
             if j==0:
-                for k,x in enumerate(x+offset for offset in (0,PITCH) for x in (7.45,BAY-7.45)):
+                for k,x in enumerate((7.45, host_pitch-.30-7.45, host_pitch+7.45, host_pitch+BAY-7.45)):
                     cyl(name+f" insert {k+1}",[x,(3,125.4)[i],-7],2.5,8,cut=name)
         box(f"Cover {i+1}",RACK_X,(-2.05,129.2)[i],-235.5,SPAN,1.25,235.5,AL)
         # One pair of U tracks, 2 mm channel, 0.2 mm running clearance at board edges.
@@ -469,7 +469,7 @@ def inspect(name, command, **params):
                                                 command,json.dumps(params)]))
 
 
-def validate_dxf(name):
+def validate_dxf(name, width=BAY, slots=SLOTS):
     """Check joins on the SolidCraft line/arc export. The marking sketch stays separate."""
     text = (OUT/name).read_text(encoding="ascii")
     assert re.search(r"\$INSUNITS\s+70\s+4\s",text)
@@ -504,9 +504,12 @@ def validate_dxf(name):
         assert a==nodes[0]
         loops.append(tuple((min(row),max(row)) for row in zip(*nodes)))
     if name.endswith("-Panel.dxf"):
-        expected = [(0,50.5,0,128.4)]
-        expected.extend((x-2.95,x+2.95,y-1.65,y+1.65) for x,y in SLOTS)
-        if name=="RPI-Panel.dxf":
+        expected = [(0,width,0,128.4)]
+        expected.extend((x-2.95,x+2.95,y-1.65,y+1.65) for x,y in slots)
+        if Path(name).name=="RPI8-Panel.dxf":
+            assert holes=={(22,19.712,3.4),(22,108.612,3.4),(11.2,21.2,2.8),(11.2,89.2,2.8)}
+            expected.append((5.835,29.635,25.2,85.2))
+        elif name=="RPI-Panel.dxf":
             assert holes=={(22,19.712,3.4),(22,108.612,3.4),(36.4,39.2,2.8),(36.4,107.2,2.8)}
             expected.append((21.5,45.3,43.2,103.2))
         else:

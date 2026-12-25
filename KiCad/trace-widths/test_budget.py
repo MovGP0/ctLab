@@ -33,12 +33,14 @@ class TraceTest(unittest.TestCase):
         for name, prefix, origin, drawing, order in (
             ("RPIF", "R", (63.15, 64.66), recom, "2145"),
             ("RPIF", "M", (53.5, 61), irm, "1234"),
+            ("RPI8", "R", (63.15, 64.66), recom, "2145"),
+            ("RPI8", "M", (53.5, 61), irm, "1234"),
             ("RPIR", "", (63.15, 64.66), recom, "2145"),
             ("RPIM", "", (53.5, 61), irm, "1234"),
             ("RPIC", "", (58.10, 56.75), hlk, "1234"),
         ):
             board = budget.Board(budget.KICAD / name / (name + ".kicad_pcb"))
-            self.assertEqual(sum(p.startswith("PS1.") for p in board.pads), 8 if name == "RPIF" else 4)
+            self.assertEqual(sum(p.startswith("PS1.") for p in board.pads), 8 if name in ("RPIF", "RPI8") else 4)
             for n, endpoint in zip(order, ("RT1.2", "PL3.2", "U1.6", "U1.2")):
                 pad = "PS1." + prefix + n
                 board.branch(pad, endpoint)
@@ -47,8 +49,17 @@ class TraceTest(unittest.TestCase):
                     self.assertAlmostEqual(actual - datum, expected)
             for pad, pads in original.pads.items():
                 if pad.startswith(("PL", "U1.")):
-                    self.assertEqual(board.pads[pad], [(net.replace("RPI.", f"{name}."), xy)
-                                                       for net, xy in pads])
+                    for (net, (x, y)), (actual, pos) in zip(pads, board.pads[pad], strict=True):
+                        if name == "RPI8":
+                            if pad.startswith("U1."):
+                                y = 200 - y
+                            else:
+                                dx, dy = {"PL1": (0, -65), "PL2": (15, -64),
+                                          "PL3": (0, 0), "PL4": (0, 83.8)}[pad.split(".")[0]]
+                                x, y = x + dx, y + dy
+                        self.assertEqual(actual, net.replace("RPI.", f"{name}."))
+                        self.assertAlmostEqual(pos[0], x)
+                        self.assertAlmostEqual(pos[1], y)
 
     def check_supply_loop(self, folder):
 

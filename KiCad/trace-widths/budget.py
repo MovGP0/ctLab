@@ -19,7 +19,7 @@ DROP_V = 0.050
 RHO = 1.724e-5 * (1 + 0.00393 * (40 + RISE_C - 20))
 DETOUR = 1.25
 
-# PS1 pad functions follow the supplier drawings. RPIF has one eight-pad
+# PS1 pad functions follow the supplier drawings. RPIF and RPI8 each have one eight-pad
 # footprint, with exactly one four-pin module populated for each analysis.
 SUPPLIES = {
     # Board, pattern: default value, line, neutral, return, +5 V
@@ -29,6 +29,8 @@ SUPPLIES = {
     ("RPIC", None): ("HLK-30M05C", "1", "2", "3", "4"),
     ("RPIF", "R"): ("RACM30-05SK/277", "R2", "R1", "R4", "R5"),
     ("RPIF", "M"): ("RACM30-05SK/277", "M1", "M2", "M3", "M4"),
+    ("RPI8", "R"): ("RACM30-05SK/277", "R2", "R1", "R4", "R5"),
+    ("RPI8", "M"): ("RACM30-05SK/277", "M1", "M2", "M3", "M4"),
 }
 
 

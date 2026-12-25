@@ -1,5 +1,7 @@
 # RPIF · One carrier PCB for two isolated supplies
 
+The narrower [RPI8](../RPI8/README.md) has the same two supply choices, a rectangular Eurocard and an 8 HP plate. This RPIF version keeps the 10 HP hardware.
+
 [KiCad project](RPIF.kicad_pro) · [Schematic](RPIF.kicad_sch) · [Routed PCB](RPIF.kicad_pcb) · [Bare board quote files](../../Mechanical/RPI/Ordering/RPIF-quote.zip)
 
 **Engineering prototypes only. Hold fabrication and mains operation pending independent safety review.** Fit **one** solder-in power module at PS1. Both sets of holes are electrically connected, including the unused mains holes. Treat them as live whenever powered. This is an assembly choice. Changing the fitted module requires desoldering.

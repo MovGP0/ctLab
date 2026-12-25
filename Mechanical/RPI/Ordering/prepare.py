@@ -20,8 +20,10 @@ RPIF = {
 }
 
 
-def shopping(pattern=None):
+def shopping(pattern=None, compact=False):
     build = f"Pi5-C6-RPIF-{pattern}.csv" if pattern else "Pi5-C6.csv"
+    if compact:
+        build = f"Pi5-C6-RPI8-{pattern}.csv"
     orders = {build: {}}
     if not pattern:
         orders["Optional-rack.csv"] = {}
@@ -62,6 +64,27 @@ def shopping(pattern=None):
                     r["Notes"] += " NRND. Keep D6 suffix."
                 if ref == "EFPC6.PL1":
                     r["Notes"] = "EFP-C6 header mounts on rear."
+                if compact and assy == "RPI":
+                    for field in ("Reference", "Assembly", "Group", "Part or drawing"):
+                        r[field] = r[field].replace("RPIF", "RPI8")
+                    if ref == "RPI.U1 socket":
+                        r["Supplier"] = "Adafruit"
+                        r["Part or drawing"] = "1992"
+                        r["Description"] = "Tall 2x20 socket, 3 mm solder tails"
+                        r["Unit EUR net"] = r["Line EUR net"] = "3.00"
+                        r["Source URL"] = "https://www.adafruit.com/product/1992"
+                        r["Basis"] = "Allowance"
+                        r["Notes"] = "USD 2.95 listing. Measure mated height and qualify contact current before use."
+                    elif ref == "RPI Faceplate":
+                        r["Part or drawing"] = "RPI8-Panel.dxf"
+                        r["Notes"] += " 8 HP, 40.34 x 128.40 mm."
+                    elif ref == "RPI insert":
+                        r["Part or drawing"] = "RPI8/Insert-Pi5.stl"
+                    elif ref in ("Pi spacers in U1", "Pi bolt"):
+                        r["Part or drawing"] = r["Part or drawing"].replace("11 mm", "19 mm").replace("x 18", "x 25")
+                        r["Notes"] = "Provisional dimensions. Match measured J8 stack. Requote length."
+                    elif ref == "RPI.PCB":
+                        r["Notes"] += " Rectangular 160 x 100 mm with eight round NPTH. Requote."
                 # Keep the low-profile insert nuts separate from the Pi hardware.
                 key = (r["Supplier"], r["Part or drawing"], r["Unit"], r["Unit EUR net"],
                        r["Basis"], ref == "Pi nut")
@@ -94,13 +117,21 @@ def pack(name, files):
             archive.writestr(ZipInfo(path), data, compress_type=ZIP_DEFLATED)
 
 
-def panels():
+def panels(compact=False):
     files = {"Anfrage.txt": (HERE / "Anfrage.txt").read_bytes()}
     for part in ("RPI-Panel.dxf", "EFP-Panel.dxf", "EFP-Marking-only.dxf"):
         validate_dxf(part)
         folder = "MARK_ONLY/" if "Marking" in part else "CUT/"
         files[folder + part] = (CAD / part).read_bytes()
-    pack("Panels", files)
+    if compact:
+        from compact import SLOTS, WIDTH
+        validate_dxf("RPI8/RPI8-Panel.dxf", WIDTH, SLOTS)
+        del files["CUT/RPI-Panel.dxf"]
+        files["CUT/RPI8-Panel.dxf"] = (CAD / "RPI8/RPI8-Panel.dxf").read_bytes()
+        note = files["Anfrage.txt"].decode("utf8").replace("je 10 TE", "8 TE und 10 TE")
+        note = note.replace("RPI", "RPI8").replace("Fertigmaß je Platte", "Fertigmaß RPI8 40,34 × 128,40 mm und EFP")
+        files["Anfrage.txt"] = note.encode("utf8")
+    pack("Panels-RPI8" if compact else "Panels", files)
 
 
 def board(name):
@@ -124,13 +155,33 @@ def board(name):
     profile = files[name + "-Edge_Cuts.gm1"]
     xy = re.findall(rb"^X(\d+)Y(-?\d+)", profile, re.MULTILINE)
     size = tuple(max(map(int, axis)) - min(map(int, axis)) for axis in zip(*xy))
-    host = name in ("RPI", "RPIF")
-    if size != (160000000 if host else 43180000, 100000000) or profile.count(b"G02*") != (16 if host else 8):
+    host = name in ("RPI", "RPIF", "RPI8")
+    arcs = 0 if name == "RPI8" else 16 if host else 8
+    if size != (160000000 if host else 43180000, 100000000) or profile.count(b"G02*") != arcs:
         raise ValueError(f"{name} check outline or internal cutouts")
     pth = files[name + "-PTH.drl"].decode("ascii").splitlines()
     npth = files[name + "-NPTH.drl"].decode("ascii").splitlines()
-    if sum(line.startswith("X") for line in npth) != (4 if name == "EFP-C6" else 0):
+    if sum(line.startswith("X") for line in npth) != (8 if name == "RPI8" else 4 if name == "EFP-C6" else 0):
         raise ValueError(f"{name} check NPTH pattern")
+    if name == "RPI8":
+        # KiCad may lift the pen between any two edges.
+        edges = set()
+        last = None
+        for x, y, op in re.findall(rb"^X(\d+)Y(-?\d+)D0([12])", profile, re.MULTILINE):
+            if op == b"1":
+                edges.add(frozenset((last, (x, y))))
+            last = (x, y)
+        if (len(edges) != 4 or len(set(xy)) != 4 or profile.count(b"D01*") != 4
+                or any(len(e) != 2 or all(len(set(axis)) > 1 for axis in zip(*e)) for e in edges)
+                or any(sum(point in e for e in edges) != 2 for point in xy)):
+            raise ValueError("Check rectangular RPI8 perimeter")
+        if any("M15" in line or "G85" in line for line in pth + npth):
+            raise ValueError("Unexpected routed slots")
+        for drill in ("2.500", "2.700"):
+            tool = next(line.split("C")[0] for line in npth if line.endswith("C" + drill))
+            hits = npth[npth.index(tool)+1:]
+            if sum(line.startswith("X") for line in hits[:4]) != 4:
+                raise ValueError("Check RPI8 mounting holes")
     if not host:
         tool = next(line.split("C")[0] for line in pth if line.endswith("C1.500"))
         routes = [f"G00X70.94Y{y}\nM15\nG01X72.24Y{y}\nM16" for y in ("-121.9", "-133.1")]
@@ -143,6 +194,8 @@ if __name__ == "__main__":
     shopping()
     for pattern in RPIF:
         shopping(pattern)
+        shopping(pattern, compact=True)
     panels()
-    for design in ("RPI", "RPIF", "EFP-C6", "EFP"):
+    panels(compact=True)
+    for design in ("RPI", "RPIF", "RPI8", "EFP-C6", "EFP"):
         board(design)
