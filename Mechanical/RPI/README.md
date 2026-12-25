@@ -8,6 +8,10 @@ Open [Rack.sc](Rack.sc) in SolidCraft to see both units installed in the 19-inch
 
 **Prototype for mechanical review.** Confirm the guide location, rail thread and sample components against the actual rack before releasing the metalwork. The rack is an interface model with simplified profiles and fasteners. It is not a manufacturing drawing for the purchased chassis. The adjacent bays and rear are open to show placement. Do not energize this configuration. Refer to the [mains review](../../KiCad/RPI/README.md#power-and-safety-review). The completed equipment needs suitable protection against access, including through the connector window, blank bays, vents and rear, plus an independent chassis bonding, cable retention, insulation and cooling review.
 
+## Alternative Pi 5 carrier assemblies
+
+The [RPIF dual-pattern PCB](../../KiCad/RPIF/README.md) has two population previews. Open [RPIF with RECOM](RPIF-R-Module.sc) or [RPIF with Mean Well](RPIF-M-Module.sc) in SolidCraft. The dedicated boards have separate [RPIR](RPIR-Module.sc), [RPIM](RPIM-Module.sc) and [RPIC](RPIC-Module.sc) snapshots. All reuse the Pi 5 plate, insert, blocks and screws. These files embed the alternative populated PCB and are separate from the original build script outputs.
+
 ## Choose the display
 
 The [ESP32-S3 Feather](../../KiCad/EFP/README.md) on the left has a raised cover above the flush TFT. The [ESP32-C6 Waveshare](../../KiCad/EFP-C6/README.md) on the right places the connectors behind the screen. Choose the C6 for a flat surround and a larger display. Each replaces the other in the same 10 HP bay. Both use the same [plate](EFP-Panel.dxf), [marking](EFP-Marking-only.dxf), encoder location and link cable. The PCB, printed parts and spacers are specific to the chosen display.

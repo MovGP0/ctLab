@@ -17,6 +17,10 @@ The host ZIP and CSV assume the original HLK-30M05. Decide on [integrated filter
 
 These are allocations from the [base BOM](../BOM.csv) and [C6 replacement rows](../BOM-EFP-C6.csv). The suggested shops have not quoted. The €55 allowance for both plates includes €35 cutting and €20 finishing. The €29 PCB allowance covers one board of each kind. Compare the delivered price of the full batches, including setup, minimum quantities, VAT, freight and any import fees. Pack sizes, tools, labour, certification and spares are extra.
 
+## Dual-pattern carrier alternative
+
+For [RPIF](../../../KiCad/RPIF/README.md) choose **one** replacement shopping list. The [RECOM build](Pi5-C6-RPIF-R.csv) is estimated at €353.67 net and the [Mean Well build](Pi5-C6-RPIF-M.csv) at €347.29 net. Both assume the same PCB allowance and include the Pi 5, C6 and link. The [shared PCB quote archive](RPIF-quote.zip) has both four-pin drill patterns. Check all eight plated holes in the preview. The unused pattern is electrically live. The independent safety review also applies here. The original HLK-30M05 and the C-series variant require different boards.
+
 ## Check the fit before ordering custom parts
 
 1. Obtain or reuse a [4 GB Pi 5](https://www.berrybase.de/raspberry-pi-5-4gb-ram), one SSW-120-01-G-D and a [Waveshare ESP32-C6-LCD-1.47-M with headers](https://www.waveshare.com/product/esp32-c6-lcd-1.47.htm) with two SSW-109-01-G-S sockets. Check the rack guides, M2.5 strips, installed socket heights, encoder push travel and access for actual plugs.

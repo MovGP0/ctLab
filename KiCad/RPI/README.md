@@ -8,6 +8,8 @@
 
 See the [SolidCraft 3U assembly and fabrication notes](../../Mechanical/RPI/README.md) and [priced sourcing BOM](../../Mechanical/RPI/BOM.csv) for the [10 HP host module](../../Mechanical/RPI/RPI-Module.sc), mounting blocks and optional subrack.
 
+For a single PCB accepting either RECOM or Mean Well, open the [RPIF project](../RPIF/README.md).
+
 ## Choose the host
 
 One routed carrier accepts all four assemblies. Select the KiCad variant before exporting the BOM. Only U1 changes on the board. The checked-in BOM and the KiCad 3D view show the Pi 5. Use the [SolidCraft assemblies](../../Mechanical/RPI/README.md) to check the other port arrangements and [U1 options](../../Mechanical/RPI/U1-options.csv) for pricing. Fit **one** matching printed insert in the common unmarked metal plate.

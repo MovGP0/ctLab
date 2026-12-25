@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from budget import Board, COPPER_MM, DROP_V, HERE, KICAD, Load, RHO, measure, run, thermal_mm, write
+from budget import Board, COPPER_MM, DROP_V, HERE, KICAD, Load, RHO, SUPPLIES, measure, run, thermal_mm, write
 from return_plane import plane
 from routed import geometry, path_metrics, point
 
@@ -71,7 +71,7 @@ def operating_point(exe, folder, rpi, efp, case):
     def e(pin):
         return terminal(efp, pin)
 
-    for layout, nets in [(rpi, ["/DVcc", "/RPI.PL1:Pin1"]),
+    for layout, nets in [(rpi, ["/DVcc", rpi.board.branch("FS2.2", "PL1.1")[0]]),
                          (efp, [efp.board.branch("PL1.1", "D1.2")[0], efp.board.branch("D1.1", supply)[0]])]:
         for net in nets:
             graph = layout.graph[net]
@@ -86,7 +86,7 @@ def operating_point(exe, folder, rpi, efp, case):
                     edges.append((layout.board.name, net, layer, *xy, *other, length, width, resistance, a, b))
                     lines.append(f"Rt{len(edges)} {a} {b} {resistance:.14g}")
 
-    lines.extend([f"Vs {r('PS1.6')} 0 5", f"Ipi pi 0 {pi}",
+    lines.extend([f"Vs {r(rpi.positive)} 0 5", f"Ipi pi 0 {pi}",
                   f"Iled {r('PL2.3')} 0 0.015", f"Irx {r('U3.8')} 0 {receiver}",
                   f"Rfs {r('FS2.1')} {r('FS2.2')} 0.079",
                   f"Rxh1 {r('PL1.1')} lead 0.010", f"Rwire lead far {WIRE_OHM:.14g}",
@@ -119,16 +119,16 @@ def operating_point(exe, folder, rpi, efp, case):
         segments.append([label, *detail, width, ohm*1000, amps, thermal_mm(amps),
                          amps*ohm*1000, amps**2*ohm*1000,
                          "thermal" if width < thermal_mm(amps) else "OK"])
-    feed = drop(r("PS1.6"), r("FS2.1")) + drop(r("FS2.2"), r("PL1.1"))
+    feed = drop(r(rpi.positive), r("FS2.1")) + drop(r("FS2.2"), r("PL1.1"))
     display = drop(e("PL1.1"), e("D1.2")) + drop(e("D1.1"), e(supply)) if panel else 0.
-    assert abs(drop(r("PS1.6"), e(supply)) - feed - display
+    assert abs(drop(r(rpi.positive), e(supply)) - feed - display
                - (0.4 + panel*(.079 + .02 + WIRE_OHM) if panel else 0)) < 1e-7
     contacts = [drop(r(f"U1.{p}"), "PI") / .010 if p in pins else 0. for p in (2, 4)]
     assert abs(sum(contacts) - pi) < 1e-7
-    pin_drops = [drop(r("PS1.6"), r(f"U1.{p}")) for p in (2, 4)]
+    pin_drops = [drop(r(rpi.positive), r(f"U1.{p}")) for p in (2, 4)]
     pi_loss = sum(i*v for i, v in zip(contacts, pin_drops))
-    feeder_loss = (panel*feed + receiver*drop(r("PS1.6"), r("U3.8"))
-                   + .015*drop(r("PS1.6"), r("PL2.3")))
+    feeder_loss = (panel*feed + receiver*drop(r(rpi.positive), r("U3.8"))
+                   + .015*drop(r(rpi.positive), r("PL2.3")))
     assert abs(sum(row[-2] for row in segments)/1000 - pi_loss - feeder_loss - panel*display) < 1e-7
     j8_drop = max(v for i, v in zip(contacts, pin_drops) if i > 0)
     return segments, [total, *contacts, j8_drop, feed, display, voltage(e(supply)), pi_loss, feeder_loss]
@@ -160,13 +160,19 @@ def signal_cases(exe, folder, rpi, efp):
             if row["GPIO"]:
                 for load in ["i2c" if row["GPIO"] in ("2", "3") else "aux", "driver"]:
                     add(rpi, load, "U1." + row["J8"], "PL4." + row["PL4"])
-    for a, b in [("PL3.1", "FS1.1"), ("FS1.2", "RT1.1"), ("RT1.2", "L1.1"),
-                 ("L1.2", "PS1.1"), ("PL3.2", "L1.3"), ("L1.4", "PS1.2")]:
-        add(rpi, "primary", a, b)
-    for a, b in [("L1.1", "C1.1"), ("L1.3", "C1.2")]:
-        add(rpi, "cap", a, b)
-    for a, b in [("C1.1", "R1.1"), ("R1.2", "R2.1"), ("C1.2", "R2.2")]:
-        add(rpi, "bleed", a, b)
+    add(rpi, "primary", "PL3.1", "FS1.1")
+    add(rpi, "primary", "FS1.2", "RT1.1")
+    if rpi.board.name == "RPI":
+        for a, b in [("RT1.2", "L1.1"), ("L1.2", rpi.line),
+                     ("PL3.2", "L1.3"), ("L1.4", rpi.neutral)]:
+            add(rpi, "primary", a, b)
+        for a, b in [("L1.1", "C1.1"), ("L1.3", "C1.2")]:
+            add(rpi, "cap", a, b)
+        for a, b in [("C1.1", "R1.1"), ("R1.2", "R2.1"), ("C1.2", "R2.2")]:
+            add(rpi, "bleed", a, b)
+    else:
+        add(rpi, "primary", "RT1.2", rpi.line)
+        add(rpi, "primary", "PL3.2", rpi.neutral)
     for a, b in [("R4.2", "PL2.1"), ("U2.4", "R4.1"), ("PL2.7", "U3.3"),
                  ("PL2.9", "R5.1"), ("R5.2", "U3.2")]:
         add(rpi, "loop", a, b)
@@ -192,13 +198,20 @@ def result(thermal, drop):
 
 
 
-def analyze(exe, out, carrier, display_name="EFP"):
+def analyze(exe, out, carrier, display_name="EFP", pattern=None):
     ground = PANEL_PINS[display_name][1]
     rpi, efp = Layout(carrier), Layout(KICAD / display_name / (display_name + ".kicad_pcb"))
-    assert rpi.board.name == "RPI"
-    for layout, expected in [(rpi, {"R1": "750k", "R2": "750k", "R3": "10k", "R4": "220R",
+    key = rpi.board.name, pattern
+    if key not in SUPPLIES:
+        raise ValueError(f"Unknown carrier/pattern {key}. Select --pattern R or M for RPIF only.")
+    module, *pins = SUPPLIES[key]
+    rpi.line, rpi.neutral, rpi.negative, rpi.positive = ["PS1." + pin for pin in pins]
+    rpi.board.branch(rpi.negative, "U1.6")
+    rpi.board.branch(rpi.positive, "U1.2")
+    filtered = {"R1": "750k", "R2": "750k", "C1": "330n X2 310VAC"} if key[0] == "RPI" else {}
+    for layout, expected in [(rpi, {**filtered, "R3": "10k", "R4": "220R",
                                     "R5": "220R", "R6": "2k2", "R7": "1k", "R8": "1k",
-                                    "FS2": "T1A", "C1": "330n X2 310VAC", "PS1": "HLK-30M05"}),
+                                    "FS2": "T1A", "PS1": module}),
                              (efp, {"D1": "SS34", "R1": "10k", "R2": "10k", "R3": "10k"})]:
         for pin, value in expected.items():
             assert layout.board.values[pin] == value, (pin, value)
@@ -220,7 +233,7 @@ def analyze(exe, out, carrier, display_name="EFP"):
         r_loads = [{**{f"U1.{p}": pi / len(PI_RETURNS) for p in PI_RETURNS},
                     "PL1.2": panel, "U3.5": rx, "U2.3": .015} for _, pi, panel, rx, _ in CASES]
         e_loads = [{ground: panel} for _, _, panel, _, _ in CASES]
-        returns = plane(rpi, pitch, "PS1.3", r_loads)
+        returns = plane(rpi, pitch, rpi.negative, r_loads)
         display = plane(efp, pitch, "PL1.2", e_loads)
         for case, (rows, data), (rv, rp), (ev, ep) in zip(CASES, trials, returns, display):
             label, pi, panel, _, _ = case
@@ -263,6 +276,9 @@ if __name__ == "__main__":
     parser.add_argument("--carrier", type=Path, default=KICAD / "RPI/RPI.kicad_pcb")
     parser.add_argument("--panel", choices=PANEL_PINS, default="EFP")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--pattern", choices=("R", "M"), help="RPIF only, R for RECOM, M for Mean Well")
     args = parser.parse_args()
     output = args.out or KICAD / ("RPI" if args.panel == "EFP" else args.panel) / "power"
-    analyze(args.rspice, output, args.carrier, args.panel)
+    if args.carrier.stem != "RPI" and args.out is None:
+        output = args.carrier.parent / "power" / (args.pattern or "") / args.panel
+    analyze(args.rspice, output, args.carrier, args.panel, args.pattern)

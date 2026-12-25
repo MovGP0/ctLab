@@ -19,6 +19,19 @@ DROP_V = 0.050
 RHO = 1.724e-5 * (1 + 0.00393 * (40 + RISE_C - 20))
 DETOUR = 1.25
 
+# PS1 pad functions follow the supplier drawings. RPIF has one eight-pad
+# footprint, with exactly one four-pin module populated for each analysis.
+SUPPLIES = {
+    # Board, pattern: default value, line, neutral, return, +5 V
+    ("RPI", None): ("HLK-30M05", "1", "2", "3", "6"),
+    ("RPIR", None): ("RACM30-05SK/277", "2", "1", "4", "5"),
+    ("RPIM", None): ("IRM-30-5", "1", "2", "3", "4"),
+    ("RPIC", None): ("HLK-30M05C", "1", "2", "3", "4"),
+    ("RPIF", "R"): ("RACM30-05SK/277", "R2", "R1", "R4", "R5"),
+    ("RPIF", "M"): ("RACM30-05SK/277", "M1", "M2", "M3", "M4"),
+}
+
+
 # First token of the KiCad value. Revisit the fixtures if the board changes.
 DCG_VALUES = dict(R53="4R7", R54="47R", R55="470R", R56="0R47", R57="0R47")
 MODEL_VALUES = {
@@ -26,7 +39,8 @@ MODEL_VALUES = {
     "DCP": dict(C5="470µ", C6="470µ", C9="1000µ", C16="2200µ", C17="2200µ"),
     "PS3-2": dict(C3="470µ", C5="470µ", C9="1000µ", C10="1000µ", C15="470µ", C17="470µ"),
     "IFP": dict.fromkeys(["C9", "C10", "C11", "C12"], "470µ"),
-    "RPI": dict(PS1="HLK-30M05", U1="Raspberry", FS2="T1A"),
+    **{board: dict(PS1=pinout[0], U1="Raspberry", FS2="T1A")
+       for (board, pattern), pinout in SUPPLIES.items()},
     "EFP": dict(U1="TFT", D1="SS34"),
     "EFP-C6": dict(U1="ESP32-C6-LCD-1.47-M", D1="SS34"),
     "EDL": dict(R63="100R", R64="10R", R66="0R1", R68="1R"),
@@ -189,16 +203,24 @@ def cases(board):
         actual = board.values.get(ref, "")
         if actual.split()[:1] != [expected]:
             raise ValueError(f"{name}.{ref} expected {expected}, found {actual!r}. Review the RSpice model.")
-    if name == "RPI":
+    for (carrier, pattern), (_, line, neutral, ground, supply) in SUPPLIES.items():
+        if name != carrier:
+            continue
+        suffix = f" ({pattern})" if pattern else ""
         # Each pin tested independently at the entire load to bound asymmetric sharing.
         for pin in (2, 4):
-            yield "Pi feed bound", "Rpi", "PS1.6", f"U1.{pin}"
-        yield "Pi return", "Rpi", "U1.6", "PS1.3"
-        for a, b in [("PS1.6", "FS2.1"), ("FS2.2", "PL1.1"), ("PL1.2", "PS1.3")]:
-            yield "panel allowance", "Refp", a, b
-        for a, b in [("PL3.1", "FS1.1"), ("FS1.2", "RT1.1"), ("RT1.2", "L1.1"),
-                     ("L1.2", "PS1.1"), ("PL3.2", "L1.3"), ("L1.4", "PS1.2")]:
-            yield "primary DC sensitivity", "Rprimary", a, b
+            yield "Pi feed bound" + suffix, "Rpi", "PS1." + supply, f"U1.{pin}"
+        yield "Pi return" + suffix, "Rpi", "U1.6", "PS1." + ground
+        for a, b in [("PS1." + supply, "FS2.1"), ("FS2.2", "PL1.1"), ("PL1.2", "PS1." + ground)]:
+            yield "panel allowance" + suffix, "Refp", a, b
+        primary = [("PL3.1", "FS1.1"), ("FS1.2", "RT1.1")]
+        if name == "RPI":
+            primary.extend([("RT1.2", "L1.1"), ("L1.2", "PS1.1"),
+                            ("PL3.2", "L1.3"), ("L1.4", "PS1.2")])
+        else:
+            primary.extend([("RT1.2", "PS1." + line), ("PL3.2", "PS1." + neutral)])
+        for a, b in primary:
+            yield "primary DC sensitivity" + suffix, "Rprimary", a, b
     if name in {"EFP", "EFP-C6"}:
         supply, ground = ("U1.10", "U1.11") if name == "EFP-C6" else ("U1.19", "U1.4")
         for a, b in [("PL1.1", "D1.2"), ("D1.1", supply), (ground, "PL1.2")]:

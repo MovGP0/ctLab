@@ -1763,3 +1763,112 @@ EFP-C6,EFPC6.SW1,EC11E push,ctLab:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm
 EFP-C6,EFPC6.R1,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
 EFP-C6,EFPC6.R2,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
 EFP-C6,EFPC6.R3,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.PS1,RACM30-05SK/277,ctLab:ACDC_RACM30_or_IRM30,RACM30-K_277,alternate,RACM30-K_277.pdf,,https://recom-power.com/pdf/Powerline_AC-DC/RACM30-K_277.pdf
+RPIF,RPIF.PS1,IRM-30-5,ctLab:ACDC_RACM30_or_IRM30,IRM-30,alternate,IRM-30.pdf,,https://www.meanwell.com/Upload/PDF/IRM-30/IRM-30-SPEC.PDF
+RPIF,RPIF.PL3,230 V AC   L / N,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+RPIF,RPIF.PL4,GPIO / IDC34,ctLab:WR-BHD_61203421621_2x17_P2.54mm,61203421621,alternate,61203421621.pdf,,https://www.we-online.com/components/products/datasheet/61203421621.pdf
+RPIF,RPIF.FS1,T2A 250V,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIF,RPIF.RT1,5R / 5D-9,ctLab:MF72-005D9,MF72,original,MF72.pdf,,https://www.cantherm.com/wp-content/uploads/2018/08/MF72_AUG_2018.pdf
+RPIF,RPIF.RV1,10D471K,Varistor:RV_Disc_D12mm_W5.4mm_P7.5mm,MOV10D,original,MOV10D.pdf,,https://www.bourns.com/docs/Product-Datasheets/MOV10D.pdf
+RPIF,RPIF.C2,1µ 100V,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIF,RPIF.C3,220µ 25V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Panasonic-Aluminum-Catalog,original,Panasonic-Aluminum-Catalog.pdf,,https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf
+RPIF,RPIF.U1,Raspberry Pi 5,ctLab:RaspberryPi_Underside,RPi5-mechanical,original,RPi5-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+RPIF,RPIF.U2,74LVC1G07,Package_TO_SOT_SMD:SOT-23-5,SN74LVC1G07,original,SN74LVC1G07.pdf,,https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf
+RPIF,RPIF.R3,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.R4,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.C4,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIF,RPIF.PL2,Opto-Bus,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
+RPIF,RPIF.U3,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
+RPIF,RPIF.R5,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.R6,2k2,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.C5,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIF,RPIF.FS2,T1A,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIF,RPIF.PL1,EFP / UART,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,JST-XH,original,JST-XH.pdf,,https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf
+RPIF,RPIF.R7,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.R8,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIF,RPIF.U1,SocketDrawing,ctLab:RaspberryPi_Underside,Samtec-SSW,original,Samtec-SSW.pdf,,https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf
+RPIF,RPIF.U1,PowerNote,ctLab:RaspberryPi_Underside,RPi5-power,original,RPi5-power.pdf,,https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf
+RPIF,RPIF.U1,Raspberry Pi 3 Model B,ctLab:RaspberryPi_Underside,RPi3B-mechanical,original,RPi3B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf
+RPIF,RPIF.U1,Raspberry Pi 3 Model B+,ctLab:RaspberryPi_Underside,RPi3Bplus-mechanical,original,RPi3Bplus-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf
+RPIF,RPIF.U1,Raspberry Pi 4 Model B,ctLab:RaspberryPi_Underside,RPi4B-mechanical,original,RPi4B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf
+RPIR,RPIR.PS1,RACM30-05SK/277,ctLab:RACM30-05SK_277,RACM30-K_277,alternate,RACM30-K_277.pdf,,https://recom-power.com/pdf/Powerline_AC-DC/RACM30-K_277.pdf
+RPIR,RPIR.PL3,230 V AC   L / N,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+RPIR,RPIR.PL4,GPIO / IDC34,ctLab:WR-BHD_61203421621_2x17_P2.54mm,61203421621,alternate,61203421621.pdf,,https://www.we-online.com/components/products/datasheet/61203421621.pdf
+RPIR,RPIR.FS1,T2A 250V,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIR,RPIR.RT1,5R / 5D-9,ctLab:MF72-005D9,MF72,original,MF72.pdf,,https://www.cantherm.com/wp-content/uploads/2018/08/MF72_AUG_2018.pdf
+RPIR,RPIR.RV1,10D471K,Varistor:RV_Disc_D12mm_W5.4mm_P7.5mm,MOV10D,original,MOV10D.pdf,,https://www.bourns.com/docs/Product-Datasheets/MOV10D.pdf
+RPIR,RPIR.C2,1µ 100V,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIR,RPIR.C3,220µ 25V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Panasonic-Aluminum-Catalog,original,Panasonic-Aluminum-Catalog.pdf,,https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf
+RPIR,RPIR.U1,Raspberry Pi 5,ctLab:RaspberryPi_Underside,RPi5-mechanical,original,RPi5-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+RPIR,RPIR.U2,74LVC1G07,Package_TO_SOT_SMD:SOT-23-5,SN74LVC1G07,original,SN74LVC1G07.pdf,,https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf
+RPIR,RPIR.R3,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIR,RPIR.R4,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIR,RPIR.C4,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIR,RPIR.PL2,Opto-Bus,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
+RPIR,RPIR.U3,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
+RPIR,RPIR.R5,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIR,RPIR.R6,2k2,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIR,RPIR.C5,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIR,RPIR.FS2,T1A,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIR,RPIR.PL1,EFP / UART,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,JST-XH,original,JST-XH.pdf,,https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf
+RPIR,RPIR.R7,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIR,RPIR.R8,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIR,RPIR.U1,SocketDrawing,ctLab:RaspberryPi_Underside,Samtec-SSW,original,Samtec-SSW.pdf,,https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf
+RPIR,RPIR.U1,PowerNote,ctLab:RaspberryPi_Underside,RPi5-power,original,RPi5-power.pdf,,https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf
+RPIR,RPIR.U1,Raspberry Pi 3 Model B,ctLab:RaspberryPi_Underside,RPi3B-mechanical,original,RPi3B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf
+RPIR,RPIR.U1,Raspberry Pi 3 Model B+,ctLab:RaspberryPi_Underside,RPi3Bplus-mechanical,original,RPi3Bplus-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf
+RPIR,RPIR.U1,Raspberry Pi 4 Model B,ctLab:RaspberryPi_Underside,RPi4B-mechanical,original,RPi4B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf
+RPIM,RPIM.PS1,IRM-30-5,ctLab:IRM-30-5,IRM-30,alternate,IRM-30.pdf,,https://www.meanwell.com/Upload/PDF/IRM-30/IRM-30-SPEC.PDF
+RPIM,RPIM.PL3,230 V AC   L / N,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+RPIM,RPIM.PL4,GPIO / IDC34,ctLab:WR-BHD_61203421621_2x17_P2.54mm,61203421621,alternate,61203421621.pdf,,https://www.we-online.com/components/products/datasheet/61203421621.pdf
+RPIM,RPIM.FS1,T2A 250V,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIM,RPIM.RT1,5R / 5D-9,ctLab:MF72-005D9,MF72,original,MF72.pdf,,https://www.cantherm.com/wp-content/uploads/2018/08/MF72_AUG_2018.pdf
+RPIM,RPIM.RV1,10D471K,Varistor:RV_Disc_D12mm_W5.4mm_P7.5mm,MOV10D,original,MOV10D.pdf,,https://www.bourns.com/docs/Product-Datasheets/MOV10D.pdf
+RPIM,RPIM.C2,1µ 100V,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIM,RPIM.C3,220µ 25V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Panasonic-Aluminum-Catalog,original,Panasonic-Aluminum-Catalog.pdf,,https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf
+RPIM,RPIM.U1,Raspberry Pi 5,ctLab:RaspberryPi_Underside,RPi5-mechanical,original,RPi5-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+RPIM,RPIM.U2,74LVC1G07,Package_TO_SOT_SMD:SOT-23-5,SN74LVC1G07,original,SN74LVC1G07.pdf,,https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf
+RPIM,RPIM.R3,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIM,RPIM.R4,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIM,RPIM.C4,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIM,RPIM.PL2,Opto-Bus,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
+RPIM,RPIM.U3,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
+RPIM,RPIM.R5,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIM,RPIM.R6,2k2,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIM,RPIM.C5,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIM,RPIM.FS2,T1A,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIM,RPIM.PL1,EFP / UART,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,JST-XH,original,JST-XH.pdf,,https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf
+RPIM,RPIM.R7,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIM,RPIM.R8,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIM,RPIM.U1,SocketDrawing,ctLab:RaspberryPi_Underside,Samtec-SSW,original,Samtec-SSW.pdf,,https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf
+RPIM,RPIM.U1,PowerNote,ctLab:RaspberryPi_Underside,RPi5-power,original,RPi5-power.pdf,,https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf
+RPIM,RPIM.U1,Raspberry Pi 3 Model B,ctLab:RaspberryPi_Underside,RPi3B-mechanical,original,RPi3B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf
+RPIM,RPIM.U1,Raspberry Pi 3 Model B+,ctLab:RaspberryPi_Underside,RPi3Bplus-mechanical,original,RPi3Bplus-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf
+RPIM,RPIM.U1,Raspberry Pi 4 Model B,ctLab:RaspberryPi_Underside,RPi4B-mechanical,original,RPi4B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf
+RPIC,RPIC.PS1,HLK-30M05C,ctLab:HLK-30M05C,HLK-30M05C,alternate,HLK-30M05C.pdf,,https://www.hlktech.com/en/Goods-331.html
+RPIC,RPIC.PL3,230 V AC   L / N,ctLab:TerminalBlock_MetzConnect_Type175_RT02702HBLC_1x02_P7.50mm_Horizontal,Metz-863710,original,Metz-863710.pdf,,https://www.metz-connect.com/externalfiles/311751/863710.PDF
+RPIC,RPIC.PL4,GPIO / IDC34,ctLab:WR-BHD_61203421621_2x17_P2.54mm,61203421621,alternate,61203421621.pdf,,https://www.we-online.com/components/products/datasheet/61203421621.pdf
+RPIC,RPIC.FS1,T2A 250V,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIC,RPIC.RT1,5R / 5D-9,ctLab:MF72-005D9,MF72,original,MF72.pdf,,https://www.cantherm.com/wp-content/uploads/2018/08/MF72_AUG_2018.pdf
+RPIC,RPIC.RV1,10D561K,Varistor:RV_Disc_D12mm_W6.1mm_P7.5mm,MOV10D,original,MOV10D.pdf,,https://www.bourns.com/docs/Product-Datasheets/MOV10D.pdf
+RPIC,RPIC.C2,1µ 100V,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIC,RPIC.C3,220µ 25V,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Panasonic-Aluminum-Catalog,original,Panasonic-Aluminum-Catalog.pdf,,https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf
+RPIC,RPIC.U1,Raspberry Pi 5,ctLab:RaspberryPi_Underside,RPi5-mechanical,original,RPi5-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf
+RPIC,RPIC.U2,74LVC1G07,Package_TO_SOT_SMD:SOT-23-5,SN74LVC1G07,original,SN74LVC1G07.pdf,,https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf
+RPIC,RPIC.R3,10k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIC,RPIC.R4,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIC,RPIC.C4,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIC,RPIC.PL2,Opto-Bus,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,61201021621,alternate,61201021621.pdf,,https://www.we-online.com/components/products/datasheet/61201021621.pdf
+RPIC,RPIC.U3,6N137,Package_DIP:DIP-8_W7.62mm,6N137,original,6N137.pdf,,https://www.vishay.com/docs/84732/6n137_vo2601_vo2611.pdf
+RPIC,RPIC.R5,220R,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIC,RPIC.R6,2k2,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIC,RPIC.C5,100n,Capacitor_SMD:C_1206_3216Metric,VJ-Commercial,original,VJ-Commercial.pdf,,https://www.vishay.com/docs/45199/vjcommercialseries.pdf
+RPIC,RPIC.FS2,T1A,ctLab:Fuse_Littelfuse_372_D8.50mm,Littelfuse-372,alternate,Littelfuse-372.pdf,,https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e
+RPIC,RPIC.PL1,EFP / UART,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,JST-XH,original,JST-XH.pdf,,https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf
+RPIC,RPIC.R7,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIC,RPIC.R8,1k,Resistor_SMD:R_1206_3216Metric,D-CRCW,original,D-CRCW.pdf,,https://www.vishay.com/docs/20008/dcrcw.pdf
+RPIC,RPIC.U1,SocketDrawing,ctLab:RaspberryPi_Underside,Samtec-SSW,original,Samtec-SSW.pdf,,https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf
+RPIC,RPIC.U1,PowerNote,ctLab:RaspberryPi_Underside,RPi5-power,original,RPi5-power.pdf,,https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf
+RPIC,RPIC.U1,Raspberry Pi 3 Model B,ctLab:RaspberryPi_Underside,RPi3B-mechanical,original,RPi3B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/520-raspberry-pi-3-model-b/documents/RP-008335-DS-1-raspberry-pi-3-b-mechanical-drawing.pdf
+RPIC,RPIC.U1,Raspberry Pi 3 Model B+,ctLab:RaspberryPi_Underside,RPi3Bplus-mechanical,original,RPi3Bplus-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/532-raspberry-pi-3-model-b-plus/documents/RP-008337-DS-2-raspberry-pi-3-b-plus-mechanical-drawing.pdf
+RPIC,RPIC.U1,Raspberry Pi 4 Model B,ctLab:RaspberryPi_Underside,RPi4B-mechanical,original,RPi4B-mechanical.pdf,,https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf

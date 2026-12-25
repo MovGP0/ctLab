@@ -1,6 +1,6 @@
 # ctLab datasheets
 
-The 26 KiCad board projects contain 1,751 component instances. Their fields point to 165 distinct source addresses after removing page anchors. The local archive has 163 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
+The 30 KiCad board projects contain 1,839 component instances. Their fields point to 168 distinct source addresses after removing page anchors. The local archive has 163 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once.
 
 Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. PDFs are tracked alongside their checksums. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs. Restore the user-supplied drawing and both Hi-Link manufacturer PDFs from Git. Restore ESP32-C6-LCD-1.47-mechanical.pdf from Git or extract it from the linked manufacturer archive. Hi-Link uses temporary download links. See the [module revision warning](../KiCad/RPI/README.md#module-revisions) before ordering. Verification uses Python 3.11 or newer.
 
@@ -174,6 +174,6 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 | Samtec-SSW | [Samtec-SSW.pdf](Samtec-SSW.pdf) | [original](https://suddendocs.samtec.com/prints/ssw-1xx-xx-xxx-x-xx-xxx-xx-mkt.pdf) | EFP, EFP-C6, RPI |
 | ESP32-C6-LCD-1.47 | [ESP32-C6-LCD-1.47.pdf](ESP32-C6-LCD-1.47.pdf) | [manufacturer](https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf) | EFP-C6 |
 | ESP32-C6-LCD-1.47-mechanical | [ESP32-C6-LCD-1.47-mechanical.pdf](ESP32-C6-LCD-1.47-mechanical.pdf) | [manufacturer archive](https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47-3D_Drawing.rar) | EFP-C6 |
-| HLK-30M05C | [HLK-30M05C.pdf](HLK-30M05C.pdf) | [manufacturer](https://www.hlktech.com/en/Goods-331.html) | RPI alternative |
-| IRM-30 | [IRM-30.pdf](IRM-30.pdf) | [manufacturer](https://www.meanwell.com/Upload/PDF/IRM-30/IRM-30-SPEC.PDF) | RPI alternative |
-| RACM30-K_277 | [RACM30-K_277.pdf](RACM30-K_277.pdf) | [manufacturer](https://recom-power.com/pdf/Powerline_AC-DC/RACM30-K_277.pdf) | RPI alternative |
+| HLK-30M05C | [HLK-30M05C.pdf](HLK-30M05C.pdf) | [manufacturer](https://www.hlktech.com/en/Goods-331.html) | RPIC |
+| IRM-30 | [IRM-30.pdf](IRM-30.pdf) | [manufacturer](https://www.meanwell.com/Upload/PDF/IRM-30/IRM-30-SPEC.PDF) | RPIM, RPIF |
+| RACM30-K_277 | [RACM30-K_277.pdf](RACM30-K_277.pdf) | [manufacturer](https://recom-power.com/pdf/Powerline_AC-DC/RACM30-K_277.pdf) | RPIR, RPIF |

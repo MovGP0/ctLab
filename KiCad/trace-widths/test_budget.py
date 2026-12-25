@@ -12,6 +12,43 @@ class TraceTest(unittest.TestCase):
         for project in ("RPI", "EFP-C6"):
             with self.subTest(project=project):
                 self.check_supply_loop(budget.KICAD / project / "power")
+        for project, pattern in budget.SUPPLIES:
+            if project == "RPI":
+                continue
+            for panel in ("EFP", "EFP-C6"):
+                with self.subTest(project=project, pattern=pattern, panel=panel):
+                    folder = budget.KICAD / project / "power" / (pattern or "") / panel
+                    self.check_supply_loop(folder)
+                    with (folder / "signals.csv").open(encoding="utf-8") as file:
+                        inputs = {r["to_pin"] for r in csv.DictReader(file) if r["to_pin"].startswith("PS1.")}
+                    self.assertEqual(inputs, {"PS1." + pin for pin in budget.SUPPLIES[project, pattern][1:3]})
+
+    def test_supply_patterns(self):
+        # Independent top views in mm, measured from each module's upper-left corner.
+        # Mean Well publishes a bottom view. RECOM position 3 is absent on single outputs.
+        recom = {"1": (3.38, 9.84), "2": (3.38, 30.16), "4": (49.1, 20), "5": (49.1, 9.84)}
+        irm = {"1": (4, 4.5), "2": (4, 10), "3": (65.5, 4.5), "4": (65.5, 13.5)}
+        hlk = {"1": (3.35, 25.89), "2": (3.35, 20.81), "3": (54.15, 2.53), "4": (54.15, 10.15)}
+        original = budget.Board(budget.KICAD / "RPI/RPI.kicad_pcb")
+        for name, prefix, origin, drawing, order in (
+            ("RPIF", "R", (63.15, 64.66), recom, "2145"),
+            ("RPIF", "M", (53.5, 61), irm, "1234"),
+            ("RPIR", "", (63.15, 64.66), recom, "2145"),
+            ("RPIM", "", (53.5, 61), irm, "1234"),
+            ("RPIC", "", (58.10, 56.75), hlk, "1234"),
+        ):
+            board = budget.Board(budget.KICAD / name / (name + ".kicad_pcb"))
+            self.assertEqual(sum(p.startswith("PS1.") for p in board.pads), 8 if name == "RPIF" else 4)
+            for n, endpoint in zip(order, ("RT1.2", "PL3.2", "U1.6", "U1.2")):
+                pad = "PS1." + prefix + n
+                board.branch(pad, endpoint)
+                (_, xy), = board.pads[pad]
+                for actual, datum, expected in zip(xy, origin, drawing[n]):
+                    self.assertAlmostEqual(actual - datum, expected)
+            for pad, pads in original.pads.items():
+                if pad.startswith(("PL", "U1.")):
+                    self.assertEqual(board.pads[pad], [(net.replace("RPI.", f"{name}."), xy)
+                                                       for net, xy in pads])
 
     def check_supply_loop(self, folder):
 

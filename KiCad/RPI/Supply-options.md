@@ -4,6 +4,10 @@
 
 The [current PCB](RPI.kicad_pcb), [parts list](../../Mechanical/RPI/Ordering/Pi5-C6.csv) and [quote archive](../../Mechanical/RPI/Ordering/RPI-quote.zip) are for the original HLK-30M05 only. None of these alternatives fits that footprint. Hold fabrication and mains operation for [independent review](README.md#power-and-safety-review).
 
+## Routed prototypes
+
+The [RPIF shared board](../RPIF/README.md) accepts either RECOM or Mean Well at assembly time. One physical PCB and separate BOM selections cover both options. The unused mains holes remain live. For a single pattern use [RPIR](../RPIR/README.md), [RPIM](../RPIM/README.md) or [RPIC](../RPIC/README.md) for the experimental Hi-Link C series. All use the original rack geometry. The original RPI layout remains unchanged.
+
 ## What is already isolated
 
 PS1 provides galvanic isolation between the mains input and the 5 V output. The exported KiCad netlist connects PL3 line through FS1, RT1 and L1 pins 1–2 to PS1 pin 1. Neutral goes through L1 pins 3–4 to PS1 pin 2. Both windings carry mains. L1 suppresses common-mode interference. The [8 mm PCB clearance rule](RPI.kicad_dru) protects the separate primary and secondary nets outside PS1 and remains a design target with any module.
