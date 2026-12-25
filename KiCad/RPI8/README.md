@@ -25,11 +25,12 @@ The [bare PCB quote package](../../Mechanical/RPI/Ordering/RPI8-quote.zip) has f
 | --- | --- | --- |
 | Pad prefix | R | M |
 | Pi 5 KiCad BOM | [Default](BOM.csv) | [Pi5_IRM](BOM-IRM.csv) |
-| Pi 5 and EFP-C6 in existing rack | [€350.56](../../Mechanical/RPI/Ordering/Pi5-C6-RPI8-R.csv) | [€344.18](../../Mechanical/RPI/Ordering/Pi5-C6-RPI8-M.csv) |
+| Pi 5 and EFP-C6, one PCB pair allocated | [€330.73](../../Mechanical/RPI/Ordering/Pi5-C6-RPI8-R.csv) | [€324.35](../../Mechanical/RPI/Ordering/Pi5-C6-RPI8-M.csv) |
+| One build buying both five-board lots | €367.69 | €361.31 |
 | SolidCraft host | [R module](../../Mechanical/RPI/RPI8/RPI8-R-Module.sc) | [M module](../../Mechanical/RPI/RPI8/RPI8-M-Module.sc) |
 | Rack with EFP-C6 | [R assembly](../../Mechanical/RPI/RPI8/Rack-R-C6.sc) | [M assembly](../../Mechanical/RPI/RPI8/Rack-M-C6.sc) |
 
-Estimates are net before VAT and shipping. Both retain the €20 carrier PCB allowance. Confirm hardware, plate, insert and socket prices. For Pi3B, Pi3Bplus and Pi4B select the matching BOM variant, with the _IRM suffix for Mean Well. PS1 defaults to the R model in KiCad. To see the M package, hide the R model and show M in footprint properties. The eight BOM combinations share one PCB. The KiCad Pi model always represents Pi 5.
+Estimates are net before VAT and shipping. The [cost comparison](../../Mechanical/RPI/Ordering/Cost-estimate.md) uses €8.30 per carrier and €0.94 per display PCB from five-piece orders. The narrower plate saves an estimated €0.07. No outline discount is assumed. Confirm hardware, plate, insert and socket prices. For Pi3B, Pi3Bplus and Pi4B select the matching BOM variant, with the _IRM suffix for Mean Well. PS1 defaults to the R model in KiCad. To see the M package, hide the R model and show M in footprint properties. The eight BOM combinations share one PCB. The KiCad Pi model always represents Pi 5.
 
 ## Mechanical checks
 

@@ -1,6 +1,6 @@
 """Make local quote files only. Run from the repository root with KiCad 10."""
 import csv
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import re
 import subprocess
@@ -18,6 +18,36 @@ RPIF = {
     "R": ("RACM30-05SK/277", "RS Austria", "https://at.rs-online.com/web/p/acdc-wandler/2745363", "17.71"),
     "M": ("IRM-30-5", "DigiKey DE", "https://www.digikey.de/en/products/detail/mean-well-usa-inc/IRM-30-5/7704672", "11.33"),
 }
+
+
+# 2026-12-25 dimension-only PCBWay estimates and ECB reference conversion.
+# See Cost-estimate.md for fabrication settings, plate model and limitations.
+USD_PER_EUR = Decimal("1.0695")
+PCB_LOT = 5
+PCB_USD = {"RPI.PCB": Decimal("44.41"), "EFPC6.PCB": Decimal("5.00")}
+
+
+def money(value):
+    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def plate_saving():
+    # The validated DXFs have identical cuts apart from two shorter outside edges.
+    # Interpolate gross AlMg3 material and laser rates between 2 mm and 3 mm.
+    width_change = Decimal("0.05050") - Decimal("0.04034")
+    sheet = width_change * Decimal("0.12840") * (32 + 47) / 2
+    laser = 2 * width_change * (Decimal("1.65") + Decimal("2.34")) / 2
+    return money((sheet + laser) / Decimal("1.23"))
+
+
+def estimate_board(row, ref):
+    dollars = PCB_USD[ref]
+    cost = money(dollars / USD_PER_EUR / PCB_LOT)
+    row["Unit EUR net"] = row["Line EUR net"] = str(cost)
+    row["Basis"] = "Calculator"
+    check = "Verify PS1 drill fit." if ref == "RPI.PCB" else "Verify both plated SW1 slots."
+    row["Notes"] = (f"One of {PCB_LOT}. PCBWay USD {dollars} per lot, 2026-12-25. "
+                    f"Dimensions only. {check} See Cost-estimate.md for full lot costs and review limits.")
 
 
 def shopping(pattern=None, compact=False):
@@ -56,6 +86,11 @@ def shopping(pattern=None, compact=False):
                     r["Source URL"] = "https://www.pcbway.com/QuickOrderOnline.aspx"
                     r["Notes"] += " " + ("Verify PS1 drill fit." if assy == "RPI"
                                          else "Confirm both short plated slots at SW1.")
+                    if pattern:
+                        estimate_board(r, ref)
+
+                if pattern and ref == "EFP Faceplate":
+                    r["Notes"] = "10 HP display plate. Confirm separate pricing if ordered alone. Deburr both sides."
                 if ref in ("EFP Faceplate", "RPI Faceplate", "RPI finish", "EFP Legend"):
                     r["Supplier"] = "AMT"
                     r["Source URL"] = "https://amt-gmbh-metal.de/laserschneiden/"
@@ -77,7 +112,11 @@ def shopping(pattern=None, compact=False):
                         r["Notes"] = "USD 2.95 listing. Measure mated height and qualify contact current before use."
                     elif ref == "RPI Faceplate":
                         r["Part or drawing"] = "RPI8-Panel.dxf"
-                        r["Notes"] += " 8 HP, 40.34 x 128.40 mm."
+                        cost = money(Decimal(r["Unit EUR net"]) - plate_saving())
+                        r["Unit EUR net"] = r["Line EUR net"] = str(cost)
+                        r["Basis"] = "Allowance"
+                        r["Notes"] = ("8 HP, 40.34 x 128.40 mm. Estimated material and cut saving only. "
+                                      "See Cost-estimate.md. Confirm stock, deburring and finish for both plates.")
                     elif ref == "RPI insert":
                         r["Part or drawing"] = "RPI8/Insert-Pi5.stl"
                     elif ref in ("Pi spacers in U1", "Pi bolt"):
@@ -108,7 +147,15 @@ def shopping(pattern=None, compact=False):
             writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows[k] for k in sorted(rows))
-        print(filename, len(rows), "lines, EUR", sum(Decimal(r["Line EUR net"]) for r in rows.values()))
+        total = sum(Decimal(r["Line EUR net"]) for r in rows.values())
+        print(filename, len(rows), "lines, EUR", total)
+        if pattern:
+            pcbs = [r for r in rows.values() if r["Basis"] == "Calculator"]
+            if len(pcbs) != len(PCB_USD) or any(r["Qty"] != "1" for r in pcbs):
+                raise ValueError("Check host and display quantities before pricing PCB lots")
+            allocated = sum(Decimal(r["Line EUR net"]) for r in pcbs)
+            lots = money(sum(PCB_USD.values()) / USD_PER_EUR)
+            print("One prototype buying both PCB lots, EUR", total - allocated + lots)
 
 
 def pack(name, files):

@@ -2,6 +2,10 @@
 
 For the [8 HP rectangular host](../../../KiCad/RPI8/README.md), choose the [RECOM](Pi5-C6-RPI8-R.csv) or [Mean Well](Pi5-C6-RPI8-M.csv) shopping list and the matching [PCB](RPI8-quote.zip) and [panel pair](Panels-RPI8-quote.zip) quote files. These prototypes use a tall socket, 19 mm nominal spacers and the inserts in [RPI8](../RPI8/). Confirm the mechanical stack and mains safety before ordering.
 
+The [RPI8 and RPIF cost comparison](Cost-estimate.md) separates buying full PCB lots from consuming one pair. Budget **€361.31 net with Mean Well or €367.69 with RECOM** for a single RPI8 build buying five boards of each kind. Allocating one pair gives €324.35 and €330.73 respectively. Freight, tax and any supplier adjustments are extra.
+
+## Original 10 HP host
+
 Use the [52-line shopping list](Pi5-C6.csv) for **one** Pi 5 and Waveshare assembly in an existing rack. It combines matching parts by supplier. Quantities are per build. The [four optional rack lines](Optional-rack.csv) cover the reference chassis and attachments. Check the contents of the chassis kit before buying strips or guides separately.
 
 **Prototype quotation files only.** Complete the [independent mains safety review](../../../KiCad/RPI/README.md#power-and-safety-review) before releasing the carrier for manufacture or applying power. Confirm the power module, connector fit, front-panel protection and enclosure with real samples. KiCad checks do not certify the rack.
@@ -21,7 +25,7 @@ These are allocations from the [base BOM](../BOM.csv) and [C6 replacement rows](
 
 ## Dual-pattern carrier alternative
 
-For [RPIF](../../../KiCad/RPIF/README.md) choose **one** replacement shopping list. The [RECOM build](Pi5-C6-RPIF-R.csv) is estimated at €353.67 net and the [Mean Well build](Pi5-C6-RPIF-M.csv) at €347.29 net. Both assume the same PCB allowance and include the Pi 5, C6 and link. The [shared PCB quote archive](RPIF-quote.zip) has both four-pin drill patterns. Check all eight plated holes in the preview. The unused pattern is electrically live. The independent safety review also applies here. The original HLK-30M05 and the C-series variant require different boards.
+For [RPIF](../../../KiCad/RPIF/README.md) choose **one** replacement shopping list. The [RECOM build](Pi5-C6-RPIF-R.csv) is estimated at €333.91 net and the [Mean Well build](Pi5-C6-RPIF-M.csv) at €327.53 net. Both allocate one pair of PCBs from five-piece lots and include the Pi 5, C6 and link. The [shared PCB quote archive](RPIF-quote.zip) has both four-pin drill patterns. Check all eight plated holes in the preview. The unused pattern is electrically live. The independent safety review also applies here. The original HLK-30M05 and the C-series variant require different boards.
 
 ## Check the fit before ordering custom parts
 
@@ -37,7 +41,7 @@ For the Feather alternative use [BOM.csv](../BOM.csv) with RPI, EFP and Link (�
 
 [German inquiry and DXFs](Panels-quote.zip) · [Read the inquiry](Anfrage.txt) · [Dimension table](../README.md#dimensions-and-installation)
 
-Request **one of each** in 2.5 mm EN AW-5754, deburred on both faces, clear anodizing priced separately. Each plate is 50.50 × 128.40 mm. Use only the two CUT drawings for through cuts. The separate MARK_ONLY drawing is optional dark PUSH / SET lettering on the control plate. Leave RPI blank. Use a manual inquiry for marking so the shop preserves the shared origin.
+Request **one of each** in 2.5 mm EN AW-5754, deburred on both faces, clear anodizing priced separately. The 10 HP plates measure 50.50 × 128.40 mm. For [RPI8](Panels-RPI8-quote.zip) the host plate measures 40.34 × 128.40 mm and the EFP plate stays at 10 HP. Use only the two CUT drawings for through cuts. The separate MARK_ONLY drawing is optional dark PUSH / SET lettering on the control plate. Leave RPI blank. Use a manual inquiry for marking so the shop preserves the shared origin.
 
 Both plates leave 3.00 − 3.30/2 = **1.35 mm** between each rail slot and the outside edge. On EFP, 10.40 − 7.47 − 3.40/2 = **1.23 mm** between the window and the upper left screw hole. The right side mirrors it. Ask for the finished tolerances and flatness. The ±0.10 mm in the inquiry is a target for discussion given the 0.30 mm panel gap and 0.25 mm insert clearance per side.
 
@@ -56,6 +60,8 @@ Request a comparison from [PCBWay](https://www.pcbway.com/QuickOrderOnline.aspx)
 | Quote file | Size in mm | Check in the manufacturer's preview |
 | --- | --- | --- |
 | [RPI](RPI-quote.zip) | 160 × 100 | Stepped open cutout, internal corner radii and eight unplated circular profile cuts, four Ø2.5 and four Ø2.7 |
+| [RPIF](RPIF-quote.zip) | 160 × 100 | Stepped opening and both PS1 patterns |
+| [RPI8](RPI8-quote.zip) | 160 × 100 | Rectangular perimeter, eight round mounting drills and both PS1 patterns |
 | [EFP-C6](EFP-C6-quote.zip) | 43.18 × 100 | Four Ø3.0 profile cuts, four additional Ø2.3 non-plated holes and two plated encoder slots |
 | [EFP](EFP-quote.zip) | 43.18 × 100 | Feather alternative only. Four Ø3.0 profile cuts and two plated encoder slots |
 

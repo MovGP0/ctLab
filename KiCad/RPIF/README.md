@@ -18,7 +18,8 @@ The 160 × 100 mm carrier retains the original [Pi host interfaces and setup](..
 | Return, positive | R4, R5 | M3, M4 |
 | Pi 5 BOM | [Default](BOM.csv) | [Pi5_IRM](BOM-IRM.csv) |
 | Other KiCad variants | Pi3B, Pi3Bplus, Pi4B | Pi3B_IRM, Pi3Bplus_IRM, Pi4B_IRM |
-| Shopping list with Pi 5 and flat display | [€353.67 net estimate](../../Mechanical/RPI/Ordering/Pi5-C6-RPIF-R.csv) | [€347.29 net estimate](../../Mechanical/RPI/Ordering/Pi5-C6-RPIF-M.csv) |
+| Pi 5 and flat display, one PCB pair allocated | [€333.91 net estimate](../../Mechanical/RPI/Ordering/Pi5-C6-RPIF-R.csv) | [€327.53 net estimate](../../Mechanical/RPI/Ordering/Pi5-C6-RPIF-M.csv) |
+| [One build buying both five-board lots](../../Mechanical/RPI/Ordering/Cost-estimate.md) | €370.87 net | €364.49 net |
 | SolidCraft with Pi 5 | [RECOM assembly](../../Mechanical/RPI/RPIF-R-Module.sc) | [Mean Well assembly](../../Mechanical/RPI/RPIF-M-Module.sc) |
 | Preview | ![RECOM fitted](RPIF-R.png) | ![Mean Well fitted](RPIF-M.png) |
 
