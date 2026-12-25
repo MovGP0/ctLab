@@ -1,21 +1,34 @@
-# RPI8 and RPIF prototype costs
+# RPI8 delivered cost for five carriers
 
-Updated 25 December 2026 for a Pi 5 with 4 GB, EFP-C6, cable, both plates and mounting hardware in an existing rack. All amounts are net estimates in euros before freight, tax, import charges, labour and certification. Only PCB and plate costs were revisited. Existing allowances for components, printed parts and hardware still apply.
+Estimated for Austria using the 25 December 2026 BOM and board pricing. Five complete sets for self-assembly, no new Raspberry Pis, racks, ESP32 panels or display cables. Includes the on-board PL1 and fuse so a display can be added later. Reuse existing rack wiring, guides and Opto-Bus cables. Select one column for the entire order.
 
-| Carrier and supply | One build buying both PCB lots | One build allocating one PCB pair |
+| Five units, EUR | [Mean Well](RPI8-5-M.csv) | [RECOM](RPI8-5-R.csv) |
 | --- | ---: | ---: |
-| [RPI8 · Mean Well](Pi5-C6-RPI8-M.csv) | **361.31** | **324.35** |
-| [RPI8 · RECOM](Pi5-C6-RPI8-R.csv) | 367.69 | 330.73 |
-| [RPIF · Mean Well](Pi5-C6-RPIF-M.csv) | 364.49 | 327.53 |
-| [RPIF · RECOM](Pi5-C6-RPIF-R.csv) | 370.87 | 333.91 |
+| Five bare PCBs, one lot | 41.52 | 41.52 |
+| Components, sockets and five power supplies | 131.70 | 163.60 |
+| Five 8 HP plates, laser cut | 87.15 | 87.15 |
+| Clear anodizing | 50.00 | 50.00 |
+| Five printed port inserts | 60.00 | 60.00 |
+| Ten brackets, screws, nuts, washers and sleeves | 42.50 | 42.50 |
+| **Parts before tax** | **412.87** | **444.77** |
+| Freight allowance | 57.57 | 76.57 |
+| Austrian VAT, 20% including freight | 94.09 | 104.27 |
+| **Delivered estimate** | **564.53** | **625.61** |
+| **Per host** | **112.91** | **125.12** |
 
-The first column pays for ten bare boards and components for **one** build. Four pairs remain. The CSV totals use the second column. For a first order, replace €9.24 with €46.20 once, adding €36.96. Other part pack sizes may also affect checkout.
+**PCBs and finished metal plates alone** cost €178.67 net. Allowing €7.62 for PCB freight, €10 for plate delivery and 20% VAT gives €235.55 delivered for five pairs. Skipping anodizing would save €60 including VAT if quoted separately. The printed inserts are separate from the plates.
 
-**Stock hardware option.** If the [bracket fit trial](../Stock-fit/README.md) succeeds, the estimated saving of €41.62 per host brings the first-build totals to €319.69 for Mean Well or €326.07 for RECOM, assuming single-piece purchases. Keep the table above as the baseline until the plate and PCB have been checked with real hardware.
+## Freight assumptions
 
-## What changed
+- [PCBWay](https://www.pcbway.com/QuickOrderOnline.aspx) showed USD 8.15 for the five-board shipment, approximately €7.62.
+- [DigiKey Austria](https://www.digikey.at/de/help-support/delivery-information) lists free shipping from €75 and €25 below. The electronics basket is €104.45 with Mean Well or €47.80 without the supplies.
+- [RS Austria](https://at.rs-online.com/web/content/hilfe/hilfe-inhalte/lieferung) lists €14.95 below €50 and €8.95 below €100. Assume a single RS shipment for brackets (€10.20) and any RECOM supplies (€88.55). Confirm Austrian availability at the German bracket allowance.
+- Allow €10 each for plate and insert delivery plus €15 for consolidated hardware, socket and connector sourcing. Supplier links identify parts. The estimate assumes small parts can be grouped into these shipments.
+- Apply the [Austrian standard VAT rate](https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html) once to net prices and freight. Excludes tools, labour, certification, additional import handling and excess pack quantities. No volume discounts assumed. The metalwork, inserts and consolidated freight are budget allowances. A €600 budget for Mean Well leaves roughly €35 headroom.
 
-RPI8 saves an estimated €3.18 against RPIF with the same supply. The socket accounts for €3.11 of that difference and the smaller plate for about €0.07. The socket change was already included in the previous RPI8 estimate. Switching the PCB allowance from €29 to €9.24 per pair reduces either design's allocated cost by €19.76. That change comes from pricing five of each design. The material and work needed for one set of plates are still budgeted separately.
+## Optional Pi 5 and C6 build
+
+Including a purchased Pi 5, control module and cable, one allocated PCB pair costs €282.73 for the Mean Well build or €289.11 for RECOM, all components included. Buying both five-board lots for one assembly raises those totals to €319.69 and €326.07 respectively, before VAT and shipping. These figures are separate from the five-host order above.
 
 ## Bare board comparison
 
@@ -23,23 +36,12 @@ The [PCBWay calculator](https://www.pcbway.com/QuickOrderOnline.aspx) showed the
 
 | Bare board | Size in mm | Five in USD | Five in EUR | One in EUR |
 | --- | --- | ---: | ---: | ---: |
-| RPI8 or RPIF | 160 × 100 | 44.41 | 41.52 | 8.30 |
+| RPI8 | 160 × 100 | 44.41 | 41.52 | 8.30 |
 | EFP-C6 | 43.18 × 100 | 5.00 | 4.68 | 0.94 |
 | Both | | 49.41 | 46.20 | 9.24 |
 
 USD amounts were divided by 1.0695 USD per EUR using the [ECB reference rate](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) for 24 December 2026. Lot and unit amounts are rounded independently. Global Standard Shipping to Austria showed USD 8.15 and USD 5.76 for separate shipments, about €13.01 combined. A consolidated shipment may differ. No freight is included in the table.
 
-The RPIF outline has 682 mm of straight edges and 65.35 mm of circular openings. RPI8 has 520 mm of edges and moves the eight openings to drilling. That eliminates 227.35 mm of drawn profile, although a factory may already drill the circles. Both occupy 160 cm² of rectangular stock. The calculator gives the same base price, so the estimate assigns **€0 PCB discount** for the geometry alone. Only matched reviews of the [RPIF](RPIF-quote.zip) and [RPI8](RPI8-quote.zip) files could establish a difference. [PCBWay lists possible extra charges](https://www.pcbway.com/helpcenter/paymentproblems/What_PCBs_will_be_charged_of_extra_cost_.html).
+## Metalwork
 
-## Laser-cut host plate
-
-| Drawing | Width × height in mm | Blank area in mm² | Cut length in mm | Contours | Cutting allowance |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [10 HP](../RPI-Panel.dxf) | 50.50 × 128.40 | 6,484.20 | 624.12 | 10 | €17.50 |
-| [8 HP](../RPI8/RPI8-Panel.dxf) | 40.34 × 128.40 | 5,179.66 | 603.80 | 10 | €17.43 |
-
-The blank shrinks by 20.1%, but only two outside edges shorten. Total laser travel decreases by 3.3%. The 10 HP display plate stays at €17.50 and the two finishes at €20 combined. Both finished plates together are estimated at **€54.93**, down from €55.
-
-[Cut It Fast's AlMg3 rates](https://cutitfast.pl/de/laserschneiden-preise) provide a comparison for the variable costs. Their published 2 and 3 mm rates bracket the specified 2.5 mm stock. Linear interpolation gives €39.50/m² of blank and €1.995/m of cut including the vendor's 23% VAT. The estimated saving is (0.001304544 m² × 39.50 + 0.02032 m × 1.995) / 1.23 ≈ €0.075 before rounding. The calculation uses full precision and rounds once to €0.07. Both plates retain their original material and thickness.
-
-This is a sensitivity estimate applied to the previous budget. [AMT](https://amt-gmbh-metal.de/laserschneiden/) has not priced these drawings. Setup, piercings, deburring and finish are held constant. Minimum charges or nesting could erase the difference. Keep the [prototype release checks](../../../KiCad/RPI8/README.md) in place before manufacture.
+Allow €17.43 to cut each 40.34 × 128.40 × 2.5 mm AlMg3 plate plus €10 for finishing. The [panel inquiry](Anfrage-RPI8-5.txt) requests a batch quote. The 10 closed contours include four Ø2.8 holes. Check [vendor constraints](README.md#laser-cut-plates) and [bracket dimensions](../Stock-fit/README.md) before releasing the order.

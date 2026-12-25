@@ -1,0 +1,24 @@
+Angebotsanfrage · 5 identische Frontplatten für 3 HE, 8 TE
+
+Guten Tag,
+
+bitte bieten Sie mir fünf Stück nach RPI8-Panel.dxf an, einschließlich
+Versand nach Österreich. Die Anfrage dient der Kalkulation. Die
+Fertigungsfreigabe erfolgt gesondert nach der mechanischen Prüfung.
+
+Aluminium EN AW-5754 (AlMg3), vorzugsweise H22, 2,50 mm dick.
+Fertigmaß 40,34 × 128,40 mm. Bitte laserschneiden und beidseitig entgraten.
+Die Vorderseite ist Sichtfläche. Keine Beschriftung. Bitte naturfarbenes
+Eloxieren für alle fünf Platten als eigene Position ausweisen.
+
+Die DXF zeigt die Vorderseite in mm, Maßstab 1:1, Nullpunkt links unten.
+Die zehn geschlossenen Konturen einschließlich Außenkontur zeigen das
+Fertigmaß. Bitte die Schnittfuge selbst kompensieren. Vier Langlöcher
+5,90 × 3,30 mm lassen je 1,35 mm Steg zur Außenkante. Die vier runden
+Bohrungen sind Ø2,80 mm ohne Gewinde. Sind ±0,10 mm für Breite, Fenster
+und Lochpositionen nach dem Eloxieren erreichbar?
+
+Bitte Mindestauftragswert, Rüstkosten, Gesamtpreis, Lieferzeit, Steuer
+und Versand getrennt angeben. Bitte Änderungen vorab abstimmen.
+
+Vielen Dank und freundliche Grüße

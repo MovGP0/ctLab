@@ -19,16 +19,10 @@ DROP_V = 0.050
 RHO = 1.724e-5 * (1 + 0.00393 * (40 + RISE_C - 20))
 DETOUR = 1.25
 
-# PS1 pad functions follow the supplier drawings. RPIF and RPI8 each have one eight-pad
+# PS1 pad functions follow the supplier drawings. RPI8 has one eight-pad
 # footprint, with exactly one four-pin module populated for each analysis.
 SUPPLIES = {
     # Board, pattern: default value, line, neutral, return, +5 V
-    ("RPI", None): ("HLK-30M05", "1", "2", "3", "6"),
-    ("RPIR", None): ("RACM30-05SK/277", "2", "1", "4", "5"),
-    ("RPIM", None): ("IRM-30-5", "1", "2", "3", "4"),
-    ("RPIC", None): ("HLK-30M05C", "1", "2", "3", "4"),
-    ("RPIF", "R"): ("RACM30-05SK/277", "R2", "R1", "R4", "R5"),
-    ("RPIF", "M"): ("RACM30-05SK/277", "M1", "M2", "M3", "M4"),
     ("RPI8", "R"): ("RACM30-05SK/277", "R2", "R1", "R4", "R5"),
     ("RPI8", "M"): ("RACM30-05SK/277", "M1", "M2", "M3", "M4"),
 }
@@ -216,11 +210,7 @@ def cases(board):
         for a, b in [("PS1." + supply, "FS2.1"), ("FS2.2", "PL1.1"), ("PL1.2", "PS1." + ground)]:
             yield "panel allowance" + suffix, "Refp", a, b
         primary = [("PL3.1", "FS1.1"), ("FS1.2", "RT1.1")]
-        if name == "RPI":
-            primary.extend([("RT1.2", "L1.1"), ("L1.2", "PS1.1"),
-                            ("PL3.2", "L1.3"), ("L1.4", "PS1.2")])
-        else:
-            primary.extend([("RT1.2", "PS1." + line), ("PL3.2", "PS1." + neutral)])
+        primary.extend([("RT1.2", "PS1." + line), ("PL3.2", "PS1." + neutral)])
         for a, b in primary:
             yield "primary DC sensitivity" + suffix, "Rprimary", a, b
     if name in {"EFP", "EFP-C6"}:

@@ -32,7 +32,7 @@ def strip(work):
     name = "SCHROFF-60807-181-trial"
     b.box("Trial card", 0, 0, 0, 20, 100, 1.6, b.BLUE)
     for i, y in enumerate((5.55, 94.45)):
-        b.cyl(f"PCB clearance {i+1}", [3.57, y, -1], 2.8, 4, cut="Trial card")
+        b.cyl(f"PCB clearance {i+1}", [5.70, y, -1], 2.8, 4, cut="Trial card")
     old = b.OUT
     try:
         b.OUT = TRIAL

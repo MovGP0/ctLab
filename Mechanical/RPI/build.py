@@ -23,7 +23,6 @@ RACK_X = -.15
 SPAN = 84 * 5.08
 BAY = 50.5
 PITCH = 10 * 5.08
-MODULES = ('RPI', 'EFP')
 HEIGHT = 128.4
 THICK = 2.5
 BOARD = 30.32
@@ -37,12 +36,10 @@ ENC = TOP - 77.5
 LCD = 79.218
 EARS = (5.5,45)
 PILLARS = [(x, y) for x in (EFP_X-17.78, EFP_X+17.78) for y in (TOP-5.08, TOP-96.52)]
-ANGLES = [TOP - .0254 * y for y in (220, 3720)]
 SLOTS = [(x, y) for x in (7.45, BAY-7.45) for y in (3, 125.4)]
 cmds = []
 colors = {}
 hardware = []
-TABS = (39.2,107.2)
 # Port centres from the bottom of the Pi board, in front view.
 PORTS = {
     "Pi3": (("LAN",10.25),("USB2",29),("USB2",47)),
@@ -91,20 +88,13 @@ def panel(module):
     box("Faceplate", 0,0,0,BAY,HEIGHT,"plate",AL)
     for i,(x,y) in enumerate(SLOTS):
         window(f"Rail slot {i+1}",x,y,5.9,3.3,1.64)
-    if module == "RPI":
-        window("Replaceable insert",33.4,73.2,23.8,60,1.5)
-        for i,y in enumerate(TABS):
-            cyl(f"Insert fixing {i+1}",[36.4,y,-1],2.8,"plate + 2",cut="Faceplate")
-        for i,y in enumerate(ANGLES):
-            cyl(f"Card fixing {i+1}",[22,y,-1],3.4,"plate + 2",cut="Faceplate")
-    else:
-        cmd("parameters.add", name="shaftClearance", expression="12.5 mm")
-        window("TFT bezel seat",EFP_X,86,29.7,57.5,1.5)
-        for i,x in enumerate(EARS):
-            cyl(f"Bezel fixing {i}",[x,82,-1],2.8,"plate + 2",cut="Faceplate")
-        for i,(x,y) in enumerate(PILLARS):
-            cyl(f"Display fixing {i+1}",[x,y,-1],3.4,"plate + 2",cut="Faceplate")
-        cyl("Knob throat",[EFP_X,ENC,-1],"shaftClearance","plate + 2",cut="Faceplate")
+    cmd("parameters.add", name="shaftClearance", expression="12.5 mm")
+    window("TFT bezel seat",EFP_X,86,29.7,57.5,1.5)
+    for i,x in enumerate(EARS):
+        cyl(f"Bezel fixing {i}",[x,82,-1],2.8,"plate + 2",cut="Faceplate")
+    for i,(x,y) in enumerate(PILLARS):
+        cyl(f"Display fixing {i+1}",[x,y,-1],3.4,"plate + 2",cut="Faceplate")
+    cyl("Knob throat",[EFP_X,ENC,-1],"shaftClearance","plate + 2",cut="Faceplate")
 
 
 def run(args, data=None):
@@ -141,42 +131,15 @@ def plate_files(work, module):
     return plate
 
 
-def board(work, module, alternate=False):
+def board(work, module):
     matrix = {
-        "RPI": [[0,0,-1,BOARD],[0,1,0,TOP],[1,0,0,FRONT]],
         "EFP": [[1,0,0,EFP_X-21.59],[0,1,0,TOP],[0,0,1,EFP_Z]],
         "EFP-C6": [[1,0,0,EFP_X-21.59],[0,1,0,TOP],[0,0,1,EFP_Z-C6_SHIFT]],
     }[module]
     path = Path("KiCad")/module/(module+".kicad_pcb")
-    p = work / ("carrier.step" if alternate else module+".step")
-    options = []
-    if alternate:
-        # Keep the PCB and every part except the default Pi 5 assembly.
-        refs = re.findall(r'\(property "Reference" "(RPI\.[^"]+)"',path.read_text(encoding="utf-8"))
-        refs.remove("RPI.U1")
-        options = ["--component-filter", ",".join(refs)]
-    run([CLI,"pcb","export","step","--user-origin","50x50mm","--force",*options,"-o",p,path])
-    if alternate:
-        step = p.read_text(encoding="utf-8",errors="replace")
-        assert "'RPI.U1'" not in step and all(f"'{ref}'" in step for ref in refs)
+    p = work / (module+".step")
+    run([CLI,"pcb","export","step","--user-origin","50x50mm","--force","-o",p,path])
     cmd("file.insert_step",path=str(p.resolve()),name=module,link=False,matrix=matrix)
-
-
-def insert(model, standalone=False):
-    # The ears seat on the back of the metal. Set the STL minimum to (0,0,0).
-    x,y,z = (-21.75,-35.2,3.2) if standalone else (0,0,0)
-    face = 1.6 if model=="Pi3" else 2.4
-    body = "Port insert"
-    box(body,x+21.75,y+43.45,z-.2,23.3,59.5,face+.2,DARK)
-    bevel(body,[[x+a,y+b,z+1] for a in (21.75,45.05) for b in (43.45,102.95)],1.3,"Outer corners")
-    for i,cy in enumerate(TABS):
-        box(f"Ear {i}",x+32.4,y+cy-(4 if i==0 else 5.7),z-3.2,8,9.7,3.2,join=body)
-        cyl(f"Through hole {i}",[x+36.4,y+cy,z-4],2.8,5,cut=body)
-    for i,(kind,offset) in enumerate(PORTS[model]):
-        lo,hi,r = (26.9,42.3,8.7) if kind=="LAN" else (24.55,42.25,8.2)
-        cy = y+45.2+offset
-        box(f"{kind} opening {i}",x+lo,cy-r,z-1,hi-lo,2*r,5,cut=body)
-        bevel(body,[[x+a,cy+b,z+1] for a in (lo,hi) for b in (-r,r)],.6,f"Opening corners {i}")
 
 
 def bezel(standalone=False, flat=False):
@@ -209,7 +172,7 @@ def hood(body,x,y,z):
     bevel(body,[[x+a,y+LCD-16.1,z+2] for a in (15.85,34.65)],.6,"Glass corners")
 
 
-def insert_file(work, model, draw=insert):
+def insert_file(work, model, draw=None):
     if model in ("EFP","EFP-C6"):
         bezel(True,model=="EFP-C6")
     else:
@@ -232,7 +195,7 @@ def insert_file(work, model, draw=insert):
     return bodies["Port insert"]["volume_mm3"]
 
 
-def earlier_pi(model, gap=11):
+def earlier_pi(model, gap):
     # Simplified mating envelopes for the older boards in the same J8 fixture.
     seat = 41.405
     box(model,seat,45.2,-85.4,1.6,56,85,"#108849")
@@ -255,13 +218,6 @@ def earlier_pi(model, gap=11):
     for i,(z,w) in enumerate([(-74.2,9),(-53.4,16)] if model=="Pi3"
                              else [(-74.2,9),(-59.6,8),(-46,8)]):
         box(f"Side port {i}",seat-5,43.2,z-w/2,5,11,w,STEEL)
-
-
-def tapped_block(name, y, x=18.81):
-    # Subtractive drill envelopes at nominal thread diameter. No threads shown.
-    box(name,x,y-4,-10,10,8,10,DARK)
-    cyl(name+" M3 front",[x+3.19,y,-7],3,8,cut=name)
-    cyl(name+" M2 side",[x+5.8,y,-4.063],2,5,axis=X,cut=name)
 
 
 def knob(shift=0):
@@ -308,43 +264,12 @@ def display_mountings(shift=0):
             screw(f"LCD fixing {i}",[x,y,EFP_Z-shift],2,12,(0,0,-1))
 
 
-def carrier_mountings():
-    for i,y in enumerate(ANGLES,1):
-        tapped_block(f"Angle {i}",y)
-        screw(f"Carrier front {i}",[22,y,2.5],3,8)
-        screw(f"Carrier side {i}",[BOARD,y,-4.063],2,5,X)
-    # Spacers are part of the U1 KiCad assembly. Through bolts secure both boards.
-    for i,(x,y) in enumerate([(x,y) for x in (78.5,136.5) for y in (16.5,65.5)],1):
-        p = [BOARD-1.51,TOP-y,FRONT+x]
-        screw(f"Pi bolt {i}",p,2.5,18,(-1,0,0),NYLON)
-        sleeve(f"Pi nut {i}",[BOARD+12.695,*p[1:]],X,5.2,2.5,2.3,NYLON)
-
-
 def rail_screws():
     for i,(x,y) in enumerate(SLOTS,1):
         screw(f"Rail screw {i}",[x,y,2.5],2.5,8)
 
 
-def cable(shift=0):
-    # Mating envelopes from header mouths to wire exits, with the contacts hidden.
-    box("XH carrier plug",14.725,27.2,-22.05,7,5,10.8,NYLON)
-    end_x = PITCH + EFP_X
-    exit_z,loop_z = -27.685-shift,-103-shift/2
-    box("XH panel plug",end_x-5.4,53.15,exit_z,10.8,5,7,NYLON)
-    # Pass between the Pi 4 audio jack and micro-HDMI instead of over the jack.
-    points = [[14.725,29.7,-16.65],[8,29.7,-16.65],[8,29.7,-39.5],
-              [8,62,-39.5],[33.5,62,-39.5],[33.5,39,-39.5],
-              [55,39,-39.5],[55,39,loop_z],[end_x,39,loop_z],
-              [end_x,55.65,loop_z],[end_x,55.65,exit_z]]
-    anchors = [dict(occurrence="RPI unit" if i<6 else "EFP unit",point=p,
-                    **(dict(round=True,radius=5) if 0<i<len(points)-1 else {}))
-               for i,p in enumerate(points)]
-    cmd("route.create",anchors=anchors,name="Panel link",od=4)
-    cmd("route.body",route="Panel link",name="Bundled four wires",body_name="Panel loom")
-    colors.setdefault(BLUE,[]).append("Panel loom")
-
-
-def frame(host_pitch=PITCH):
+def frame(host_pitch):
     # 3U, 84 HP. Coordinates of the rack ears are symmetric about the subrack.
     for i, y in enumerate((-.8,119.2)):
         for j,z in enumerate((-12,-172,-234)):
@@ -380,48 +305,21 @@ def frame(host_pitch=PITCH):
                 screw(f"Frame bolt {i}-{j}-{k}",[x,y,z],4,10,(side,0,0))
 
 
-def module_files(work, module, model="Pi5"):
+def module_files(work, module):
     flat = module=="EFP-C6"
     panel("EFP" if flat else module)
-    if module != "RPI":
-        shift = C6_SHIFT if flat else 0
-        knob(shift)
-        display_mountings(shift)
-        bezel(flat=flat)
-        for i,x in enumerate(EARS):
-            screw(f"Bezel bolt {i}",[x,82,2.5],2.5,8)
-            sleeve(f"Bezel nut {i}",[x,82,-5.2],Z,5.8,2.5,2,NYLON)
-        panel_marks("EFP")
-    else:
-        carrier_mountings()
-        insert(model)
-        for i,y in enumerate(TABS):
-            screw(f"Insert bolt {i}",[36.4,y,2.5],2.5,8)
-            sleeve(f"Insert nut {i}",[36.4,y,-5.2],Z,5.8,2.5,2,NYLON)
-        if model!="Pi5":
-            earlier_pi(model)
+    shift = C6_SHIFT if flat else 0
+    knob(shift)
+    display_mountings(shift)
+    bezel(flat=flat)
+    for i,x in enumerate(EARS):
+        screw(f"Bezel bolt {i}",[x,82,2.5],2.5,8)
+        sleeve(f"Bezel nut {i}",[x,82,-5.2],Z,5.8,2.5,2,NYLON)
+    panel_marks("EFP")
     rail_screws()
-    board(work,module,model!="Pi5")
+    board(work,module)
     cmd("view.save",name="Controls",camera=dict(target=[BAY/2,64.2,0],yaw=0,pitch=1.570796,distance=196))
-    return make(module+("-" + model if model!="Pi5" else "")+"-Module",work,step=True)
-
-
-def pair(host="RPI-Module",display="EFP"):
-    # Keep both inserts independent. Only the rack harness spans the two positions.
-    for index,module in enumerate(MODULES):
-        path = OUT/(host+".step" if module == "RPI" else display+"-Module.step")
-        cmd("file.insert_step",path=str(path),name=module+" unit",link=False,
-            matrix=[[1,0,0,index*PITCH],[0,1,0,0],[0,0,1,0]])
-    cable(C6_SHIFT if display=="EFP-C6" else 0)
-
-
-def rack_files(work,display="EFP"):
-    frame()
-    covers()
-    pair(display=display)
-    cmd("view.save",name="Controls",camera=dict(target=[50.65,64.2,0],yaw=0,pitch=1.570796,distance=196))
-    cmd("view.save",name="Subrack",camera=dict(target=[213.21,64.2,-85],yaw=-.26,pitch=1.24,distance=555))
-    return make("Rack" if display=="EFP" else "Rack-C6",work,step=True)
+    return make(module+"-Module",work,step=True)
 
 
 def panel_marks(module):
@@ -507,11 +405,8 @@ def validate_dxf(name, width=BAY, slots=SLOTS):
         expected = [(0,width,0,128.4)]
         expected.extend((x-2.95,x+2.95,y-1.65,y+1.65) for x,y in slots)
         if Path(name).name=="RPI8-Panel.dxf":
-            assert holes=={(22,19.712,3.4),(22,108.612,3.4),(11.2,21.2,2.8),(11.2,89.2,2.8)}
+            assert holes=={(23.625,14.7,2.8),(23.625,113.7,2.8),(11.2,21.2,2.8),(11.2,89.2,2.8)}
             expected.append((5.835,29.635,25.2,85.2))
-        elif name=="RPI-Panel.dxf":
-            assert holes=={(22,19.712,3.4),(22,108.612,3.4),(36.4,39.2,2.8),(36.4,107.2,2.8)}
-            expected.append((21.5,45.3,43.2,103.2))
         else:
             assert holes=={(x,y,3.4) for x in (7.47,43.03) for y in (17.68,109.12)}|{(25.25,36.7,12.5),(5.5,82,2.8),(45,82,2.8)}
             expected.append((10.4,40.1,57.25,114.75))
@@ -519,42 +414,6 @@ def validate_dxf(name, width=BAY, slots=SLOTS):
     else:
         assert all(0<=x[0]<x[1]<=BAY and 0<=y[0]<y[1]<=HEIGHT for x,y in loops)
     print(name,len(holes)+len(loops),"closed contours")
-
-
-def validate(work, rack, plates, modules):
-    for module in MODULES:
-        validate_dxf(module+"-Panel.dxf")
-        if module == "EFP":
-            validate_dxf("EFP-Marking-only.dxf")
-        else:
-            assert not (OUT/"RPI-Marking-only.dxf").exists()
-        holes = inspect(module+"-Panel","inspect.holes")["holes"]
-        assert len(holes)==(4 if module=="RPI" else 7)
-        assert all(h["through"] and abs(h["depth"]-THICK)<.001 for h in holes)
-        # Disjoint X extents stay disjoint through any straight forward withdrawal.
-        # Both modules here are unplugged and the rack cable is removed.
-        for body in modules[module].values():
-            assert -.001 <= body["bbox"]["min"][0] and body["bbox"]["max"][0] <= BAY+.001,body["name"]
-        assert abs(modules[module]["Faceplate"]["volume_mm3"]-plates[module]["volume_mm3"])<.002
-    assert abs(PITCH-BAY-.30)<.001
-    spans = sorted((round(b["bbox"]["min"][0],3),round(b["bbox"]["max"][0],3))
-                   for name,b in rack.items() if name.startswith("Faceplate"))
-    assert spans == [(0,50.5),(50.8,101.3)], spans
-    info = work/"parameter-test.json"
-    run([SC,"eval",OUT/"EFP-Panel.sc","--param","shaftClearance=13 mm","--json-out",info,"--quiet"])
-    v = json.loads(info.read_bytes())["bodies"][0]["volume_mm3"]
-    expected_change = math.pi*(13**2-12.5**2)*THICK/4
-    assert abs(plates["EFP"]["volume_mm3"]-v-expected_change)<.002
-    for i,axis in enumerate([(-28.09,454.51),(-2.05,130.45),(-235.5,17)]):
-        for end,fun,opt in zip(axis,(min,max),("min","max")):
-            assert abs(fun(a["bbox"][opt][i] for a in rack.values())-end)<.002
-    for name in ("RPI-Module","EFP-Module","Rack"):
-        check=inspect(name,"inspect.interference",skip_within="component")
-        assert check["pairs_not_checked"]==0 and check["count"]==0,check["interferences"][:4]
-        print(name,check["checked"],"bodies checked across components. No overlaps.")
-    length=rack["Panel loom"]["volume_mm3"]/(math.pi*2**2)
-    assert abs(length-289.08)<.01 and len(hardware)==62
-    print(round(length,2),"mm cable centreline, 62 screws total")
 
 
 def snapshot(name, output, x,y,z,distance,width,height,yaw=0,pitch=math.pi/2):
@@ -568,11 +427,11 @@ def check_bom():
         purchases = list(csv.DictReader(stream))
     with (OUT/"BOM-EFP-C6.csv").open(encoding="utf-8-sig", newline="") as stream:
         alternate = list(csv.DictReader(stream))
-    for board in ("RPI", "EFP", "EFP-C6"):
+    for board in ("RPI8", "EFP", "EFP-C6"):
         items = [r for r in purchases+alternate if r["Assembly"]==board]
         assert sum(int(r["Qty"]) for r in items if r["Part or drawing"]=="M2.5 x 8")==6
         expected = {board.split("-")[0]+"-Panel.dxf"}
-        if board != "RPI":
+        if board != "RPI8":
             expected.add("EFP-Marking-only.dxf")
         assert {r["Part or drawing"] for r in items if r["Part or drawing"].endswith(".dxf")} == expected
         with (Path("KiCad")/board/"BOM.csv").open(encoding="utf-8-sig", newline="") as stream:
@@ -586,50 +445,20 @@ def check_bom():
     total = sum(Decimal(row["Line EUR net"]) for row in purchases)
     print(len(purchases), "purchasing lines,", total, "EUR net including rack")
     print("C6 panel substitution",sum(Decimal(r["Line EUR net"]) for r in alternate),"EUR net")
-    base = sum(Decimal(r["Line EUR net"]) for r in purchases
-               if r["Assembly"]=="RPI" and r["Reference"]!="RPI.U1")
-    with (OUT/"U1-options.csv").open(newline="") as stream:
+    with (OUT/"U1-options.csv").open(encoding="utf-8-sig", newline="") as stream:
         options = {r["KiCad variant"]:r for r in csv.DictReader(stream)}
     for key,model in zip(("Pi3B","Pi3Bplus","Pi4B","Default"),("Pi3","Pi3","Pi4","Pi5")):
         row = options[key]
-        assert row["Printed insert"]=="Insert-"+model+".stl"
+        assert row["Printed insert"]=="RPI8/Insert-"+model+".stl"
         assert row["EFP and Link"]==("Omit" if model=="Pi3" else "Optional")
-        assert Decimal(row["RPI subtotal EUR net"])==base+Decimal(row["EUR net"])
         variants = [] if key=="Default" else ["--variant",key]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"variant.csv"
             run([CLI,"sch","export","bom",*variants,"--fields","Reference,Value,MPN,Datasheet",
-                 "-o",path,"KiCad/RPI/RPI.kicad_sch"])
+                 "-o",path,"KiCad/RPI8/RPI8.kicad_sch"])
             with path.open(encoding="utf-8-sig",newline="") as f:
-                u1 = next(r for r in csv.reader(f) if r[0]=="RPI.U1")
-            assert u1[1]==u1[2]==row["RPI.U1"] and u1[3].startswith("https://"),u1
-
-
-def compare_hosts(work,modules,volumes):
-    glass = [b["bbox"] for b in modules["EFP"].values()
-             if abs(b["bbox"]["max"][0]-32.65)<.01 and abs(b["bbox"]["max"][1]-93.118)<.01]
-    assert len(glass)==1 and abs(glass[0]["max"][2]-THICK)<.01,glass
-    print("TFT face",round(glass[0]["max"][2],3),"mm above seat")
-    for module,model in (("RPI","Pi5"),("EFP","EFP")):
-        assert abs(modules[module]["Port insert"]["volume_mm3"]-volumes[model])<.002
-    for model in ("Pi3","Pi4"):
-        host = "RPI-"+model+"-Module"
-        bodies = module_files(work,"RPI",model)
-        assert abs(bodies["Port insert"]["volume_mm3"]-volumes[model])<.002
-        assert all(0<=b["bbox"]["min"][0] and b["bbox"]["max"][0]<=BAY for b in bodies.values())
-        check = inspect(host,"inspect.interference",skip_within="component")
-        assert check["pairs_not_checked"]==check["count"]==0,check["interferences"][:4]
-    pair("RPI-Pi4-Module")
-    assembly = str(work/"Pi4-pair")
-    make(assembly,work)
-    check = inspect(assembly,"inspect.interference",skip_within="component")
-    assert check["pairs_not_checked"]==check["count"]==0,check["interferences"][:4]
-    for i,name in enumerate(("RPI-Pi3-Module","RPI-Pi4-Module","RPI-Module","EFP-Module")):
-        cmd("file.insert_step",path=str(OUT/(name+".step")),name=name,link=False,
-            matrix=[[1,0,0,i*55],[0,1,0,0],[0,0,1,0]])
-    run([SC,"run","-","--out",work/"Variants.step","--quiet"],json.dumps(cmds).encode())
-    cmds.clear()
-    snapshot(work/"Variants","Variants",107.75,64.2,0,179,1640,1010)
+                u1 = next(r for r in csv.reader(f) if r[0]=="RPI8.U1")
+            assert u1[1]==u1[2]==row["RPI8.U1"] and u1[3].startswith("https://"),u1
 
 
 def check_waveshare(work, step):
@@ -655,7 +484,6 @@ def c6_files(work):
     volume = insert_file(work,"EFP-C6")
     knob(C6_SHIFT)
     make("Knob-C6",work,step=True)
-    first = len(hardware)
     bodies = module_files(work,"EFP-C6")
     assert abs(bodies["Port insert"]["volume_mm3"]-volume)<.002
     assert all(0<=b["bbox"]["min"][0] and b["bbox"]["max"][0]<=BAY for b in bodies.values())
@@ -663,16 +491,8 @@ def c6_files(work):
              if abs(b["bbox"]["max"][0]-33.945)<.01 and abs(b["bbox"]["max"][1]-101.375)<.01]
     assert len(glass)==1 and abs(glass[0]["max"][2]-THICK)<.01,glass
     print("C6 face",round(glass[0]["max"][2],3),"mm above seat")
-    rack = rack_files(work,"EFP-C6")
-    assert len(hardware)-first+14==66  # include the host screws in the STEP
-    assert abs(rack["Panel loom"]["volume_mm3"]/(math.pi*2**2)-289.08)<.01
-    pair("RPI-Pi4-Module","EFP-C6")
-    test = str(work/"Pi4-C6")
-    make(test,work)
-    for name in ("EFP-C6-Module","Rack-C6",test):
-        check = inspect(name,"inspect.interference",skip_within="component")
-        assert check["pairs_not_checked"]==check["count"]==0,check["interferences"][:4]
-        print(name,"no overlaps")
+    check = inspect("EFP-C6-Module","inspect.interference",skip_within="component")
+    assert check["pairs_not_checked"]==check["count"]==0,check["interferences"][:4]
     for i,name in enumerate(("EFP-Module","EFP-C6-Module")):
         cmd("file.insert_step",path=str(OUT/(name+".step")),name=name,link=False,
             matrix=[[1,0,0,i*55],[0,1,0,0],[0,0,1,0]])
@@ -685,23 +505,20 @@ def main():
     check_bom()
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        volumes = {model:insert_file(work,model) for model in (*PORTS,"EFP")}
-        plates = {n:plate_files(work,n) for n in MODULES}
-        tapped_block("Block",4,0)
-        make("Block",work,step=True)
+        volume = insert_file(work,"EFP")
+        plate = plate_files(work,"EFP")
         knob()
         make("Knob",work,step=True)
-        modules = {n:module_files(work,n) for n in MODULES}
-        rack = rack_files(work)
-        validate(work,rack,plates,modules)
-        compare_hosts(work,modules,volumes)
-        pair()
-        for color, names in colors.items():
-            cmd("appearance.assign", bodies=names, color=color)
-        run([SC,"run","-","--out",work/"Pair.step","--quiet"],json.dumps(cmds).encode())
-        snapshot(work/"Pair","Front",50.65,64.2,0,184,1000,1200)
-        snapshot(OUT/"Rack","Installed",213.21,64.2,-90,448,1800,850,-.08,1.12)
-        snapshot(work/"Pair","Stack",50,64,-68,273,1350,1050,1.16,.52)
+        bodies = module_files(work,"EFP")
+        assert abs(bodies["Port insert"]["volume_mm3"]-volume)<.002
+        assert abs(bodies["Faceplate"]["volume_mm3"]-plate["volume_mm3"])<.002
+        glass = [b["bbox"] for b in bodies.values()
+                 if abs(b["bbox"]["max"][0]-32.65)<.01 and abs(b["bbox"]["max"][1]-93.118)<.01]
+        assert len(glass)==1 and abs(glass[0]["max"][2]-THICK)<.01,glass
+        check = inspect("EFP-Module","inspect.interference",skip_within="component")
+        assert check["pairs_not_checked"]==check["count"]==0,check["interferences"][:4]
+        validate_dxf("EFP-Panel.dxf")
+        validate_dxf("EFP-Marking-only.dxf")
         c6_files(work)
 
 

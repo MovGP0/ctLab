@@ -155,24 +155,15 @@ def signal_cases(exe, folder, rpi, efp):
                       peak*ohm*1000, rms**2*ohm*1000,
                       result(width < thermal_mm(rms), peak*ohm)])
 
-    with (KICAD / "RPI/PL4.csv").open(encoding="utf-8") as file:
+    with (KICAD / "RPI8/PL4.csv").open(encoding="utf-8") as file:
         for row in csv.DictReader(file):
             if row["GPIO"]:
                 for load in ["i2c" if row["GPIO"] in ("2", "3") else "aux", "driver"]:
                     add(rpi, load, "U1." + row["J8"], "PL4." + row["PL4"])
     add(rpi, "primary", "PL3.1", "FS1.1")
     add(rpi, "primary", "FS1.2", "RT1.1")
-    if rpi.board.name == "RPI":
-        for a, b in [("RT1.2", "L1.1"), ("L1.2", rpi.line),
-                     ("PL3.2", "L1.3"), ("L1.4", rpi.neutral)]:
-            add(rpi, "primary", a, b)
-        for a, b in [("L1.1", "C1.1"), ("L1.3", "C1.2")]:
-            add(rpi, "cap", a, b)
-        for a, b in [("C1.1", "R1.1"), ("R1.2", "R2.1"), ("C1.2", "R2.2")]:
-            add(rpi, "bleed", a, b)
-    else:
-        add(rpi, "primary", "RT1.2", rpi.line)
-        add(rpi, "primary", "PL3.2", rpi.neutral)
+    add(rpi, "primary", "RT1.2", rpi.line)
+    add(rpi, "primary", "PL3.2", rpi.neutral)
     for a, b in [("R4.2", "PL2.1"), ("U2.4", "R4.1"), ("PL2.7", "U3.3"),
                  ("PL2.9", "R5.1"), ("R5.2", "U3.2")]:
         add(rpi, "loop", a, b)
@@ -203,13 +194,12 @@ def analyze(exe, out, carrier, display_name="EFP", pattern=None):
     rpi, efp = Layout(carrier), Layout(KICAD / display_name / (display_name + ".kicad_pcb"))
     key = rpi.board.name, pattern
     if key not in SUPPLIES:
-        raise ValueError(f"Unknown carrier/pattern {key}. Select --pattern R or M for RPIF and RPI8.")
+        raise ValueError(f"Unknown carrier/pattern {key}. Select --pattern R or M for RPI8.")
     module, *pins = SUPPLIES[key]
     rpi.line, rpi.neutral, rpi.negative, rpi.positive = ["PS1." + pin for pin in pins]
     rpi.board.branch(rpi.negative, "U1.6")
     rpi.board.branch(rpi.positive, "U1.2")
-    filtered = {"R1": "750k", "R2": "750k", "C1": "330n X2 310VAC"} if key[0] == "RPI" else {}
-    for layout, expected in [(rpi, {**filtered, "R3": "10k", "R4": "220R",
+    for layout, expected in [(rpi, {"R3": "10k", "R4": "220R",
                                     "R5": "220R", "R6": "2k2", "R7": "1k", "R8": "1k",
                                     "FS2": "T1A", "PS1": module}),
                              (efp, {"D1": "SS34", "R1": "10k", "R2": "10k", "R3": "10k"})]:
@@ -273,12 +263,10 @@ def analyze(exe, out, carrier, display_name="EFP", pattern=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rspice", default="rspice")
-    parser.add_argument("--carrier", type=Path, default=KICAD / "RPI/RPI.kicad_pcb")
+    parser.add_argument("--carrier", type=Path, default=KICAD / "RPI8/RPI8.kicad_pcb")
     parser.add_argument("--panel", choices=PANEL_PINS, default="EFP")
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--pattern", choices=("R", "M"), help="RPIF and RPI8, R for RECOM, M for Mean Well")
+    parser.add_argument("--pattern", choices=("R", "M"), default="R", help="RPI8, R for RECOM, M for Mean Well")
     args = parser.parse_args()
-    output = args.out or KICAD / ("RPI" if args.panel == "EFP" else args.panel) / "power"
-    if args.carrier.stem != "RPI" and args.out is None:
-        output = args.carrier.parent / "power" / (args.pattern or "") / args.panel
+    output = args.out or args.carrier.parent / "power" / args.pattern / args.panel
     analyze(args.rspice, output, args.carrier, args.panel, args.pattern)

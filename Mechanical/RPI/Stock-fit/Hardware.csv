@@ -1,8 +1,8 @@
-Assembly,Part,Qty,Unit_EUR_net,Line_EUR_net,Source,Qualification
+﻿Assembly,Part,Qty,Unit_EUR_net,Line_EUR_net,Source,Qualification
 RPI8 bracket,SCHROFF 60807-181,2,1.02,2.04,https://de.rs-online.com/web/p/rack-montagezubehor/2838412,RS 283-8412 single piece budget. Check pack.
 RPI8 bracket,SCHROFF 21101-069 M2.5 x 8,2,0.25,0.50,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,PCB screw allowance. Verify engagement.
 RPI8 bracket,SCHROFF 21100-721 washer,2,0.10,0.20,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,PCB washer allowance. Check copper and contact.
-RPI8 bracket,M2.5 panel screw,2,0.25,0.50,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,Allowance. Select head and length after measuring both threads.
+RPI8 bracket,M2.5 x 6 pan head,2,0.25,0.50,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,Verify engagement of 3.5 mm and plate clamping with actual sample.
 RPI8 Pi,PA6 GF sleeve 2.7 x 5 x 19 mm,4,,,https://spacer-express.com/plastic-spacer/250-plain-plastic-glass-filled-polyamide-spacer-2-7x5mm-for-screw-m2-5.html,Select 19 mm only after measuring. Check minimum pack.
 EFP-C6,WE 970130324 M3 female 13 mm,4,,,https://www.digikey.de/de/products/detail/w%C3%BCrth-elektronik/970130324/9488560,One per corner. Verify hex orientation.
 EFP-C6,Accu HSHN-3-6-0.5-A2,4,,,https://www.accu.co.uk/shim-washers/62839-HSHN-3-6-0-5-A2,0.5 mm shim if needed

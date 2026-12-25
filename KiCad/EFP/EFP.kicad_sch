@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "ESP32-S3 rack front panel")
-		(comment 1 "Adafruit 5483   /   3.3 V serial link to RPI")
+		(comment 1 "Adafruit 5483   /   3.3 V serial link to RPI8")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x04"
@@ -1751,7 +1751,7 @@
 		)
 		(uuid "5d313a9d-3d4a-5ce4-a9a3-90cbe5ec17cf")
 	)
-	(text "EFP.PL1 to RPI.PL1   /   straight four-way cable"
+	(text "EFP.PL1 to RPI8.PL1   /   straight four-way cable"
 		(exclude_from_sim no)
 		(at 19.05 137.16 0)
 		(effects

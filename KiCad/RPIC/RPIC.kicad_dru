@@ -1,4 +1,0 @@
-(version 1)
-(rule "Primary to secondary isolation target"
-  (condition "A.NetClass == 'Primary' && B.NetClass != 'Primary' && B.NetName != ''")
-  (constraint clearance (min 8mm)))

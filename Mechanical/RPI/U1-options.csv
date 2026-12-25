@@ -1,5 +1,5 @@
-KiCad variant,RPI.U1,Qty,Supplier,SKU,Source URL,EUR gross,EUR net,Printed insert,EFP and Link,RPI subtotal EUR net
-Pi3B,Raspberry Pi 3 Model B,1,BerryBase,RPI3B,https://www.berrybase.de/raspberry-pi-3-modell-b-019234a35a71713a8849da83570ab3b3,37.90,31.85,Insert-Pi3.stl,Omit,184.04
-Pi3Bplus,Raspberry Pi 3 Model B+,1,BerryBase,RPI3-BP,https://www.berrybase.de/en/raspberry-pi-3-model-b,42.90,36.05,Insert-Pi3.stl,Omit,188.24
-Pi4B,Raspberry Pi 4 Model B,1,BerryBase,RPI4B-4GB,https://www.berrybase.de/detail/0191b9bcf00c7290a54cf4dcbf2eb6ce?p=1,105.90,88.99,Insert-Pi4.stl,Optional,241.18
-Default,Raspberry Pi 5,1,BerryBase,RPI5-4GB,https://www.berrybase.de/raspberry-pi-5-4gb-ram,127.90,107.48,Insert-Pi5.stl,Optional,259.67
+﻿KiCad variant,Qty,Supplier,SKU,Source URL,EUR gross,EUR net,Printed insert,EFP and Link,RPI8.U1
+Pi3B,1,BerryBase,RPI3B,https://www.berrybase.de/raspberry-pi-3-modell-b-019234a35a71713a8849da83570ab3b3,37.90,31.85,RPI8/Insert-Pi3.stl,Omit,Raspberry Pi 3 Model B
+Pi3Bplus,1,BerryBase,RPI3-BP,https://www.berrybase.de/en/raspberry-pi-3-model-b,42.90,36.05,RPI8/Insert-Pi3.stl,Omit,Raspberry Pi 3 Model B+
+Pi4B,1,BerryBase,RPI4B-4GB,https://www.berrybase.de/detail/0191b9bcf00c7290a54cf4dcbf2eb6ce?p=1,105.90,88.99,RPI8/Insert-Pi4.stl,Optional,Raspberry Pi 4 Model B
+Default,1,BerryBase,RPI5-4GB,https://www.berrybase.de/raspberry-pi-5-4gb-ram,127.90,107.48,RPI8/Insert-Pi5.stl,Optional,Raspberry Pi 5

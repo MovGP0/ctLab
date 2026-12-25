@@ -1,40 +1,17 @@
-# RPI8 stock hardware trial
+# RPI8 · SCHROFF 60807-181 mounting
 
-**Try two SCHROFF 60807-181 zinc brackets with a laser-cut aluminium panel first.** Keep the machined blocks as the fallback. The [trial list](Hardware.csv) supplements the [existing shopping lists](../Ordering/README.md). Blank prices require a quote. None of the stock substitutions has been fitted to a physical assembly.
+Use two zinc brackets per carrier. The [product sheet](../../../datasheets/SCHROFF-60807-181.pdf) gives a height of 11.1 mm, width of 10.2 mm and depth of 8.6 mm. [Catalogue pp. 44–46](../../../datasheets/SCHROFF-Plug-in-Units.pdf#page=44) specify item 5c with two M2.5 threads, Ø2.8 PCB holes spaced 88.90 mm apart and an example 99 mm panel pitch. See the [complete order](../Ordering/README.md) and [mounting alternatives](Hardware.csv).
 
-The [product sheet](../../../datasheets/SCHROFF-60807-181.pdf) gives the 11.1 × 10.2 × 8.6 mm envelope. The [catalogue, pp. 44–46](../../../datasheets/SCHROFF-Plug-in-Units.pdf#page=44) identifies item 5c with two M2.5 threads. The envelope alone does not locate the screw axes. Keep the current PCB, panel DXF and quote ZIP together until a sample establishes the offsets.
+**The screw offsets are provisional.** The [SolidCraft model](SCHROFF-60807-181.sc) is a simplified envelope using the [HEITEC p. 4](https://elektronik.heitec.de/04-elektronik/03-gehaeusetechnik/Technik-Know-How.pdf#page=4) example for depth. It assumes centred transverse bores, opposite seating faces and a 5.05 mm shift between card and panel holes at each end. Verify before releasing both drawings.
 
-## Test the angle before cutting metal
+## Check the pair without power
 
-| Dimension in mm | Current RPI8 | Stock trial |
-| --- | --- | --- |
-| Card holes H7/H8 | Ø2.5 at X 206.337 and Y 55.588 / 144.488 | Ø2.8 at X 206.43 and Y 55.55 / 144.45 for the catalogue trial |
-| Card fastening pitch | 88.90, M2 | 88.90, M2.5 |
-| Panel fastening centres from lower left | X 22, Y 19.712 / 108.612, Ø3.4 for M3 | Catalogue example Y 14.7 / 113.7, 99 apart. Measure X and confirm Y with the actual pair. |
-| Panel back to card edge | 0.40 | Target 0.40 to preserve plug projection |
-| Plate | 40.34 × 128.40 × 2.50 | Retain the 8 HP allocation and guide axis X 29.565 |
+1. Use the [trial strip STEP](SCHROFF-60807-181-trial.step) or [STL](SCHROFF-60807-181-trial.stl). It reproduces 20 × 100 × 1.6 mm of the current board. The X = 0 edge faces the plate. Use drilled FR4 for final measurements.
+2. Fit the pair to the strip against a flat reference. The catalogue's 3.57 mm PCB setback would give about 2.53 mm gap if the bracket depth to the screw axis is 6.10 mm. RPI8 needs 0.40 mm to preserve jack projection. The new setback is therefore 6.10 − 0.40 = **5.70 mm**, placing H7/H8 at KiCad X = 204.30 and Y = 55.55 / 144.45. Measure the gap at each end. A different actual depth d requires KiCad X = 210 − (d − 0.40).
+3. Confirm panel X = 28.725 − 5.10 = **23.625 mm** measured from the left. The card screws lie at panel Y 19.75 and 108.65, the plate screws at 14.70 and 113.70. Check M2.5 × 6 front screw engagement in the 2.5 mm plate assembly and M2.5 × 8 side screws with 0.5 mm washers. Verify seating and guide clearance on the real assembly.
+4. The KiCad keepouts exclude pours, tracks and vias on both sides under the brackets and washers. Verify actual metal contact, clearance to pads and barrels, plug insertion and latch release, adjacent card and the rear harness. Check the [safety review](../../../KiCad/RPI8/README.md#power-and-safety-review) separately.
 
-1. Use the [SolidCraft strip](SCHROFF-60807-181-trial.sc), [STEP](SCHROFF-60807-181-trial.step) or [STL](SCHROFF-60807-181-trial.stl). The strip represents the front 20 mm of a 100 × 1.6 mm card. Its X = 0 edge faces the panel. Holes are 3.57 mm back and 5.55 mm from the long dimension's ends. Confirm dimensions with calipers. Use drilled FR4 for final measurements.
-2. Fit the pair to the strip and hold both panel seats against a flat reference. Measure the gap at each end. The panel seat to side screw axis distance **d = measured gap + 3.57**. To retain the RPI8 gap, place the PCB holes **a = d − 0.40** behind the front edge, or **KiCad X = 210 − a**.
-3. For the standard 3.57 mm pattern to work unchanged, d must be 3.97 mm. [HEITEC p. 4](https://elektronik.heitec.de/04-elektronik/03-gehaeusetechnik/Technik-Know-How.pdf#page=4) illustrates d = 6.10 and a 2.54 gap with Ø2.7 card holes. That example could recess the ports by about 2.1 mm. Its d would require a = 5.70 and X = 204.30. **This is a sensitivity check. SCHROFF's actual d is unconfirmed.**
-4. Measure the lateral offset from the face against the card to the front thread axis. In the current model that face is X 28.81. Subtract the measured offset for a bracket extending left. Check actual PCB thickness against the guide and seating face before fixing X. Verify both panel screws clear the insert, rails and slots. Check thread depths and that opposing screws cannot meet.
-5. Check washer, screw and bracket footprints against copper, components and guide tracks. Test the Pi 3, 4 and 5 inserts, USB plug seating, Ethernet latch, adjacent module and rear harness with power disconnected. Update the panel, PCB, assembly, BOM and quote files as one change only after these checks. Keep the [mains review](../../../KiCad/RPI/README.md#power-and-safety-review) open.
-
-**KiCad check.** In a scratch copy of RPI8, H7/H8 were changed to Ø2.8 NPTH at both trial positions above. KiCad 10 PCB DRC with zone refill and schematic parity reported zero violations, unconnected pads or parity issues for each option. The checks cover the hole geometry only. They cannot establish metal contact, insertion clearance or safety.
-
-## Cost and alternatives
-
-[RS 283-8412](https://de.rs-online.com/web/p/rack-montagezubehor/2838412) and [Bürklin 85H6577](https://www.buerklin.com/de/p/nvent-schroff/gehaeusezubehoer/60807-181/85H6577/) list the bracket. Check single-piece sales against SCHROFF's standard pack of ten. Prices below are planning estimates in euros before tax and freight.
-
-| RPI8 host hardware only | Net EUR |
-| --- | ---: |
-| Two machined blocks at 22, two side screws at 0.21, two front screws at 0.22 | 44.86 |
-| Two zinc brackets at 1.02, four M2.5 screws at 0.25 and two washers at 0.10 | 3.24 |
-| **Potential saving per host** | **41.62** |
-
-Keep the four M3 display front screws. If buying ten brackets at the same unit price, the first-order saving drops to €33.46. No change to machining setup, panel prices, post costs or shipping is assumed. See the [complete estimate](../Ordering/Cost-estimate.md).
-
-[Fischer VS 3](https://www.fischerelektronik.de/fileadmin/fischertemplates/download/Katalog/cases.pdf#page=174) is a second bracket to measure. [TFP 3 8 and TFP 3 10 panel blanks](https://www.fischerelektronik.de/fileadmin/fischertemplates/download/Katalog/cases.pdf#page=167) are 40.3 and 50.5 mm wide respectively. Check the rail slots before ordering. The 8 HP blank shows two while the current host uses four. Both panels still need their own openings.
+The estimated kit is €3.24 per host including two brackets at €1.02 each, four screws at €0.25 and two washers at €0.10. [RS 283-8412](https://de.rs-online.com/web/p/rack-montagezubehor/2838412) and [Bürklin 85H6577](https://www.buerklin.com/de/p/nvent-schroff/gehaeusezubehoer/60807-181/85H6577/) list the brackets. Five hosts use exactly ten brackets. Check pack minimums for the other fasteners.
 
 ## Stock spacers
 
@@ -43,9 +20,9 @@ Keep the four M3 display front screws. If buying ten brackets at the same unit p
 
 ## Printed plates for unpowered fit checks only
 
-The [RPI8](Backup/RPI8-Panel-fit-only.stl) and [EFP / EFP-C6](Backup/EFP-Panel-fit-only.stl) plates reproduce the **existing** hole patterns including the custom host block holes. Print at 1:1 in mm. Keep the separate port and display inserts. Run `py Mechanical/RPI/stock_fit.py` from the repository root with SolidCraft CLI to regenerate and check the closed meshes.
+The [RPI8](Backup/RPI8-Panel-fit-only.stl) and [EFP / EFP-C6](Backup/EFP-Panel-fit-only.stl) plates reproduce the current SCHROFF and display hole patterns. Print at 1:1 in mm. Keep the separate port and display inserts. Run `py Mechanical/RPI/stock_fit.py` from the repository root with SolidCraft CLI to regenerate and check the closed meshes.
 
-At [1.27 g/cm³](https://prusament.com/wp-content/uploads/2023/07/PETG_V0_ENG.pdf#page=2) and [€49.99/kg](https://www.prusa3d.com/de/produkt/prusament-petg-v0-jet-black-1kg-nfc/?country=AT&currency=eur), solid plates use about 11.60 g and 14.41 g. With 15% waste the consumed filament costs about €0.67 and €0.83. This excludes the spool minimum, printing, labour, inserts and hardware. Retain aluminium for the intended build. Printed parts need separate stiffness, creep, retention, access, fire and bonding review. A [material rating](https://www.ul.com/insights/how-read-ul-solutions-blue-card) alone cannot qualify the assembled enclosure.
+At [1.27 g/cm³](https://prusament.com/wp-content/uploads/2023/07/PETG_V0_ENG.pdf#page=2) and [€49.99/kg](https://www.prusa3d.com/de/produkt/prusament-petg-v0-jet-black-1kg-nfc/?country=AT&currency=eur), solid plates use about 11.62 g and 14.41 g. With 15% waste the consumed filament costs about €0.67 and €0.83. This excludes the spool minimum, printing, labour, inserts and hardware. Retain aluminium for the intended build. Printed parts need separate stiffness, creep, retention, access, fire and bonding review. A [material rating](https://www.ul.com/insights/how-read-ul-solutions-blue-card) alone cannot qualify the assembled enclosure.
 
 ## Rack and backplane
 

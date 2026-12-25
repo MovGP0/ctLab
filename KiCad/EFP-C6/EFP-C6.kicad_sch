@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "ESP32-C6 rack front panel")
-		(comment 1 "Waveshare ESP32-C6-LCD-1.47   /   3.3 V serial link to RPI")
+		(comment 1 "Waveshare ESP32-C6-LCD-1.47   /   3.3 V serial link to RPI8")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x04"
@@ -1536,7 +1536,7 @@
 		)
 		(uuid "dd6974ee-a842-5b9d-b436-b81ed18d47ce")
 	)
-	(text "EFPC6.PL1 to RPI.PL1   /   Pi 4B or 5 only"
+	(text "EFPC6.PL1 to RPI8.PL1   /   Pi 4B or 5 only"
 		(exclude_from_sim no)
 		(at 19.05 137.16 0)
 		(effects

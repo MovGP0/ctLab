@@ -6,6 +6,7 @@ import shutil
 import tempfile
 
 import build as b
+import bracket as angle
 
 ROOT = b.OUT
 PITCH = 8 * 5.08
@@ -25,7 +26,7 @@ def faceplate():
     for i, (x, y) in enumerate(SLOTS):
         b.window(f"Rail slot {i}", x, y, 5.9, 3.3, 1.64)
     b.window("Replaceable insert", MIRROR-33.4, 55.2, 23.8, 60, 1.5)
-    for x, ys, d in [(TAB_X, TABS, 2.8), (22, b.ANGLES, 3.4)]:
+    for x, ys, d in [(TAB_X, TABS, 2.8), (angle.PANEL_X, angle.PANEL_Y, 2.8)]:
         for i, y in enumerate(ys):
             b.cyl(f"Fixing {x} {i}", [x, y, -1], d, "plate + 2", cut="Faceplate")
 
@@ -53,10 +54,10 @@ def insert(model, standalone=False):
 
 
 def mountings():
-    for i, y in enumerate(b.ANGLES):
-        b.tapped_block(f"Angle {i}", y)
-        b.screw(f"Carrier front {i}", [22, y, 2.5], 3, 8)
-        b.screw(f"Carrier side {i}", [b.BOARD, y, -4.063], 2, 5, b.X)
+    for i, (y, front) in enumerate(zip(angle.CARD_Y, angle.PANEL_Y, strict=True)):
+        b.screw(f"Carrier front {i}", [angle.PANEL_X, front, 2.5], 2.5, 6)
+        b.sleeve(f"Carrier washer {i}", [b.BOARD, y, -angle.SEAT], b.X, 6, 2.7, .5, b.STEEL)
+        b.screw(f"Carrier side {i}", [b.BOARD+.5, y, -angle.SEAT], 2.5, 8, b.X)
     for i, (x, y) in enumerate(SLOTS):
         b.screw(f"Rail screw {i}", [x, y, 2.5], 2.5, 8)
     for i, y in enumerate(TABS):
@@ -102,6 +103,7 @@ def module(work, pattern, model="Pi5"):
            *options, "-o", step, pcb])
     b.cmd("file.insert_step", path=str(step), name="RPI8", link=False,
           matrix=[[0, 0, -1, b.BOARD], [0, 1, 0, b.TOP], [1, 0, 0, b.FRONT]])
+    assert all(f"'RPI8.H{i}'" in step.read_text(errors="ignore") for i in (7, 8)), "missing stock brackets"
     faceplate()
     insert(model)
     mountings()
@@ -109,6 +111,11 @@ def module(work, pattern, model="Pi5"):
                                                  pitch=math.pi/2, distance=196))
     bodies = b.make(name, work, step=True)
     verify(name)
+    brackets = [a["bbox"] for a in bodies.values() if a["name"].startswith(angle.PART)]
+    assert len(brackets) == 2
+    for box, y in zip(sorted(brackets, key=lambda a: a["min"][1]), (11.65, 105.65)):
+        for edge, target in [("min", (18.525, y, -8.6)), ("max", (28.725, y+11.1, 0))]:
+            assert all(abs(a-b) < .001 for a,b in zip(box[edge], target)), box
     hidden = [a["bbox"] for a in bodies.values() if a["bbox"]["max"][2] < 0]
     print(name, "behind panel", min(box["min"][0] for box in hidden),
           max(box["max"][0] for box in hidden), flush=True)

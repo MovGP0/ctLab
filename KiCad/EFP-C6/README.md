@@ -4,7 +4,7 @@
 
 ![Waveshare controller on the front of the EFP-C6 board](assembly.png)
 
-This is the 10 HP alternative to the [Feather EFP](../EFP/README.md). The two projects share a laser-cut plate, encoder position and four-wire link. The PCBs, printed surrounds, knobs and spacer heights differ. Fit **one** panel to [RPI](../RPI/README.md#host-and-cables) with a Pi 4B or 5. Leave PL1 unplugged with a Pi 3B or 3B+.
+This is the 10 HP alternative to the [Feather EFP](../EFP/README.md). The two projects share a laser-cut plate, encoder position and four-wire link. The PCBs, printed surrounds, knobs and spacer heights differ. Fit **one** panel to [RPI8](../RPI8/README.md#host-and-cables) with a Pi 4B or 5. Leave PL1 unplugged with a Pi 3B or 3B+.
 
 ## Module and orientation
 
@@ -19,7 +19,7 @@ Viewed from the **display side with USB down**, the right row runs from pin 1 (B
 | 3 | Pi GPIO4 TX | 8, RXD |
 | 4 | Pi GPIO5 RX | 9, TXD |
 
-Use the straight four-way XH cable. **Disconnect PL1 before using the USB port.** The USB input and module 5 V header share a rail. D1 alone does not isolate a connected computer and all signal paths. The metal rack and the host [mains review hold](../RPI/README.md#power-and-safety-review) apply to this assembly.
+Use the straight four-way XH cable. **Disconnect PL1 before using the USB port.** The USB input and module 5 V header share a rail. D1 alone does not isolate a connected computer and all signal paths. The metal rack and the host [mains review hold](../RPI8/README.md#power-and-safety-review) apply to this assembly.
 
 The proposed panel protocol uses 3.3 V serial at 115200 baud, 8N1. UART0 boot output may appear on TXD. Ignore startup text until an application frame is received and keep console logging off the data channel. SW1 A, B and push go to GPIO0, GPIO1 and GPIO2 (pins 13–15). R1–R3 each pull up to pin 12 through 10 kΩ. Switches close to ground. Debounce in firmware. USB, microSD and the onboard LCD lines remain available to the controller. No firmware is included.
 
@@ -29,6 +29,6 @@ Use the [flat insert, knob and mounting instructions](../../Mechanical/RPI/READM
 
 ## Conductor checks
 
-The [RSpice load cases](power/supply.csv) use the [host and cable assumptions](../RPI/power/README.md). For the 0.75 A panel allowance, both 1.25 mm feeds together drop 9.39 mV and dissipate 7.04 mW on EFP-C6. The [plane model](power/returns.csv) adds 0.39 mV. With the full host reserve, a nominal 5 V source and 0.40 V assumed across D1, the estimated module input is **4.41 V**. The design allowance is a wiring test load. Actual regulator current capability, hot diode drop, startup, backlight and radio peaks require measurement. Check voltage directly between U1 pins 10 and 11.
+The [RSpice load cases](../RPI8/power/R/EFP-C6/supply.csv) use the [host and cable assumptions](../RPI8/power/README.md). For the 0.75 A panel allowance, both 1.25 mm feeds together drop 9.39 mV and dissipate 7.04 mW on EFP-C6. The [plane model](../RPI8/power/R/EFP-C6/returns.csv) adds 0.39 mV. With the full host reserve, a nominal 5 V source and 0.40 V assumed across D1, the estimated module input is **4.42 V**. The design allowance is a wiring test load. Actual regulator current capability, hot diode drop, startup, backlight and radio peaks require measurement. Check voltage directly between U1 pins 10 and 11.
 
-[Supply segments](power/segments.csv) · [Signal checks](power/signals.csv). Regenerate from the repository root with `py KiCad/trace-widths/rpi_power.py --panel EFP-C6 --rspice D:/GitHub/RSpice/target/debug/rspice.exe`.
+[Supply segments](../RPI8/power/R/EFP-C6/segments.csv) · [Signal checks](../RPI8/power/R/EFP-C6/signals.csv). Regenerate from the repository root with `py KiCad/trace-widths/rpi_power.py --panel EFP-C6 --rspice D:/GitHub/RSpice/target/debug/rspice.exe`.

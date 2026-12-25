@@ -1,4 +1,4 @@
-Angebotsanfrage für zwei Frontplatten · 3 HE, je 10 TE
+Angebotsanfrage für zwei Frontplatten · 3 HE, 8 TE und 10 TE
 
 Guten Tag,
 
@@ -6,9 +6,9 @@ bitte bieten Sie mir einen Prototypensatz aus zwei flachen Frontplatten an.
 Es handelt sich um eine Anfrage zur Machbarkeit und zum Preis. Eine
 Fertigungsfreigabe erfolgt gesondert.
 
-Je 1 Stück RPI-Panel.dxf und EFP-Panel.dxf aus dem Ordner CUT
+Je 1 Stück RPI8-Panel.dxf und EFP-Panel.dxf aus dem Ordner CUT
 Aluminium EN AW-5754 (AlMg3), vorzugsweise H22, 2,50 mm dick
-Fertigmaß je Platte 50,50 × 128,40 mm
+Fertigmaß RPI8 40,34 × 128,40 mm und EFP 50,50 × 128,40 mm
 
 Bitte laserschneiden und beidseitig schonend entgraten. Die Vorderseite
 ist Sichtfläche. Bitte naturfarbenes Eloxieren beider Platten als eigene
@@ -16,10 +16,10 @@ Position ausweisen. Eventuelle Kontaktflächen stimmen wir vor Freigabe ab.
 
 Die DXF-Dateien zeigen die Vorderseite in mm, Maßstab 1:1, Nullpunkt links
 unten. Die Konturen geben das Fertigmaß an. Bitte die Schnittfuge selbst
-kompensieren. RPI hat 10 und EFP 13 geschlossene Schnittkonturen einschließlich
+kompensieren. RPI8 hat 10 und EFP 13 geschlossene Schnittkonturen einschließlich
 der Außenkontur.
 
-Die RPI-Platte bleibt komplett unbeschriftet. Bitte für EFP optional eine
+Die RPI8-Platte bleibt komplett unbeschriftet. Bitte für EFP optional eine
 dunkle Markierung PUSH / SET anbieten. Die Datei in MARK_ONLY enthält
 ausschließlich die Markierung. Auf keinen Fall durchschneiden oder separat
 zentrieren. Den Nullpunkt der EFP-Platte beibehalten.

@@ -9,12 +9,7 @@ import routed
 
 class TraceTest(unittest.TestCase):
     def test_rpi_supply_loop(self):
-        for project in ("RPI", "EFP-C6"):
-            with self.subTest(project=project):
-                self.check_supply_loop(budget.KICAD / project / "power")
         for project, pattern in budget.SUPPLIES:
-            if project == "RPI":
-                continue
             for panel in ("EFP", "EFP-C6"):
                 with self.subTest(project=project, pattern=pattern, panel=panel):
                     folder = budget.KICAD / project / "power" / (pattern or "") / panel
@@ -28,38 +23,31 @@ class TraceTest(unittest.TestCase):
         # Mean Well publishes a bottom view. RECOM position 3 is absent on single outputs.
         recom = {"1": (3.38, 9.84), "2": (3.38, 30.16), "4": (49.1, 20), "5": (49.1, 9.84)}
         irm = {"1": (4, 4.5), "2": (4, 10), "3": (65.5, 4.5), "4": (65.5, 13.5)}
-        hlk = {"1": (3.35, 25.89), "2": (3.35, 20.81), "3": (54.15, 2.53), "4": (54.15, 10.15)}
-        original = budget.Board(budget.KICAD / "RPI/RPI.kicad_pcb")
         for name, prefix, origin, drawing, order in (
-            ("RPIF", "R", (63.15, 64.66), recom, "2145"),
-            ("RPIF", "M", (53.5, 61), irm, "1234"),
             ("RPI8", "R", (63.15, 64.66), recom, "2145"),
             ("RPI8", "M", (53.5, 61), irm, "1234"),
-            ("RPIR", "", (63.15, 64.66), recom, "2145"),
-            ("RPIM", "", (53.5, 61), irm, "1234"),
-            ("RPIC", "", (58.10, 56.75), hlk, "1234"),
         ):
             board = budget.Board(budget.KICAD / name / (name + ".kicad_pcb"))
-            self.assertEqual(sum(p.startswith("PS1.") for p in board.pads), 8 if name in ("RPIF", "RPI8") else 4)
+            self.assertEqual(sum(p.startswith("PS1.") for p in board.pads), 8)
             for n, endpoint in zip(order, ("RT1.2", "PL3.2", "U1.6", "U1.2")):
                 pad = "PS1." + prefix + n
                 board.branch(pad, endpoint)
                 (_, xy), = board.pads[pad]
                 for actual, datum, expected in zip(xy, origin, drawing[n]):
                     self.assertAlmostEqual(actual - datum, expected)
-            for pad, pads in original.pads.items():
-                if pad.startswith(("PL", "U1.")):
-                    for (net, (x, y)), (actual, pos) in zip(pads, board.pads[pad], strict=True):
-                        if name == "RPI8":
-                            if pad.startswith("U1."):
-                                y = 200 - y
-                            else:
-                                dx, dy = {"PL1": (0, -65), "PL2": (15, -64),
-                                          "PL3": (0, 0), "PL4": (0, 83.8)}[pad.split(".")[0]]
-                                x, y = x + dx, y + dy
-                        self.assertEqual(actual, net.replace("RPI.", f"{name}."))
-                        self.assertAlmostEqual(pos[0], x)
-                        self.assertAlmostEqual(pos[1], y)
+            for pin in range(1, 41):
+                (_, (x, y)), = board.pads[f"U1.{pin}"]
+                self.assertAlmostEqual(x, 133.37 + 2.54 * ((pin-1)//2))
+                self.assertAlmostEqual(y, 132.23 if pin % 2 else 134.77)
+
+    def test_bracket_holes(self):
+        text = (budget.KICAD / "RPI8/RPI8.kicad_pcb").read_text(encoding="utf-8")
+        for ref, y in (("H7", "55.55"), ("H8", "144.45")):
+            block, = [f.split("\n\t)")[0] for f in text.split("\n\t(footprint ")[1:]
+                      if f'"RPI8.{ref}"' in f.split("\n\t)")[0]]
+            for term in ('"ctLab:SCHROFF-60807-181"', f"(at 204.3 {y})",
+                         "np_thru_hole", "(drill 2.8)", "SCHROFF-60807-181.step"):
+                self.assertIn(term, block)
 
     def check_supply_loop(self, folder):
 
@@ -104,8 +92,8 @@ class TraceTest(unittest.TestCase):
         board.branch("PL1.1", "D1.2")
 
     def test_rpi_expansion_pinout(self):
-        folder = budget.KICAD / "RPI"
-        board = budget.Board(folder / "RPI.kicad_pcb")
+        folder = budget.KICAD / "RPI8"
+        board = budget.Board(folder / "RPI8.kicad_pcb")
         with (folder / "PL4.csv").open(encoding="utf-8") as file:
             rows = list(csv.DictReader(file))
         self.assertEqual([int(row["PL4"]) for row in rows], list(range(1, 35)))
@@ -123,10 +111,10 @@ class TraceTest(unittest.TestCase):
             gpio = int(row["GPIO"])
             self.assertIn(gpio, available)
             available.remove(gpio)
-            self.assertEqual(net, f"/RPI.U1:GPIO{gpio}")
+            self.assertEqual(net, f"/RPI8.U1:GPIO{gpio}")
             self.assertEqual(row["J8"], str(j8[gpio - 2]))
             self.assertCountEqual([pad for pad, _ in board.nets[net]],
-                                  ["RPI.PL4:" + pin, "RPI.U1:" + row["J8"]])
+                                  ["RPI8.PL4:" + pin, "RPI8.U1:" + row["J8"]])
         self.assertFalse(available)
 
     def test_series_widths(self):

@@ -1,0 +1,34 @@
+﻿Assembly,Group,Reference,Description,Part or drawing,Qty,Unit,Supplier,Source URL,Unit EUR net,Line EUR net,Basis,Notes
+RPI8,Metalwork,RPI8 Faceplate,AlMg3 EN AW-5754 2.5 mm laser cut,RPI8-Panel.dxf,5,pc,AMT,https://amt-gmbh-metal.de/laserschneiden/,17.43,87.15,Allowance,8 HP. Check SCHROFF bracket axes before cutting.
+RPI8,Metalwork,RPI8 finish,Clear anodize without markings,Unmarked RPI8 plate,5,pc,AMT,https://amt-gmbh-metal.de/laserschneiden/,10.00,50.00,RFQ,Per plate. Request a combined price for five unmarked plates.
+RPI8,Hardware,RPI8 insert screws,Cross recess pan head,M2.5 x 8,10,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws/265803-SIP-M2-5-8-A2-R360,0.25,2.50,Allowance,Retain the rear tabs.
+RPI8,Hardware,RPI8 rail screws,Cross recess pan head,M2.5 x 8,20,pc,Accu,https://www.accu.co.uk/phillips-pan-head-screws/265803-SIP-M2-5-8-A2-R360,0.25,5.00,Allowance,Match rail thread and depth before order.
+RPI8,RPI8,RPI8.U1 socket,"Tall 2x20 socket, 3 mm solder tails",1992,5,pc,Adafruit,https://www.adafruit.com/product/1992,3.00,15.00,Allowance,USD 2.95 listing. Measure mated height and qualify contact current before use.
+RPI8,RPI8,RPI8.C2,1µ 100V,CC1206KKX7R0BB105,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/yageo/CC1206KKX7R0BB105/5195354,0.55,2.75,Allowance,Yageo alternative. X7R 100 V 1206.
+RPI8,RPI8,RPI8.C3,220µ 25V,UPM1E221MPD6,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/nichicon/UPM1E221MPD6/2599587,0.95,4.75,Allowance,Nichicon alternative. Check 10 mm diameter and 5 mm pitch. NRND. Keep D6 suffix.
+RPI8,RPI8,"RPI8.C4,RPI8.C5",100n,VJ1206Y104KXACW1BC,10,pc,DigiKey DE,https://www.digikey.de/en/products/detail/vishay-vitramon/VJ1206Y104KXACW1BC/420941,0.17,1.70,Allowance,X7R 1206.
+RPI8,RPI8,RPI8.FS1,T2A 250V,37212000001,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/littelfuse-inc/37212000001/245343,1.31,6.55,Listing,TR5 slow 2 A. Confirm breaking capacity and lead option.
+RPI8,RPI8,RPI8.FS2,T1A,37211000001,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/littelfuse-inc/37211000001/245340,1.35,6.75,Allowance,TR5 slow 1 A.
+RPI8,RPI8,RPI8.PL1,EFP / UART,B4B-XH-A,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/jst-sales-america-inc/B4B-XH-A/1651047,0.15,0.75,Listing,Vertical XH.
+RPI8,RPI8,RPI8.PL2,Opto-Bus,61201021621,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/w%C3%BCrth-elektronik/61201021621/2060590,0.39,1.95,Listing,Reuse existing Opto-Bus ribbon.
+RPI8,RPI8,RPI8.PL4,GPIO / IDC34,61203421621,5,pc,DigiKey DE,https://www.digikey.de/en/products/detail/w%C3%BCrth-elektronik/61203421621/4846936,1.52,7.60,Listing,Keyed 34-way header. Expansion cable and mating sockets (61203423021) belong to the add-on board.
+RPI8,RPI8,RPI8.PS1,IRM-30-5,IRM-30-5,5,pc,DigiKey DE,https://www.digikey.de/en/products/detail/mean-well-usa-inc/IRM-30-5/7704672,11.33,56.65,Listing,One per board in the M holes. Leave the other set empty.
+RPI8,RPI8,RPI8.R3,10k,CRCW120610K0FKEA,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/vishay-dale/CRCW120610K0FKEA/1181874,0.10,0.50,Allowance,1% 1206
+RPI8,RPI8,"RPI8.R4,RPI8.R5",220R,CRCW1206220RFKEA,10,pc,DigiKey DE,https://www.digikey.de/de/products/detail/vishay-dale/CRCW1206220RFKEA/1176566,0.10,1.00,Allowance,1% 1206
+RPI8,RPI8,RPI8.R6,2k2,CRCW12062K20FKEA,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/vishay-dale/CRCW12062K20FKEA/1181796,0.09,0.45,Listing,1% 1206
+RPI8,RPI8,"RPI8.R7,RPI8.R8",1k,CRCW12061K00FKEA,10,pc,DigiKey DE,https://www.digikey.de/de/products/detail/vishay-dale/CRCW12061K00FKEA/1176644,0.10,1.00,Allowance,1% 1206
+RPI8,RPI8,RPI8.RT1,5R / 5D-9,MF72-005D9,5,pc,DigiKey DE,https://www.digikey.de/en/products/detail/cantherm/MF72-005D9/1190933,0.45,2.25,Listing,Straight leads 7.5 mm.
+RPI8,RPI8,RPI8.RV1,10D471K,MOV-10D471K,5,pc,DigiKey DE,https://www.digikey.de/en/products/detail/bourns-inc/MOV-10D471K/2407567,0.23,1.15,Listing,Verify surge and thermal protection.
+RPI8,RPI8,RPI8.U2,74LVC1G07,SN74LVC1G07DBVR,5,pc,DigiKey DE,https://www.digikey.de/de/products/detail/texas-instruments/SN74LVC1G07DBVR/377455,0.13,0.65,Allowance,DBV SOT-23-5
+RPI8,RPI8,RPI8.U3,6N137,6N137,5,pc,DigiKey DE,https://www.digikey.de/en/products/detail/vishay-semiconductor-opto-division/6N137/1731495,1.60,8.00,Allowance,Vishay DIP-8
+RPI8,Hardware,Pi bolt,Insulating hardware,M2.5 x 25 nylon,20,pc,Essentra Components,https://www.essentracomponents.com/en-gb/s/fasteners,0.28,5.60,Allowance,Check actual J8 stack and thread engagement.
+RPI8,Hardware,Pi nut,Insulating hardware,M2.5 nylon nut,20,pc,Essentra Components,https://www.essentracomponents.com/en-gb/s/fasteners,0.12,2.40,Allowance,Check actual J8 stack.
+RPI8,Hardware,RPI8 insert nuts,Insulating hardware,M2.5 nylon nut,10,pc,Essentra Components,https://www.essentracomponents.com/en-gb/s/fasteners,0.12,1.20,Allowance,Check 2 mm nut thickness and thread engagement.
+RPI8,Hardware,Carrier front,M2.5 x 6 pan head,M2.5 x 6 pan head,10,pc,Fastener supplier,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,0.25,2.50,Allowance,Verify engagement of 3.5 mm and plate clamping with actual sample.
+RPI8,RPI8,RPI8.PL3,230 V AC   L / N,31175102,5,pc,METZ CONNECT,https://www.metz-connect.com/externalfiles/311751/863710.PDF,2.45,12.25,Allowance,RT02702HBLC. Request METZ distributor quote.
+RPI8,RPI8,RPI8.PCB,Bare PCB 2 layers 35 um 1.6 mm FR4,RPI8.kicad_pcb,5,pc,PCBWay,https://www.pcbway.com/QuickOrderOnline.aspx,8.304,41.52,Calculator,One five-board PCBWay lot. Check bracket fit before release.
+RPI8,Hardware,RPI8 insert,Black PA12 SLS printed surround,RPI8/Insert-Pi5.stl,5,pc,Protolabs Network,https://www.hubs.com/3d-printing/,12.00,60.00,RFQ,Choose one matching insert per Pi. Five total.
+RPI8,Hardware,"RPI8.H7,RPI8.H8",Zinc bracket with two M2.5 threads,SCHROFF 60807-181,10,pc,RS Germany,https://de.rs-online.com/web/p/rack-montagezubehor/2838412,1.02,10.20,Listing,RS 283-8412 single piece budget. Check pack.
+RPI8,Hardware,Carrier side,M2.5 x 8 pan head,SCHROFF 21101-069 M2.5 x 8,10,pc,SCHROFF,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,0.25,2.50,Allowance,PCB screw allowance. Verify engagement.
+RPI8,Hardware,Carrier washers,DIN 125 washer 2.7 x 6 x 0.5,SCHROFF 21100-721 washer,10,pc,SCHROFF,https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf#page=45,0.10,1.00,Allowance,PCB washer allowance. Check copper and contact.
+RPI8,Hardware,Pi spacers in U1,Insulating hardware,PA6 GF sleeve 2.7 x 5 x 19 mm,20,pc,Spacer Express,https://spacer-express.com/plastic-spacer/250-plain-plastic-glass-filled-polyamide-spacer-2-7x5mm-for-screw-m2-5.html,0.48,9.60,Allowance,Select 19 mm after measuring J8 stack. Check pack size.

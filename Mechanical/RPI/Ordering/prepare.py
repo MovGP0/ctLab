@@ -14,7 +14,7 @@ sys.path.insert(0, str(CAD))
 from build import CLI, validate_dxf
 
 
-RPIF = {
+SUPPLIES = {
     "R": ("RACM30-05SK/277", "RS Austria", "https://at.rs-online.com/web/p/acdc-wandler/2745363", "17.71"),
     "M": ("IRM-30-5", "DigiKey DE", "https://www.digikey.de/en/products/detail/mean-well-usa-inc/IRM-30-5/7704672", "11.33"),
 }
@@ -24,20 +24,11 @@ RPIF = {
 # See Cost-estimate.md for fabrication settings, plate model and limitations.
 USD_PER_EUR = Decimal("1.0695")
 PCB_LOT = 5
-PCB_USD = {"RPI.PCB": Decimal("44.41"), "EFPC6.PCB": Decimal("5.00")}
+PCB_USD = {"RPI8.PCB": Decimal("44.41"), "EFPC6.PCB": Decimal("5.00")}
 
 
 def money(value):
     return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-
-
-def plate_saving():
-    # The validated DXFs have identical cuts apart from two shorter outside edges.
-    # Interpolate gross AlMg3 material and laser rates between 2 mm and 3 mm.
-    width_change = Decimal("0.05050") - Decimal("0.04034")
-    sheet = width_change * Decimal("0.12840") * (32 + 47) / 2
-    laser = 2 * width_change * (Decimal("1.65") + Decimal("2.34")) / 2
-    return money((sheet + laser) / Decimal("1.23"))
 
 
 def estimate_board(row, ref):
@@ -45,17 +36,15 @@ def estimate_board(row, ref):
     cost = money(dollars / USD_PER_EUR / PCB_LOT)
     row["Unit EUR net"] = row["Line EUR net"] = str(cost)
     row["Basis"] = "Calculator"
-    check = "Verify PS1 drill fit." if ref == "RPI.PCB" else "Verify both plated SW1 slots."
+    check = "Verify PS1 drill fit." if ref == "RPI8.PCB" else "Verify both plated SW1 slots."
     row["Notes"] = (f"One of {PCB_LOT}. PCBWay USD {dollars} per lot, 2026-12-25. "
                     f"Dimensions only. {check} See Cost-estimate.md for full lot costs and review limits.")
 
 
-def shopping(pattern=None, compact=False):
-    build = f"Pi5-C6-RPIF-{pattern}.csv" if pattern else "Pi5-C6.csv"
-    if compact:
-        build = f"Pi5-C6-RPI8-{pattern}.csv"
+def shopping(pattern):
+    build = f"Pi5-C6-RPI8-{pattern}.csv"
     orders = {build: {}}
-    if not pattern:
+    if pattern == "R":
         orders["Optional-rack.csv"] = {}
     for source in ("BOM.csv", "BOM-EFP-C6.csv"):
         with (CAD / source).open(encoding="utf-8-sig", newline="") as f:
@@ -63,67 +52,23 @@ def shopping(pattern=None, compact=False):
                 assy, ref = r["Assembly"], r["Reference"]
                 if assy == "EFP" or r["Basis"] == "Included":
                     continue
-                if pattern and assy == "3U rack":
+                if pattern != "R" and assy == "3U rack":
                     continue
                 rows = orders["Optional-rack.csv" if assy == "3U rack" else build]
-                if pattern and assy == "RPI":
-                    if ref in ("RPI.C1", "RPI.L1", "RPI.R1,RPI.R2"):
-                        continue
-                    r["Assembly"] = "RPIF"
-                    r["Reference"] = ref.replace("RPI.", "RPIF.")
-                    if r["Group"] == "RPI":
-                        r["Group"] = "RPIF"
-                    if ref == "RPI.PCB":
-                        r["Part or drawing"] = "RPIF.kicad_pcb"
-                    if ref == "RPI.PS1":
-                        part, r["Supplier"], r["Source URL"], cost = RPIF[pattern]
-                        r["Part or drawing"] = r["Description"] = part
-                        r["Unit EUR net"] = r["Line EUR net"] = cost
-                        r["Basis"] = "Listing"
-                        r["Notes"] = f"Prototype only. Fit one supply in the {pattern} holes. Verify before ordering."
+                if ref == "RPI8.PS1":
+                    part, r["Supplier"], r["Source URL"], cost = SUPPLIES[pattern]
+                    r["Part or drawing"] = r["Description"] = part
+                    r["Unit EUR net"] = r["Line EUR net"] = cost
+                    r["Notes"] = f"Prototype only. Fit one supply in the {pattern} holes."
                 if ref.endswith(".PCB"):
                     r["Supplier"] = "PCBWay"
                     r["Source URL"] = "https://www.pcbway.com/QuickOrderOnline.aspx"
-                    r["Notes"] += " " + ("Verify PS1 drill fit." if assy == "RPI"
-                                         else "Confirm both short plated slots at SW1.")
-                    if pattern:
-                        estimate_board(r, ref)
-
-                if pattern and ref == "EFP Faceplate":
-                    r["Notes"] = "10 HP display plate. Confirm separate pricing if ordered alone. Deburr both sides."
-                if ref in ("EFP Faceplate", "RPI Faceplate", "RPI finish", "EFP Legend"):
+                    estimate_board(r, ref)
+                if ref in ("EFP Faceplate", "RPI8 Faceplate", "RPI8 finish", "EFP Legend"):
                     r["Supplier"] = "AMT"
                     r["Source URL"] = "https://amt-gmbh-metal.de/laserschneiden/"
-                    r["Notes"] += " Confirm stock and finish. One combined inquiry for both plates."
-                if ref == "RPI.C3":
-                    r["Notes"] += " NRND. Keep D6 suffix."
                 if ref == "EFPC6.PL1":
                     r["Notes"] = "EFP-C6 header mounts on rear."
-                if compact and assy == "RPI":
-                    for field in ("Reference", "Assembly", "Group", "Part or drawing"):
-                        r[field] = r[field].replace("RPIF", "RPI8")
-                    if ref == "RPI.U1 socket":
-                        r["Supplier"] = "Adafruit"
-                        r["Part or drawing"] = "1992"
-                        r["Description"] = "Tall 2x20 socket, 3 mm solder tails"
-                        r["Unit EUR net"] = r["Line EUR net"] = "3.00"
-                        r["Source URL"] = "https://www.adafruit.com/product/1992"
-                        r["Basis"] = "Allowance"
-                        r["Notes"] = "USD 2.95 listing. Measure mated height and qualify contact current before use."
-                    elif ref == "RPI Faceplate":
-                        r["Part or drawing"] = "RPI8-Panel.dxf"
-                        cost = money(Decimal(r["Unit EUR net"]) - plate_saving())
-                        r["Unit EUR net"] = r["Line EUR net"] = str(cost)
-                        r["Basis"] = "Allowance"
-                        r["Notes"] = ("8 HP, 40.34 x 128.40 mm. Estimated material and cut saving only. "
-                                      "See Cost-estimate.md. Confirm stock, deburring and finish for both plates.")
-                    elif ref == "RPI insert":
-                        r["Part or drawing"] = "RPI8/Insert-Pi5.stl"
-                    elif ref in ("Pi spacers in U1", "Pi bolt"):
-                        r["Part or drawing"] = r["Part or drawing"].replace("11 mm", "19 mm").replace("x 18", "x 25")
-                        r["Notes"] = "Provisional dimensions. Match measured J8 stack. Requote length."
-                    elif ref == "RPI.PCB":
-                        r["Notes"] += " Rectangular 160 x 100 mm with eight round NPTH. Requote."
                 # Keep the low-profile insert nuts separate from the Pi hardware.
                 key = (r["Supplier"], r["Part or drawing"], r["Unit"], r["Unit EUR net"],
                        r["Basis"], ref == "Pi nut")
@@ -149,7 +94,7 @@ def shopping(pattern=None, compact=False):
             writer.writerows(rows[k] for k in sorted(rows))
         total = sum(Decimal(r["Line EUR net"]) for r in rows.values())
         print(filename, len(rows), "lines, EUR", total)
-        if pattern:
+        if filename == build:
             pcbs = [r for r in rows.values() if r["Basis"] == "Calculator"]
             if len(pcbs) != len(PCB_USD) or any(r["Qty"] != "1" for r in pcbs):
                 raise ValueError("Check host and display quantities before pricing PCB lots")
@@ -158,27 +103,66 @@ def shopping(pattern=None, compact=False):
             print("One prototype buying both PCB lots, EUR", total - allocated + lots)
 
 
+def five_hosts(pattern):
+    """Five complete carriers without the Pi, rack, link or panel electronics."""
+    with (CAD / "BOM.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.DictReader(f)
+                if r["Assembly"] == "RPI8" and r["Reference"] != "RPI8.U1"]
+    for row in rows:
+        ref = row["Reference"]
+        if ref == "RPI8.PS1":
+            part, row["Supplier"], row["Source URL"], cost = SUPPLIES[pattern]
+            row["Part or drawing"] = row["Description"] = part
+            row["Unit EUR net"] = cost
+            row["Notes"] = f"One per board in the {pattern} holes. Leave the other set empty."
+        if ref == "RPI8.PCB":
+            row["Unit EUR net"] = str(money(PCB_USD[ref] / USD_PER_EUR) / PCB_LOT)
+            row["Notes"] = "One five-board PCBWay lot. Check bracket fit before release."
+        if ref == "RPI8 finish":
+            row["Notes"] = "Per plate. Request a combined price for five unmarked plates."
+            row["Unit"] = "pc"
+        if ref == "RPI8 insert":
+            row["Notes"] = "Choose one matching insert per Pi. Five total."
+        row["Qty"] = str(int(row["Qty"]) * PCB_LOT)
+        row["Line EUR net"] = str(money(Decimal(row["Unit EUR net"]) * int(row["Qty"])))
+    quantities = {r["Reference"]: int(r["Qty"]) for r in rows}
+    assert quantities["RPI8.H7,RPI8.H8"] == 10
+    assert all(quantities[k] == 5 for k in ("RPI8.PCB", "RPI8.PS1", "RPI8 Faceplate",
+                                          "RPI8 finish", "RPI8 insert", "RPI8.U1 socket"))
+    with (HERE / f"RPI8-5-{pattern}.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(sorted(rows, key=lambda r: (r["Supplier"], r["Reference"])))
+    net = sum(Decimal(r["Line EUR net"]) for r in rows)
+    dk = sum(Decimal(r["Line EUR net"]) for r in rows if r["Supplier"].startswith("DigiKey"))
+    rs = sum(Decimal(r["Line EUR net"]) for r in rows if r["Supplier"].startswith("RS "))
+    freight = (money(Decimal("8.15") / USD_PER_EUR) + Decimal("35.00")
+               + (0 if dk >= 75 else 25)
+               + Decimal("0" if rs >= 100 else "8.95" if rs >= 50 else "14.95"))
+    vat = money((net + freight) * Decimal(".20"))
+    total = net + freight + vat
+    print("Five carriers", pattern, "parts", net, "freight", freight, "VAT", vat,
+          "delivered", total, "each", money(total / PCB_LOT))
+
+
 def pack(name, files):
     with ZipFile(HERE / (name + "-quote.zip"), "w") as archive:
         for path, data in sorted(files.items()):
             archive.writestr(ZipInfo(path), data, compress_type=ZIP_DEFLATED)
 
 
-def panels(compact=False):
+def panels():
+    from compact import SLOTS, WIDTH
     files = {"Anfrage.txt": (HERE / "Anfrage.txt").read_bytes()}
-    for part in ("RPI-Panel.dxf", "EFP-Panel.dxf", "EFP-Marking-only.dxf"):
+    for part in ("EFP-Panel.dxf", "EFP-Marking-only.dxf"):
         validate_dxf(part)
         folder = "MARK_ONLY/" if "Marking" in part else "CUT/"
         files[folder + part] = (CAD / part).read_bytes()
-    if compact:
-        from compact import SLOTS, WIDTH
-        validate_dxf("RPI8/RPI8-Panel.dxf", WIDTH, SLOTS)
-        del files["CUT/RPI-Panel.dxf"]
-        files["CUT/RPI8-Panel.dxf"] = (CAD / "RPI8/RPI8-Panel.dxf").read_bytes()
-        note = files["Anfrage.txt"].decode("utf8").replace("je 10 TE", "8 TE und 10 TE")
-        note = note.replace("RPI", "RPI8").replace("Fertigmaß je Platte", "Fertigmaß RPI8 40,34 × 128,40 mm und EFP")
-        files["Anfrage.txt"] = note.encode("utf8")
-    pack("Panels-RPI8" if compact else "Panels", files)
+    validate_dxf("RPI8/RPI8-Panel.dxf", WIDTH, SLOTS)
+    files["CUT/RPI8-Panel.dxf"] = (CAD / "RPI8/RPI8-Panel.dxf").read_bytes()
+    pack("Panels-RPI8", files)
+    pack("RPI8-5-plates", {"Anfrage.txt": (HERE / "Anfrage-RPI8-5.txt").read_bytes(),
+                           "RPI8-Panel.dxf": files["CUT/RPI8-Panel.dxf"]})
 
 
 def board(name):
@@ -202,8 +186,8 @@ def board(name):
     profile = files[name + "-Edge_Cuts.gm1"]
     xy = re.findall(rb"^X(\d+)Y(-?\d+)", profile, re.MULTILINE)
     size = tuple(max(map(int, axis)) - min(map(int, axis)) for axis in zip(*xy))
-    host = name in ("RPI", "RPIF", "RPI8")
-    arcs = 0 if name == "RPI8" else 16 if host else 8
+    host = name == "RPI8"
+    arcs = 0 if host else 8
     if size != (160000000 if host else 43180000, 100000000) or profile.count(b"G02*") != arcs:
         raise ValueError(f"{name} check outline or internal cutouts")
     pth = files[name + "-PTH.drl"].decode("ascii").splitlines()
@@ -224,11 +208,17 @@ def board(name):
             raise ValueError("Check rectangular RPI8 perimeter")
         if any("M15" in line or "G85" in line for line in pth + npth):
             raise ValueError("Unexpected routed slots")
-        for drill in ("2.500", "2.700"):
+        for drill, count in (("2.500", 2), ("2.700", 4), ("2.800", 2)):
             tool = next(line.split("C")[0] for line in npth if line.endswith("C" + drill))
-            hits = npth[npth.index(tool)+1:]
-            if sum(line.startswith("X") for line in hits[:4]) != 4:
-                raise ValueError("Check RPI8 mounting holes")
+            hits = []
+            for line in npth[npth.index(tool)+1:]:
+                if not line.startswith("X"):
+                    break
+                hits.append(line)
+            if len(hits) != count:
+                raise ValueError(f"Check RPI8 {drill} mm mounting holes")
+            if drill == "2.800" and set(hits) != {"X204.3Y-55.55", "X204.3Y-144.45"}:
+                raise ValueError(f"Check SCHROFF hole locations {hits}")
     if not host:
         tool = next(line.split("C")[0] for line in pth if line.endswith("C1.500"))
         routes = [f"G00X70.94Y{y}\nM15\nG01X72.24Y{y}\nM16" for y in ("-121.9", "-133.1")]
@@ -238,11 +228,9 @@ def board(name):
 
 
 if __name__ == "__main__":
-    shopping()
-    for pattern in RPIF:
+    for pattern in SUPPLIES:
         shopping(pattern)
-        shopping(pattern, compact=True)
+        five_hosts(pattern)
     panels()
-    panels(compact=True)
-    for design in ("RPI", "RPIF", "RPI8", "EFP-C6", "EFP"):
+    for design in ("RPI8", "EFP-C6", "EFP"):
         board(design)

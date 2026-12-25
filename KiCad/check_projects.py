@@ -29,7 +29,7 @@ def check_footprints(cli, netlist, parts):
     symbols = {(part.get("lib"), part.get("part")): {p.get("num") for p in part.findall("pins/pin")}
                for part in netlist.findall("./libparts/libpart")}
     mechanical = {"DIV.R38": {"S1", "S2"}, "IFP.RS1": {"SH"}, "PM8.SW4": {"MP"},
-                  "EFP.SW1": {"MP"}}
+                  "EFP.SW1": {"MP"}, "EFPC6.SW1": {"MP"}}
     for component in parts:
         footprint = component.findtext("footprint")
         if not footprint:
@@ -181,7 +181,7 @@ def check(project, cli, tmp):
     if name == "ctLab":
         assert nets and all(len(pins) == 2 for pins in nets.values())
         assert nets["/DIV.PL7:Pin1"] == {("DIV.PL7", "1"), ("TRMSC.PL2", "2")}
-    if name in ("RPI", "EFP"):
+    if name in ("RPI8", "EFP"):
         signals = {pin: signal for signal, pins in nets.items() for pin in pins}
 
         def line(ref, pin):
@@ -189,15 +189,15 @@ def check(project, cli, tmp):
 
         assert len({line("PL1", p) for p in range(1, 5)}) == 4
         assert line("PL1", 2) == "/DGnd"
-        if name == "RPI":
-            assert line("PS1", 6) == line("U1", 2) == line("U1", 4) == "/DVcc"
-            assert all(line("U1", p) == line("PS1", 3) == "/DGnd"
+        if name == "RPI8":
+            assert line("PS1", "R5") == line("PS1", "M4") == line("U1", 2) == line("U1", 4) == "/DVcc"
+            assert all(line("U1", p) == line("PS1", "R4") == line("PS1", "M3") == "/DGnd"
                        for p in (6, 9, 14, 20, 25, 30, 34, 39))
             assert line("PL3", 1) == line("FS1", 1)
             assert line("FS1", 2) == line("RT1", 1)
-            assert line("RT1", 2) == line("L1", 1) == line("RV1", 1) == line("C1", 1)
-            assert line("PL3", 2) == line("L1", 3) == line("RV1", 2) == line("C1", 2)
-            assert line("L1", 2) == line("PS1", 1) != line("PS1", 2) == line("L1", 4)
+            assert line("RT1", 2) == line("RV1", 1) == line("PS1", "R2") == line("PS1", "M1")
+            assert line("PL3", 2) == line("RV1", 2) == line("PS1", "R1") == line("PS1", "M2")
+            assert line("RT1", 2) != line("PL3", 2)
             assert line("U1", 8) == line("U2", 2) and line("U2", 4) == line("R4", 1)
             assert line("U1", 10) == line("U3", 6) == line("R6", 1)
             assert line("U1", 1) == line("U2", 5) == line("R6", 2) == "/3V3"
@@ -575,6 +575,17 @@ def check_layouts(cli, work):
         blocks = source.split("\n\t(footprint ")[1:]
         expected = {c.get("ref") for c in parts if c.find("property[@name='exclude_from_board']") is None}
         placed = {re.search(r'\(property "Reference" "([^"]+)"', b)[1]: b for b in blocks}
+        if project.stem == "RPI8":
+            # Board-only NPTHs. Only the two front holes carry zinc bracket models.
+            mounts = {f"RPI8.H{i}" for i in range(1, 9)}
+            assert {r for r, f in placed.items() if "(attr board_only" in f} == mounts
+            for ref in mounts:
+                block = placed[ref].split("\n\t)")[0]
+                assert "np_thru_hole" in block
+                if ref in {"RPI8.H7", "RPI8.H8"}:
+                    assert block.startswith('"ctLab:SCHROFF-60807-181"')
+                    population.append((ROOT / "libraries/ctLab.3dshapes/SCHROFF-60807-181.step").resolve())
+            expected |= mounts
         assert placed and len(placed) == len(blocks) and placed.keys() == expected, board
         if project.stem in ("DCG", "DCG-12", "DCP"):
             ref = project.stem.split("-")[0] + ".PL6"
