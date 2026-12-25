@@ -6,6 +6,8 @@
 
 ![RECOM assembly in KiCad](RPI8.png)
 
+**Preferred mounting trial.** Check [stock zinc brackets and insulating sleeves](../../Mechanical/RPI/Stock-fit/README.md) before commissioning custom blocks. The PCB, plate and quote files still use the original M2/M3 pattern. Do not mix the two sets of hardware.
+
 ## Geometry and cost
 
 The Pi rotates 180° about the insertion axis onto the supply side. Its connectors still face forward. The Pi and PS1 now occupy different lengths of the same side of the carrier. PL4 sits below the Pi, PL1 and PL2 above. The original [GPIO mapping](../RPI/PL4.csv), reserved pins and [Pi settings](../RPI/README.md) still apply. Leave PL1 disconnected on Pi 3B and 3B+.

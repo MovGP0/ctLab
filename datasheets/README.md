@@ -1,6 +1,6 @@
 # ctLab datasheets
 
-The 31 KiCad board projects contain 1,861 component instances. Their fields point to 169 distinct source addresses after removing page anchors. The local archive has 163 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once. The [RPI8 tall socket specification](https://www.adafruit.com/product/1992) is a web listing. Verify the mated height and contact rating separately.
+The 31 KiCad board projects contain 1,861 component instances. Their fields point to 169 distinct source addresses after removing page anchors. The local archive has 166 different PDFs, including the [supplied HARTING NFF drawing](0902264X825222_100179617DRW031D.pdf) and a supplementary base part file. See [manual retrieval](MISSING.md). Shared documents are stored once. The [RPI8 tall socket specification](https://www.adafruit.com/product/1992) is a web listing. Verify the mated height and contact rating separately.
 
 Find a designator in [components.csv](components.csv). Each row links a component or supplementary field to its local filename and original URL. [sources.csv](sources.csv) records the PDF source, page count and SHA-256 digest. The schematics retain their online links. PDFs are tracked alongside their checksums. Run `py datasheets/verify.py` from the repository root to check them, or add `--fetch` to restore missing files from the recorded URLs. Restore the user-supplied drawing and both Hi-Link manufacturer PDFs from Git. Restore ESP32-C6-LCD-1.47-mechanical.pdf from Git or extract it from the linked manufacturer archive. Hi-Link uses temporary download links. See the [module revision warning](../KiCad/RPI/README.md#module-revisions) before ordering. Verification uses Python 3.11 or newer.
 
@@ -8,6 +8,9 @@ An alternate may be an earlier edition or a catalogue covering the part. The Wü
 
 | Document | Local file | Source | Projects |
 | --- | --- | --- | --- |
+| WE-970130324 | [WE-970130324.pdf](WE-970130324.pdf#page=1) | [source](https://www.we-online.com/components/products/datasheet/970130324.pdf) | EFP-C6 spacer trial |
+| SCHROFF-60807-181 | [SCHROFF-60807-181.pdf](SCHROFF-60807-181.pdf#page=1) | [source](https://www.secomp.at/media/pdf/s26/26160711_en_data_2023.pdf) | RPI8 bracket trial |
+| SCHROFF-Plug-in-Units | [SCHROFF-Plug-in-Units.pdf](SCHROFF-Plug-in-Units.pdf#page=44) | [source](https://www.nvent.com/sites/default/files/acquiadam_assets/2023-04/7_2_schroff_cat_plug_in_units_en.pdf) | RPI8 bracket trial |
 | 150080RS75000 | [150080RS75000.pdf](150080RS75000.pdf) | [alternate](https://lu.ecsimple.com/files/6d/150080rs75000.pdf) | FPGA |
 | 1N4001-4007 | [1N4001-4007.pdf](1N4001-4007.pdf) | [original](https://www.vishay.com/docs/88503/1n4001.pdf) | DCG, DCG-12, FPGA, IFP, OUT8 |
 | 1N4148 | [1N4148.pdf](1N4148.pdf) | [original](https://www.vishay.com/docs/81857/1n4148.pdf) | ACV, ACV-MANUAL, AD16-8, DA12-8, DCG, DCG-12, DCG-FIX, DCP, DDS, EDL, IFP, TRMSC |

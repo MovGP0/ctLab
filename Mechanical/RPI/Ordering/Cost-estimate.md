@@ -11,6 +11,8 @@ Updated 25 December 2026 for a Pi 5 with 4 GB, EFP-C6, cable, both plates and mo
 
 The first column pays for ten bare boards and components for **one** build. Four pairs remain. The CSV totals use the second column. For a first order, replace €9.24 with €46.20 once, adding €36.96. Other part pack sizes may also affect checkout.
 
+**Stock hardware option.** If the [bracket fit trial](../Stock-fit/README.md) succeeds, the estimated saving of €41.62 per host brings the first-build totals to €319.69 for Mean Well or €326.07 for RECOM, assuming single-piece purchases. Keep the table above as the baseline until the plate and PCB have been checked with real hardware.
+
 ## What changed
 
 RPI8 saves an estimated €3.18 against RPIF with the same supply. The socket accounts for €3.11 of that difference and the smaller plate for about €0.07. The socket change was already included in the previous RPI8 estimate. Switching the PCB allowance from €29 to €9.24 per pair reduces either design's allocated cost by €19.76. That change comes from pricing five of each design. The material and work needed for one set of plates are still budgeted separately.

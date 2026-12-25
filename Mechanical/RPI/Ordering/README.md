@@ -4,6 +4,8 @@ For the [8 HP rectangular host](../../../KiCad/RPI8/README.md), choose the [RECO
 
 The [RPI8 and RPIF cost comparison](Cost-estimate.md) separates buying full PCB lots from consuming one pair. Budget **€361.31 net with Mean Well or €367.69 with RECOM** for a single RPI8 build buying five boards of each kind. Allocating one pair gives €324.35 and €330.73 respectively. Freight, tax and any supplier adjustments are extra.
 
+For RPI8, [try the standard SCHROFF brackets first](../Stock-fit/README.md). The [trial parts list](../Stock-fit/Hardware.csv) also covers Pi sleeves and flush EFP-C6 posts. Hold the block order and plate cutting until the offsets are confirmed. The existing quote files and shopping lists describe the machined version.
+
 ## Original 10 HP host
 
 Use the [52-line shopping list](Pi5-C6.csv) for **one** Pi 5 and Waveshare assembly in an existing rack. It combines matching parts by supplier. Quantities are per build. The [four optional rack lines](Optional-rack.csv) cover the reference chassis and attachments. Check the contents of the chassis kit before buying strips or guides separately.
